@@ -1,5 +1,7 @@
 "use client";
 
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";

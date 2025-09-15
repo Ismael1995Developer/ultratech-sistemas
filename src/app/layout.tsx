@@ -15,6 +15,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Ultratech sistemas",
   description: "Ultratech Sistemas é especializada em projetos de energia solar fotovoltaica e engenharia elétrica. Oferecemos soluções completas em consultoria, instalação e manutenção, garantindo eficiência energética, economia na conta de luz e sustentabilidade para residências, empresas e indústrias.",
+
+verification: {
+  google: "nVNJ-ZkNN39Lbz1Nu3nr8boppxClK8gYEcyBsHjAexM",
+  },
 };
 
 export default function RootLayout({
