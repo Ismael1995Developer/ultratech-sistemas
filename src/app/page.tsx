@@ -1,102 +1,442 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import {
+  CheckCircle,
+  Home as HomeIcon,
+  Wrench,
+  Users,
+  Award,
+  Leaf,
+  BookOpen,
+  Mail,
+  Phone,
+  MapPin,
+} from "lucide-react";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  // Hero carrossel simples
+  const slides = [
+    {
+      id: 1,
+      url: "https://images.unsplash.com/photo-1509395176047-4a66953fd231",
+      alt: "Painéis solares",
+    },
+    {
+      id: 2,
+      url: "https://images.unsplash.com/photo-1581092580323-4c4f8b5d4f1e",
+      alt: "Cidade sustentável",
+    },
+    {
+      id: 3,
+      url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+      alt: "Equipe de engenharia",
+    },
+  ];
+  const [current, setCurrent] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  return (
+    <div className="font-sans">
+      {/* ===== MENU ===== */}
+<header className="fixed top-0 left-0 w-full z-50 bg-transparent">
+  <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    {/* Logo */}
+    <Link href="#hero" className="flex items-center gap-2">
+      <Image
+        src="/Logo_ULTRATECH_HorizontalRGB.png"
+        alt="Ultratech Sistemas"
+        width={160}
+        height={40}
+        priority
+      />
+    </Link>
+
+    {/* Menu Desktop */}
+    <nav className="hidden md:flex gap-8 text-white font-medium">
+      <Link href="#sobre" className="hover:text-green-400 transition">Sobre</Link>
+      <Link href="#servicos" className="hover:text-green-400 transition">Serviços</Link>
+      <Link href="#beneficios" className="hover:text-green-400 transition">Benefícios</Link>
+      <Link href="#como-funciona" className="hover:text-green-400 transition">Como Funciona</Link>
+      <Link href="#projetos" className="hover:text-green-400 transition">Projetos</Link>
+      <Link href="#diferenciais" className="hover:text-green-400 transition">Diferenciais</Link>
+      <Link href="#blog" className="hover:text-green-400 transition">Blog</Link>
+      <Link href="#formulario" className="hover:text-green-400 transition">Contato</Link>
+    </nav>
+
+    {/* Botão CTA */}
+    <div className="hidden md:block">
+      <Link
+        href="#formulario"
+        className="bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition"
+      >
+        Solicitar Orçamento
+      </Link>
+    </div>
+  </div>
+</header>
+
+      {/* ===== 1. HERO SECTION ===== */}
+      <section className="relative h-screen w-full overflow-hidden" id="hero">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              index === current ? "opacity-100" : "opacity-0"
+            }`}
           >
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+              src={slide.url}
+              alt={slide.alt}
+              fill
+              className="object-cover"
+              priority={index === 0}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div className="absolute inset-0 bg-black/50" />
+          </div>
+        ))}
+
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
+          <h1 className="text-4xl md:text-6xl font-bold text-white max-w-3xl leading-tight">
+            Transformamos energia em economia e sustentabilidade
+          </h1>
+          <p className="mt-6 text-lg md:text-xl text-gray-200 max-w-2xl">
+            Engenharia especializada e consultoria personalizada para projetos
+            solares e elétricos.
+          </p>
+          <Link
+            href="#formulario"
+            className="mt-8 bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700 transition"
           >
-            Read our docs
-          </a>
+            Solicite seu projeto agora
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </section>
+
+      {/* ===== 2. QUEM SOMOS ===== */}
+      <section id="sobre" className="py-20 bg-white text-center">
+        <div className="max-w-5xl mx-auto px-6">
+          <h2 className="text-3xl font-bold">Quem Somos</h2>
+          <p className="mt-6 text-gray-600">
+            A <span className="font-semibold">Ultratech Sistemas</span> é uma
+            empresa especializada em energia solar e elétrica, com valores de
+            inovação, sustentabilidade e eficiência.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-6">
+            <Image
+              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+              alt="Equipe de engenheiros"
+              width={300}
+              height={200}
+              className="rounded-lg shadow"
+            />
+            <Image
+              src="https://images.unsplash.com/photo-1581091215367-59ab6b8b56b9"
+              alt="Escritório Ultratech"
+              width={300}
+              height={200}
+              className="rounded-lg shadow"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 3. O QUE FAZEMOS ===== */}
+      <section id="servicos" className="py-20 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h2 className="text-3xl font-bold">O que Fazemos</h2>
+          <div className="mt-12 grid md:grid-cols-3 gap-10">
+            <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
+              <h3 className="font-semibold text-green-600">
+                Energia Solar Fotovoltaica
+              </h3>
+              <p className="mt-2 text-gray-600">
+                Residencial, comercial e industrial, com máxima eficiência.
+              </p>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
+              <h3 className="font-semibold text-green-600">
+                Projetos Elétricos
+              </h3>
+              <p className="mt-2 text-gray-600">
+                Consultoria, adequação NR-10 e laudos técnicos.
+              </p>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
+              <h3 className="font-semibold text-green-600">
+                Eficiência Energética
+              </h3>
+              <p className="mt-2 text-gray-600">
+                Soluções de sustentabilidade e redução de custos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 4. BENEFÍCIOS ===== */}
+      <section id="beneficios" className="py-20 bg-white text-center">
+        <h2 className="text-3xl font-bold">Benefícios da Energia Solar</h2>
+        <div className="mt-12 grid md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6">
+          <div className="p-6 bg-green-50 rounded-lg shadow">
+            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Redução de Custos</h3>
+            <p className="text-gray-600">Economia de até 95% na conta de luz.</p>
+          </div>
+          <div className="p-6 bg-green-50 rounded-lg shadow">
+            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Retorno Garantido</h3>
+            <p className="text-gray-600">Payback médio entre 3 a 5 anos.</p>
+          </div>
+          <div className="p-6 bg-green-50 rounded-lg shadow">
+            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Valorização</h3>
+            <p className="text-gray-600">Imóvel mais atrativo e valorizado.</p>
+          </div>
+          <div className="p-6 bg-green-50 rounded-lg shadow">
+            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Sustentabilidade</h3>
+            <p className="text-gray-600">
+              Menor impacto ambiental, energia limpa.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 5. COMO FUNCIONA ===== */}
+      <section id="como-funciona" className="py-20 bg-gray-50 text-center">
+        <h2 className="text-3xl font-bold">Como Funciona</h2>
+        <div className="mt-12 grid md:grid-cols-5 gap-6 max-w-6xl mx-auto px-6">
+          <div>
+            <HomeIcon className="w-10 h-10 text-green-600 mx-auto" />
+            <p className="mt-3">Análise de Viabilidade</p>
+          </div>
+          <div>
+            <Wrench className="w-10 h-10 text-green-600 mx-auto" />
+            <p className="mt-3">Visita Técnica</p>
+          </div>
+          <div>
+            <Users className="w-10 h-10 text-green-600 mx-auto" />
+            <p className="mt-3">Projeto por Engenheiros</p>
+          </div>
+          <div>
+            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
+            <p className="mt-3">Instalação e Homologação</p>
+          </div>
+          <div>
+            <Leaf className="w-10 h-10 text-green-600 mx-auto" />
+            <p className="mt-3">Acompanhamento</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 6. PROJETOS ===== */}
+      <section id="projetos" className="py-20 bg-white text-center">
+        <h2 className="text-3xl font-bold">Projetos Realizados</h2>
+        <div className="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+          <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
+            <Image
+              src="https://images.unsplash.com/photo-1509395176047-4a66953fd231"
+              alt="Residencial"
+              width={400}
+              height={250}
+              className="object-cover w-full h-48"
+            />
+            <div className="p-4">
+              <h3 className="font-semibold">Residencial</h3>
+              <p className="text-sm text-gray-600">
+                Economia de 80%. Potência: 5kWp.
+              </p>
+            </div>
+          </div>
+          <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
+            <Image
+              src="https://images.unsplash.com/photo-1581092580323-4c4f8b5d4f1e"
+              alt="Comercial"
+              width={400}
+              height={250}
+              className="object-cover w-full h-48"
+            />
+            <div className="p-4">
+              <h3 className="font-semibold">Comercial</h3>
+              <p className="text-sm text-gray-600">
+                Redução de 70%. Potência: 20kWp.
+              </p>
+            </div>
+          </div>
+          <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
+            <Image
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+              alt="Industrial"
+              width={400}
+              height={250}
+              className="object-cover w-full h-48"
+            />
+            <div className="p-4">
+              <h3 className="font-semibold">Industrial</h3>
+              <p className="text-sm text-gray-600">
+                Economia de R$ 500 mil/ano. Potência: 100kWp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 7. DIFERENCIAIS ===== */}
+      <section id="diferenciais" className="py-20 bg-gray-50 text-center">
+        <h2 className="text-3xl font-bold">Nossos Diferenciais</h2>
+        <div className="mt-12 grid md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6">
+          <div className="bg-white p-6 rounded-lg shadow">
+            <Award className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Engenheiros CREA</h3>
+          </div>
+          <div className="bg-white p-6 rounded-lg shadow">
+            <Users className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Atendimento Personalizado</h3>
+          </div>
+          <div className="bg-white p-6 rounded-lg shadow">
+            <Wrench className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Suporte Pós-Instalação</h3>
+          </div>
+          <div className="bg-white p-6 rounded-lg shadow">
+            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Garantia de Performance</h3>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 8. BLOG ===== */}
+      <section id="blog" className="py-20 bg-white text-center">
+        <h2 className="text-3xl font-bold">Conteúdo Educativo</h2>
+        <div className="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+          <div className="bg-gray-100 p-6 rounded-lg shadow">
+            <BookOpen className="w-8 h-8 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Artigos</h3>
+            <p className="text-gray-600 text-sm">
+              Leia conteúdos sobre energia solar e sustentabilidade.
+            </p>
+          </div>
+          <div className="bg-gray-100 p-6 rounded-lg shadow">
+            <BookOpen className="w-8 h-8 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Vídeos</h3>
+            <p className="text-gray-600 text-sm">
+              Explicações rápidas e visuais sobre projetos e economia.
+            </p>
+          </div>
+          <div className="bg-gray-100 p-6 rounded-lg shadow">
+            <BookOpen className="w-8 h-8 text-green-600 mx-auto" />
+            <h3 className="mt-4 font-semibold">Checklist Gratuito</h3>
+            <p className="text-gray-600 text-sm">
+              O que considerar antes de investir em energia solar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 9. CHAMADA FINAL ===== */}
+      <section
+        id="cta"
+        className="py-20 bg-green-600 text-white text-center relative"
+      >
+        <h2 className="text-3xl font-bold">
+          Pronto para economizar na sua conta de luz?
+        </h2>
+        <p className="mt-4 max-w-2xl mx-auto">
+          Invista em sustentabilidade e transforme seu imóvel com energia solar.
+        </p>
+        <Link
+          href="#formulario"
+          className="mt-8 inline-block bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+          Solicite seu projeto gratuito
+        </Link>
+      </section>
+
+      {/* ===== 10. FORMULÁRIO ===== */}
+      <section id="formulario" className="py-20 bg-gray-50 text-center">
+        <h2 className="text-3xl font-bold">Solicite seu Orçamento</h2>
+        <form className="mt-10 max-w-2xl mx-auto grid gap-6 text-left">
+          <input
+            type="text"
+            placeholder="Nome completo"
+            className="p-3 border rounded"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <input
+            type="email"
+            placeholder="E-mail"
+            className="p-3 border rounded"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <input
+            type="tel"
+            placeholder="Telefone"
+            className="p-3 border rounded"
           />
-          Go to nextjs.org →
-        </a>
+          <select className="p-3 border rounded">
+            <option>Tipo de Imóvel</option>
+            <option>Residencial</option>
+            <option>Comercial</option>
+            <option>Industrial</option>
+          </select>
+          <input
+            type="text"
+            placeholder="Localização do Projeto"
+            className="p-3 border rounded"
+          />
+          <input
+            type="text"
+            placeholder="Consumo médio (kWh ou R$)"
+            className="p-3 border rounded"
+          />
+          <textarea
+            placeholder="Mensagem"
+            className="p-3 border rounded h-32"
+          />
+          <button className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+            Quero meu orçamento
+          </button>
+        </form>
+      </section>
+
+      {/* ===== 11. RODAPÉ ===== */}
+      <footer className="bg-gray-900 text-gray-300 py-10">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+          <div>
+            <h3 className="font-semibold text-white">Contato</h3>
+            <p className="flex items-center gap-2 mt-2">
+              <Phone size={16} /> (54) 99999-9999
+            </p>
+            <p className="flex items-center gap-2 mt-2">
+              <Mail size={16} /> contato@ultratechsistemas.com.br
+            </p>
+            <p className="flex items-center gap-2 mt-2">
+              <MapPin size={16} /> Caxias do Sul - RS
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-white">Mapa do Site</h3>
+            <ul className="mt-2 space-y-2 text-sm">
+              <li><Link href="#sobre">Sobre</Link></li>
+              <li><Link href="#servicos">Serviços</Link></li>
+              <li><Link href="#projetos">Projetos</Link></li>
+              <li><Link href="#blog">Blog</Link></li>
+              <li><Link href="#formulario">Contato</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-semibold text-white">Redes Sociais</h3>
+            <p className="mt-2">[links para Instagram / LinkedIn / Facebook]</p>
+          </div>
+        </div>
+        <div className="mt-10 text-center text-sm text-gray-500">
+          © 2025 Ultratech Sistemas. Todos os direitos reservados.
+        </div>
       </footer>
     </div>
   );
