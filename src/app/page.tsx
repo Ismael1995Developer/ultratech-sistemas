@@ -16,73 +16,84 @@ import {
   MapPin,
 } from "lucide-react";
 
-export default function Home() {
-  // Hero carrossel simples
-  const slides = [
-    {
-      id: 1,
-      url: "https://images.unsplash.com/photo-1509395176047-4a66953fd231",
-      alt: "Painéis solares",
-    },
-    {
-      id: 2,
-      url: "https://images.unsplash.com/photo-1581092580323-4c4f8b5d4f1e",
-      alt: "Cidade sustentável",
-    },
-    {
-      id: 3,
-      url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
-      alt: "Equipe de engenharia",
-    },
-  ];
-  const [current, setCurrent] = useState(0);
+function Header() {
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(timer);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+        scrolled ? "bg-white shadow-md" : "bg-transparent"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+        {/* Logo */}
+        <Link href="#hero" className="flex items-center gap-2">
+          <Image
+            src="/Logo_ULTRATECH_HorizontalRGB.png"
+            alt="Ultratech Sistemas"
+            width={160}
+            height={40}
+            priority
+          />
+        </Link>
+
+        {/* Menu Desktop */}
+        <nav
+          className={`hidden md:flex gap-8 font-medium ${
+            scrolled ? "text-gray-800" : "text-white"
+          }`}
+        >
+          <Link href="#sobre" className="hover:text-orange-400 transition">Sobre</Link>
+          <Link href="#servicos" className="hover:text-orange-400 transition">Serviços</Link>
+          <Link href="#beneficios" className="hover:text-orange-400 transition">Benefícios</Link>
+          <Link href="#como-funciona" className="hover:text-orange-400 transition">Como Funciona</Link>
+          <Link href="#projetos" className="hover:text-orange-400 transition">Projetos</Link>
+          <Link href="#diferenciais" className="hover:text-orange-400 transition">Diferenciais</Link>
+          <Link href="#blog" className="hover:text-orange-400 transition">Blog</Link>
+          <Link href="#formulario" className="hover:text-orange-400 transition">Contato</Link>
+        </nav>
+
+        {/* Botão CTA */}
+        <div className="hidden md:block">
+          <Link
+            href="#formulario"
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-orange-400 transition"
+          >
+            Solicitar Orçamento
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export default function Home() {
+  const slides = [
+    { id: 1, url: "/images/hero1.png", alt: "Painéis solares" },
+    { id: 2, url: "/images/hero2.png", alt: "Mulheres energia solar" },
+    { id: 3, url: "/images/hero3.png", alt: "Equipe de engenharia" },
+  ];
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setCurrent((prev) => (prev + 1) % slides.length),
+      6000
+    );
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
+  return (
     <div className="font-sans">
-      {/* ===== MENU ===== */}
-<header className="fixed top-0 left-0 w-full z-50 bg-transparent">
-  <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-    {/* Logo */}
-    <Link href="#hero" className="flex items-center gap-2">
-      <Image
-        src="/Logo_ULTRATECH_HorizontalRGB.png"
-        alt="Ultratech Sistemas"
-        width={160}
-        height={40}
-        priority
-      />
-    </Link>
-
-    {/* Menu Desktop */}
-    <nav className="hidden md:flex gap-8 text-white font-medium">
-      <Link href="#sobre" className="hover:text-green-400 transition">Sobre</Link>
-      <Link href="#servicos" className="hover:text-green-400 transition">Serviços</Link>
-      <Link href="#beneficios" className="hover:text-green-400 transition">Benefícios</Link>
-      <Link href="#como-funciona" className="hover:text-green-400 transition">Como Funciona</Link>
-      <Link href="#projetos" className="hover:text-green-400 transition">Projetos</Link>
-      <Link href="#diferenciais" className="hover:text-green-400 transition">Diferenciais</Link>
-      <Link href="#blog" className="hover:text-green-400 transition">Blog</Link>
-      <Link href="#formulario" className="hover:text-green-400 transition">Contato</Link>
-    </nav>
-
-    {/* Botão CTA */}
-    <div className="hidden md:block">
-      <Link
-        href="#formulario"
-        className="bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition"
-      >
-        Solicitar Orçamento
-      </Link>
-    </div>
-  </div>
-</header>
-
+      <Header />
       {/* ===== 1. HERO SECTION ===== */}
       <section className="relative h-screen w-full overflow-hidden" id="hero">
         {slides.map((slide, index) => (
@@ -113,7 +124,7 @@ export default function Home() {
           </p>
           <Link
             href="#formulario"
-            className="mt-8 bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700 transition"
+            className="mt-8 bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-orange-400 transition"
           >
             Solicite seu projeto agora
           </Link>
@@ -123,7 +134,7 @@ export default function Home() {
       {/* ===== 2. QUEM SOMOS ===== */}
       <section id="sobre" className="py-20 bg-white text-center">
         <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-3xl font-bold">Quem Somos</h2>
+          <h2 className="text-3xl font-bold text-gray-800">Quem Somos</h2>
           <p className="mt-6 text-gray-600">
             A <span className="font-semibold">Ultratech Sistemas</span> é uma
             empresa especializada em energia solar e elétrica, com valores de
@@ -138,7 +149,7 @@ export default function Home() {
               className="rounded-lg shadow"
             />
             <Image
-              src="https://images.unsplash.com/photo-1581091215367-59ab6b8b56b9"
+              src="/images/solEnergia.jpg"
               alt="Escritório Ultratech"
               width={300}
               height={200}
@@ -151,10 +162,10 @@ export default function Home() {
       {/* ===== 3. O QUE FAZEMOS ===== */}
       <section id="servicos" className="py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold">O que Fazemos</h2>
+          <h2 className="text-3xl font-bold text-gray-800">O que Fazemos</h2>
           <div className="mt-12 grid md:grid-cols-3 gap-10">
             <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
-              <h3 className="font-semibold text-green-600">
+              <h3 className="font-semibold text-orange-600">
                 Energia Solar Fotovoltaica
               </h3>
               <p className="mt-2 text-gray-600">
@@ -162,7 +173,7 @@ export default function Home() {
               </p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
-              <h3 className="font-semibold text-green-600">
+              <h3 className="font-semibold text-orange-600">
                 Projetos Elétricos
               </h3>
               <p className="mt-2 text-gray-600">
@@ -170,7 +181,7 @@ export default function Home() {
               </p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
-              <h3 className="font-semibold text-green-600">
+              <h3 className="font-semibold text-orange-600">
                 Eficiência Energética
               </h3>
               <p className="mt-2 text-gray-600">
@@ -183,26 +194,26 @@ export default function Home() {
 
       {/* ===== 4. BENEFÍCIOS ===== */}
       <section id="beneficios" className="py-20 bg-white text-center">
-        <h2 className="text-3xl font-bold">Benefícios da Energia Solar</h2>
+        <h2 className="text-3xl font-bold text-gray-800">Benefícios da Energia Solar</h2>
         <div className="mt-12 grid md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6">
           <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Redução de Custos</h3>
+            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Redução de Custos</h3>
             <p className="text-gray-600">Economia de até 95% na conta de luz.</p>
           </div>
           <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Retorno Garantido</h3>
+            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Retorno Garantido</h3>
             <p className="text-gray-600">Payback médio entre 3 a 5 anos.</p>
           </div>
           <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Valorização</h3>
+            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Valorização</h3>
             <p className="text-gray-600">Imóvel mais atrativo e valorizado.</p>
           </div>
           <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Sustentabilidade</h3>
+            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Sustentabilidade</h3>
             <p className="text-gray-600">
               Menor impacto ambiental, energia limpa.
             </p>
@@ -212,34 +223,34 @@ export default function Home() {
 
       {/* ===== 5. COMO FUNCIONA ===== */}
       <section id="como-funciona" className="py-20 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold">Como Funciona</h2>
+        <h2 className="text-3xl font-bold text-gray-800">Como Funciona</h2>
         <div className="mt-12 grid md:grid-cols-5 gap-6 max-w-6xl mx-auto px-6">
           <div>
-            <HomeIcon className="w-10 h-10 text-green-600 mx-auto" />
-            <p className="mt-3">Análise de Viabilidade</p>
+            <HomeIcon className="w-10 h-10 text-orange-400 mx-auto" />
+            <p className="mt-3 text-blue-600">Análise de Viabilidade</p>
           </div>
           <div>
-            <Wrench className="w-10 h-10 text-green-600 mx-auto" />
-            <p className="mt-3">Visita Técnica</p>
+            <Wrench className="w-10 h-10 text-orange-400 mx-auto" />
+            <p className="mt-3 text-blue-600">Visita Técnica</p>
           </div>
           <div>
-            <Users className="w-10 h-10 text-green-600 mx-auto" />
-            <p className="mt-3">Projeto por Engenheiros</p>
+            <Users className="w-10 h-10 text-orange-400 mx-auto" />
+            <p className="mt-3 text-blue-600">Projeto por Engenheiros</p>
           </div>
           <div>
-            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
-            <p className="mt-3">Instalação e Homologação</p>
+            <CheckCircle className="w-10 h-10 text-orange-400 mx-auto" />
+            <p className="mt-3 text-blue-600">Instalação e Homologação</p>
           </div>
           <div>
-            <Leaf className="w-10 h-10 text-green-600 mx-auto" />
-            <p className="mt-3">Acompanhamento</p>
+            <Leaf className="w-10 h-10 text-orange-400 mx-auto" />
+            <p className="mt-3 text-blue-600">Acompanhamento</p>
           </div>
         </div>
       </section>
 
       {/* ===== 6. PROJETOS ===== */}
       <section id="projetos" className="py-20 bg-white text-center">
-        <h2 className="text-3xl font-bold">Projetos Realizados</h2>
+        <h2 className="text-3xl font-bold text-gray-800">Projetos Realizados</h2>
         <div className="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
           <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
             <Image
@@ -258,7 +269,7 @@ export default function Home() {
           </div>
           <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1581092580323-4c4f8b5d4f1e"
+              src="/images/solEnergia.jpg"
               alt="Comercial"
               width={400}
               height={250}
@@ -291,47 +302,47 @@ export default function Home() {
 
       {/* ===== 7. DIFERENCIAIS ===== */}
       <section id="diferenciais" className="py-20 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold">Nossos Diferenciais</h2>
+        <h2 className="text-3xl font-bold text-gray-800">Nossos Diferenciais</h2>
         <div className="mt-12 grid md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6">
           <div className="bg-white p-6 rounded-lg shadow">
-            <Award className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Engenheiros CREA</h3>
+            <Award className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Engenheiros CREA</h3>
           </div>
           <div className="bg-white p-6 rounded-lg shadow">
-            <Users className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Atendimento Personalizado</h3>
+            <Users className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Atendimento Personalizado</h3>
           </div>
           <div className="bg-white p-6 rounded-lg shadow">
-            <Wrench className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Suporte Pós-Instalação</h3>
+            <Wrench className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Suporte Pós-Instalação</h3>
           </div>
           <div className="bg-white p-6 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-green-600 mx-auto" />
-            <h3 className="mt-4 font-semibold">Garantia de Performance</h3>
+            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
+            <h3 className="mt-4 font-semibold text-orange-400">Garantia de Performance</h3>
           </div>
         </div>
       </section>
 
       {/* ===== 8. BLOG ===== */}
       <section id="blog" className="py-20 bg-white text-center">
-        <h2 className="text-3xl font-bold">Conteúdo Educativo</h2>
+        <h2 className="text-3xl font-bold text-gray-800">Conteúdo Educativo</h2>
         <div className="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
           <div className="bg-gray-100 p-6 rounded-lg shadow">
-            <BookOpen className="w-8 h-8 text-green-600 mx-auto" />
+            <BookOpen className="w-8 h-8 text-orange-400 mx-auto" />
             <h3 className="mt-4 font-semibold">Artigos</h3>
             <p className="text-gray-600 text-sm">
               Leia conteúdos sobre energia solar e sustentabilidade.
             </p>
           </div>
           <div className="bg-gray-100 p-6 rounded-lg shadow">
-            <BookOpen className="w-8 h-8 text-green-600 mx-auto" />
+            <BookOpen className="w-8 h-8 text-orange-400 mx-auto" />
             <h3 className="mt-4 font-semibold">Vídeos</h3>
             <p className="text-gray-600 text-sm">
               Explicações rápidas e visuais sobre projetos e economia.
             </p>
           </div>
           <div className="bg-gray-100 p-6 rounded-lg shadow">
-            <BookOpen className="w-8 h-8 text-green-600 mx-auto" />
+            <BookOpen className="w-8 h-8 text-orange-400 mx-auto" />
             <h3 className="mt-4 font-semibold">Checklist Gratuito</h3>
             <p className="text-gray-600 text-sm">
               O que considerar antes de investir em energia solar.
@@ -343,7 +354,7 @@ export default function Home() {
       {/* ===== 9. CHAMADA FINAL ===== */}
       <section
         id="cta"
-        className="py-20 bg-green-600 text-white text-center relative"
+        className="py-20 bg-blue-600 text-white text-center relative"
       >
         <h2 className="text-3xl font-bold">
           Pronto para economizar na sua conta de luz?
@@ -353,7 +364,7 @@ export default function Home() {
         </p>
         <Link
           href="#formulario"
-          className="mt-8 inline-block bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+          className="mt-8 inline-block bg-white text-orange-400 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
         >
           Solicite seu projeto gratuito
         </Link>
@@ -361,24 +372,24 @@ export default function Home() {
 
       {/* ===== 10. FORMULÁRIO ===== */}
       <section id="formulario" className="py-20 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold">Solicite seu Orçamento</h2>
+        <h2 className="text-3xl font-bold text-gray-800">Solicite seu Orçamento</h2>
         <form className="mt-10 max-w-2xl mx-auto grid gap-6 text-left">
           <input
             type="text"
             placeholder="Nome completo"
-            className="p-3 border rounded"
+            className="p-3 border rounded text-gray-400"
           />
           <input
             type="email"
             placeholder="E-mail"
-            className="p-3 border rounded"
+            className="p-3 border rounded text-gray-400"
           />
           <input
             type="tel"
             placeholder="Telefone"
-            className="p-3 border rounded"
+            className="p-3 border rounded text-gray-400"
           />
-          <select className="p-3 border rounded">
+          <select className="p-3 border rounded text-gray-400">
             <option>Tipo de Imóvel</option>
             <option>Residencial</option>
             <option>Comercial</option>
@@ -387,18 +398,18 @@ export default function Home() {
           <input
             type="text"
             placeholder="Localização do Projeto"
-            className="p-3 border rounded"
+            className="p-3 border rounded text-gray-400"
           />
           <input
             type="text"
             placeholder="Consumo médio (kWh ou R$)"
-            className="p-3 border rounded"
+            className="p-3 border rounded text-gray-400"
           />
           <textarea
             placeholder="Mensagem"
-            className="p-3 border rounded h-32"
+            className="p-3 border rounded h-32 text-gray-400"
           />
-          <button className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+          <button className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-orange-400 transition">
             Quero meu orçamento
           </button>
         </form>
