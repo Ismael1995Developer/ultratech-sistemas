@@ -13,11 +13,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ultratech sistemas",
-  description: "Ultratech Sistemas é especializada em projetos de energia solar fotovoltaica e engenharia elétrica. Oferecemos soluções completas em consultoria, instalação e manutenção, garantindo eficiência energética, economia na conta de luz e sustentabilidade para residências, empresas e indústrias.",
-
-verification: {
-  google: "nVNJ-ZkNN39Lbz1Nu3nr8boppxClK8gYEcyBsHjAexM",
+  title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+  description:
+    "Projetos de energia solar, sistemas elétricos e consultoria em engenharia. Economia, sustentabilidade e eficiência para residências e empresas.",
+  keywords: [
+    "energia solar",
+    "painéis solares",
+    "engenharia elétrica",
+    "projetos elétricos",
+    "consultoria em engenharia",
+    "eficiência energética",
+    "sustentabilidade",
+    "Ultratech Sistemas",
+  ],
+  openGraph: {
+    title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+    description:
+      "Soluções inteligentes em energia solar e elétrica para residências e empresas.",
+    url: "https://www.ultratechsistemas.com.br",
+    siteName: "Ultratech Sistemas",
+    images: [
+      {
+        url: "/images/og-image.png", // imagem de preview (1200x630 recomendado)
+        width: 1200,
+        height: 630,
+        alt: "Ultratech Sistemas Energia Solar",
+      },
+    ],
+    locale: "pt_BR",
+    type: "website",
+  },
+  verification: {
+    google: "nVNJ-ZkNN39Lbz1Nu3nr8boppxClK8gYEcyBsHjAexM", // código do Google Search Console
   },
 };
 
