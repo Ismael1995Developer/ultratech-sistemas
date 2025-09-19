@@ -8,23 +8,24 @@
 
 **Personal Portfolio** é um website de apresentação profissional, com foco em:
 
-- Perfil e bio do desenvolvedor;  
-- Skills e hard skills (Front-end, boas práticas, acessibilidade, performance, SEO técnico);  
-- Showcase de projetos com cards, links para repositórios e cases;  
-- Padrão de codificação (código limpo, semântico, responsivo);  
-- SEO & Open Graph para melhor visualização em mecanismos de busca e compartilhamento;  
-- UI consistente com componentes acessíveis.  
+- Perfil e bio do desenvolvedor;
+- Skills e hard skills (Front-end, boas práticas, acessibilidade, performance, SEO técnico);
+- Showcase de projetos com cards, links para repositórios e cases;
+- Padrão de codificação (código limpo, semântico, responsivo);
+- SEO & Open Graph para melhor visualização em mecanismos de busca e compartilhamento;
+- UI consistente com componentes acessíveis.
 
 ### Projeto pensado para **desempenho, acessibilidade e escalabilidade**, seguindo boas práticas do ecossistema **React/Next.js**.
-
 
 ## 🚀 Como instalar o projeto e rodar
 
 ### 🔗 Acesso Web (produção)
+
 O site está hospedado na **Vercel**.  
 URL [https://personal-portfolio-topaz-eight.vercel.app/]
 
-## 📂 Estrutura de Pastas 
+## 📂 Estrutura de Pastas
+
 ```bash
 personal-portfolio/
 ├─ app/                    # Rotas/Layouts (se usar App Router)
@@ -60,7 +61,7 @@ Versão atual: 1.0.0 (inicial)
 
 # 👤 Autor
 
-*José Ismael Correia*
+_José Ismael Correia_
 
 📧 ismael1995internacional@gmail.com
 
@@ -68,10 +69,9 @@ Versão atual: 1.0.0 (inicial)
 
 Issues e melhorias: abra uma Issue ou Pull Request no GitHub.
 
-Implantação: verifique o painel da Vercel e logs de build para troubleshooting. 
+Implantação: verifique o painel da Vercel e logs de build para troubleshooting.
 
-
-### 💻 Execução local 
+### 💻 Execução local
 
 ```bash
 # 1) Clonar o repositório
@@ -99,6 +99,7 @@ npm run build
 npm run start
 
 ```
+
 ## 📌 Como usar o projeto
 
 Edite o conteúdo em app/ ou pages/ (conforme o setup do seu Next.js).
@@ -118,33 +119,31 @@ Consulte o arquivo LICENSE
 
 ## 💡 Notas:
 
-
-
 ## 📚 Libs utilizadas
 
 **Next.js**
- – framework React para web moderna
+– framework React para web moderna
 
 **React**
- – biblioteca UI
+– biblioteca UI
 
 **TypeScript**
- – tipagem estática
+– tipagem estática
 
 **Tailwind CSS**
- – estilização utilitária
+– estilização utilitária
 
 **shadcn/ui**
- – camada de componentes pronta, sobre Radix
+– camada de componentes pronta, sobre Radix
 
 **Radix UI**
- – primitives acessíveis
+– primitives acessíveis
 
 **next-seo**
- – helpers para SEO
+– helpers para SEO
 
 **lucide-react**
- – ícones
+– ícones
 
 ## 🛠 Ferramentas, linguagem e frameworks
 
@@ -165,6 +164,7 @@ CI/CD & Hosting: Vercel
 Qualidade de código: ESLint + Prettier
 
 ## 📦 Dependências
+
 Runtime (dependencies)
 
 next
@@ -221,20 +221,18 @@ eslint, eslint-config-next, prettier
 ```
 
 ## 📄 Licenças de Terceiros (avisos)
-Biblioteca / Recurso	Licença	Fonte
-next-seo	MIT	GitHub
 
-Radix UI (primitives)	MIT	radix-ui.com
+Biblioteca / Recurso Licença Fonte
+next-seo MIT GitHub
 
-shadcn/ui	MIT	ui.shadcn.com
+Radix UI (primitives) MIT radix-ui.com
 
-lucide-react	ISC	GitHub
+shadcn/ui MIT ui.shadcn.com
 
-Tailwind CSS	MIT	tailwindcss.com
+lucide-react ISC GitHub
 
-React / React DOM	MIT	react.dev
+Tailwind CSS MIT tailwindcss.com
 
-Next.js	MIT	nextjs.org
+React / React DOM MIT react.dev
 
-
-
+Next.js MIT nextjs.org

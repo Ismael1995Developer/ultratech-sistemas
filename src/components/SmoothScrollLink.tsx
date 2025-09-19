@@ -5,17 +5,17 @@ import React from "react";
 interface SmoothScrollLinkProps {
   to: string;
   children: React.ReactNode;
-  className?: string;
-  offset?: number;   // para ajustar altura fixa de header
-  duration?: number; // duração da animação em ms
+  offset?: number;
+  duration?: number;
+  className?: string; // 👈 adiciona esta prop
 }
 
 const SmoothScrollLink: React.FC<SmoothScrollLinkProps> = ({
   to,
   children,
-  className,
   offset = 0,
   duration = 800,
+  className, // 👈 pega a prop
 }) => {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
@@ -49,7 +49,7 @@ const SmoothScrollLink: React.FC<SmoothScrollLinkProps> = ({
   };
 
   return (
-    <a href={to} onClick={handleClick}>
+    <a href={to} onClick={handleClick} className={className}>
       {children}
     </a>
   );
