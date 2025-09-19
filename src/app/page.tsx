@@ -513,18 +513,23 @@ export default function Home() {
             <h3 className="text-xl font-semibold text-gray-800 mb-6">
               Formulário de Contato - Ultratech Sistemas
             </h3>
+
             <form className="grid gap-6 text-left">
               {/* Linha 1 */}
               <div className="grid md:grid-cols-2 gap-4">
                 <input
                   type="text"
+                  name="empresa"
                   placeholder="Nome da Empresa / Integrador"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
                 />
                 <input
                   type="text"
-                  placeholder="CNPJ"
+                  name="telefone"
+                  placeholder="Digite seu telefone"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
                 />
               </div>
 
@@ -532,62 +537,98 @@ export default function Home() {
               <div className="grid md:grid-cols-2 gap-4">
                 <input
                   type="text"
+                  name="responsavel"
                   placeholder="Nome do Responsável Técnico"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
                 />
                 <input
                   type="text"
+                  name="cargo"
                   placeholder="Cargo / Função do Responsável"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
                 />
               </div>
-
               {/* Linha 3 */}
               <div className="grid md:grid-cols-2 gap-4">
                 <input
                   type="email"
+                  name="email"
                   placeholder="E-mail de Contato"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
+                  onInvalid={(e) =>
+                    e.currentTarget.setCustomValidity("Por favor, insira um e-mail válido.")
+                  }
+                  onInput={(e) => e.currentTarget.setCustomValidity("")}
                 />
+                {/* {CNPJ e CPJ} */}
                 <input
-                  type="tel"
-                  placeholder="Telefone / WhatsApp"
+                  type="text"
+                  name="CPF"
+                  placeholder="digite seu CPF ou CNPJ"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
                 />
               </div>
 
               {/* Linha 4 */}
               <input
                 type="text"
+                name="cidadeUf"
                 placeholder="Cidade e Estado"
                 className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
               />
 
               {/* Linha 5 */}
               <div className="grid md:grid-cols-2 gap-4">
-                <select className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option>Tipo de Cliente</option>
-                  <option>Empresa</option>
-                  <option>Integrador / Instalador</option>
+                <select
+                  name="tipoCliente"
+                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Tipo de Cliente
+                  </option>
+                  <option value="empresa">Empresa</option>
+                  <option value="integrador">Integrador / Instalador</option>
                 </select>
-                <select className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option>Tipo de Serviço Necessário</option>
-                  <option>Projeto fotovoltaico com ART</option>
-                  <option>Homologação junto à concessionária</option>
-                  <option>Consultoria técnica em engenharia elétrica</option>
-                  <option>Outro</option>
+
+                <select
+                  name="tipoServico"
+                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Tipo de Serviço Necessário
+                  </option>
+                  <option value="projeto-art">Projeto fotovoltaico com ART</option>
+                  <option value="homologacao">Homologação junto à concessionária</option>
+                  <option value="consultoria">Consultoria técnica em engenharia elétrica</option>
+                  <option value="outro">Outro</option>
                 </select>
               </div>
 
               {/* Linha 6 */}
               <div className="grid md:grid-cols-2 gap-4">
+                {/* Potência como número (permite decimais) */}
                 <input
-                  type="text"
+                  type="number"
+                  name="potencia"
+                  inputMode="decimal"
+                  step="0.1"
+                  min="0"
                   placeholder="Potência estimada do sistema (kWp)"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
+
                 <input
                   type="text"
+                  name="concessionaria"
                   placeholder="Concessionária de Energia (ex.: RGE, CEEE, CPFL)"
                   className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
@@ -595,20 +636,23 @@ export default function Home() {
 
               {/* Linha 7 */}
               <textarea
+                name="descricaoProjeto"
                 placeholder="Descrição do Projeto (detalhes técnicos, necessidades específicas)"
                 className="p-3 border rounded h-28 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
               />
 
               {/* Linha 8 */}
               <input
                 type="file"
+                name="anexos"
                 accept=".pdf,.dwg,.doc,.docx"
                 className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
 
               {/* Consentimento LGPD */}
               <label className="flex items-start gap-2 text-gray-600 text-sm">
-                <input type="checkbox" className="mt-1 w-4 h-4" />
+                <input type="checkbox" className="mt-1 w-4 h-4" required name="lgpdConsent" />
                 <span>
                   Autorizo a Ultratech Sistemas a utilizar meus dados para contato e elaboração de
                   proposta.
