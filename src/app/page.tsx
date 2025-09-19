@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import SmoothScrollLink from "../components/SmoothScrollLink";
 import {
   CheckCircle,
   Home as HomeIcon,
@@ -37,7 +38,7 @@ function Header() {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         {/* Logo */}
-        <Link href="#hero" className="flex items-center gap-2">
+        <SmoothScrollLink to="#hero" className="flex items-center gap-2">
           <Image
             src="/Logo_ULTRATECH_HorizontalRGB.png"
             alt="Ultratech Sistemas"
@@ -45,7 +46,7 @@ function Header() {
             height={40}
             priority
           />
-        </Link>
+        </SmoothScrollLink>
 
         {/* Menu Desktop */}
         <nav
@@ -53,24 +54,21 @@ function Header() {
             scrolled ? "text-gray-800" : "text-white"
           }`}
         >
-          <Link href="#sobre" className="hover:text-orange-400 transition">Sobre</Link>
-          <Link href="#servicos" className="hover:text-orange-400 transition">Serviços</Link>
-          <Link href="#beneficios" className="hover:text-orange-400 transition">Benefícios</Link>
-          <Link href="#como-funciona" className="hover:text-orange-400 transition">Como Funciona</Link>
-          <Link href="#projetos" className="hover:text-orange-400 transition">Projetos</Link>
-          <Link href="#diferenciais" className="hover:text-orange-400 transition">Diferenciais</Link>
-          <Link href="#blog" className="hover:text-orange-400 transition">Blog</Link>
-          <Link href="#formulario" className="hover:text-orange-400 transition">Contato</Link>
+          <SmoothScrollLink to="#beneficios" className="hover:text-orange-400 transition">Benefícios</SmoothScrollLink>
+          <SmoothScrollLink to="#servicos" className="hover:text-orange-400 transition">Serviços</SmoothScrollLink>
+          <SmoothScrollLink to="#projetos" className="hover:text-orange-400 transition">Projetos</SmoothScrollLink>
+          <SmoothScrollLink to="#sobre" className="hover:text-orange-400 transition">Sobre</SmoothScrollLink>
+          <SmoothScrollLink to="#formulario" className="hover:text-orange-400 transition">Contato</SmoothScrollLink>
         </nav>
 
         {/* Botão CTA */}
         <div className="hidden md:block">
-          <Link
-            href="#formulario"
+          <SmoothScrollLink
+            to="#formulario"
             className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-orange-400 transition"
           >
             Solicitar Orçamento
-          </Link>
+          </SmoothScrollLink>
         </div>
       </div>
     </header>
@@ -92,6 +90,9 @@ export default function Home() {
     );
     return () => clearInterval(timer);
   }, [slides.length]);
+
+  // Verificação de ambiente para carregar Analytics e SpeedInsights apenas em produção
+  const isProduction = process.env.NODE_ENV === 'production';
 
   return (
     <div className="font-sans">
@@ -117,340 +118,617 @@ export default function Home() {
         ))}
 
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
-          <h1 className="text-4xl md:text-6xl font-bold text-white max-w-3xl leading-tight">
-            Transformamos energia em economia e sustentabilidade
+          <h1 className="text-4xl md:text-6xl font-bold text-white max-w-4xl leading-tight">
+            Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor
           </h1>
-          <p className="mt-6 text-lg md:text-xl text-gray-200 max-w-2xl">
-            Engenharia especializada e consultoria personalizada para projetos
-            solares e elétricos.
+          <p className="mt-6 text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed">
+            Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.
           </p>
-          <Link
-            href="#formulario"
-            className="mt-8 bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-orange-400 transition"
-          >
-            Solicite seu projeto agora
-          </Link>
-        </div>
-      </section>
+          
+          {/* CTAs específicos para diferentes públicos */}
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <SmoothScrollLink
+              to="#formulario"
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-orange-400 transition font-semibold"
+            >
+              Para Instaladores
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#formulario"
+              className="bg-orange-500 text-white px-6 py-3 rounded-lg shadow hover:bg-orange-600 transition font-semibold"
+            >
+              Para Empresas
+            </SmoothScrollLink>
+          </div>
 
-      {/* ===== 2. QUEM SOMOS ===== */}
-      <section id="sobre" className="py-20 bg-white text-center">
-        <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-gray-800">Quem Somos</h2>
-          <p className="mt-6 text-gray-600">
-            A <span className="font-semibold">Ultratech Sistemas</span> é uma
-            empresa especializada em energia solar e elétrica, com valores de
-            inovação, sustentabilidade e eficiência.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-6">
-            <Image
-              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
-              alt="Equipe de engenheiros"
-              width={300}
-              height={200}
-              className="rounded-lg shadow"
-            />
-            <Image
-              src="/images/solEnergia.jpg"
-              alt="Escritório Ultratech"
-              width={300}
-              height={200}
-              className="rounded-lg shadow"
-            />
+          {/* Indicadores de confiança */}
+          <div className="mt-12 flex flex-wrap justify-center gap-8 text-sm text-gray-300">
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-green-400" />
+              <span>CREA Ativo</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-green-400" />
+              <span>ART Disponível</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-green-400" />
+              <span>Homologação Garantida</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-green-400" />
+              <span>Suporte Técnico</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ===== 3. O QUE FAZEMOS ===== */}
+      {/* ===== 2. BENEFÍCIOS / DIFERENCIAIS ===== */}
+      <section id="beneficios" className="py-20 bg-white text-center">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Por que Escolher a Ultratech?</h2>
+          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+            Somos especialistas em engenharia para o setor de energia solar e elétrica, 
+            oferecendo soluções técnicas que aceleram seus projetos e garantem conformidade.
+          </p>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="bg-blue-50 p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+              <div className="text-4xl mb-4">⚡</div>
+              <h3 className="font-semibold text-blue-600 text-lg mb-2">Homologação Ágil</h3>
+              <p className="text-gray-600 text-sm">
+                Processo rápido junto às concessionárias, sem burocracias desnecessárias.
+              </p>
+            </div>
+            
+            <div className="bg-orange-50 p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+              <div className="text-4xl mb-4">📑</div>
+              <h3 className="font-semibold text-orange-600 text-lg mb-2">Conformidade Total</h3>
+              <p className="text-gray-600 text-sm">
+                Projetos em conformidade com normas ANEEL e ABNT, garantindo aprovação.
+              </p>
+            </div>
+            
+            <div className="bg-green-50 p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+              <div className="text-4xl mb-4">🤝</div>
+              <h3 className="font-semibold text-green-600 text-lg mb-2">Suporte Especializado</h3>
+              <p className="text-gray-600 text-sm">
+                Apoio técnico completo para instaladores e empresas parceiras.
+              </p>
+            </div>
+            
+            <div className="bg-purple-50 p-6 rounded-lg shadow hover:shadow-md transition-shadow">
+              <div className="text-4xl mb-4">💰</div>
+              <h3 className="font-semibold text-purple-600 text-lg mb-2">Eficiência Energética</h3>
+              <p className="text-gray-600 text-sm">
+                Redução de custos e aumento da eficiência energética dos projetos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 3. SERVIÇOS B2B ===== */}
       <section id="servicos" className="py-20 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold text-gray-800">O que Fazemos</h2>
-          <div className="mt-12 grid md:grid-cols-3 gap-10">
-            <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
-              <h3 className="font-semibold text-orange-600">
-                Energia Solar Fotovoltaica
-              </h3>
-              <p className="mt-2 text-gray-600">
-                Residencial, comercial e industrial, com máxima eficiência.
-              </p>
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
+          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+            Soluções técnicas especializadas para diferentes perfis de clientes no setor energético.
+          </p>
+          
+          {/* Para Empresas */}
+          <div className="mb-16">
+            <div className="bg-blue-600 text-white p-6 rounded-t-lg">
+              <h3 className="text-2xl font-bold mb-2">🏢 Para Empresas</h3>
+              <p className="text-blue-100">Soluções completas para empresas do setor energético</p>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
-              <h3 className="font-semibold text-orange-600">
-                Projetos Elétricos
-              </h3>
-              <p className="mt-2 text-gray-600">
-                Consultoria, adequação NR-10 e laudos técnicos.
-              </p>
+            <div className="bg-white p-8 rounded-b-lg shadow-lg">
+              <div className="grid md:grid-cols-3 gap-8 text-left">
+                <div className="p-6 border-l-4 border-blue-600">
+                  <h4 className="font-semibold text-blue-600 text-lg mb-3">Projetos de Usinas Fotovoltaicas</h4>
+                  <ul className="text-gray-600 text-sm space-y-2">
+                    <li>• Dimensionamento técnico</li>
+                    <li>• Análise de viabilidade</li>
+                    <li>• Projeto executivo completo</li>
+                    <li>• Homologação ANEEL</li>
+                  </ul>
+                </div>
+                <div className="p-6 border-l-4 border-orange-500">
+                  <h4 className="font-semibold text-orange-500 text-lg mb-3">Eficiência Energética</h4>
+                  <ul className="text-gray-600 text-sm space-y-2">
+                    <li>• Auditoria energética</li>
+                    <li>• Redução de custos</li>
+                    <li>• Otimização de sistemas</li>
+                    <li>• Monitoramento de performance</li>
+                    <li>• Termografia</li>
+                  </ul>
+                </div>
+                <div className="p-6 border-l-4 border-green-500">
+                  <h4 className="font-semibold text-green-500 text-lg mb-3">Engenharia Elétrica</h4>
+                  <ul className="text-gray-600 text-sm space-y-2">
+                    <li>• Projetos industriais</li>
+                    <li>• Instalações prediais</li>
+                    <li>• Laudos técnicos</li>
+                  </ul>
+                </div>
+              </div>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow hover:shadow-md">
-              <h3 className="font-semibold text-orange-600">
-                Eficiência Energética
-              </h3>
-              <p className="mt-2 text-gray-600">
-                Soluções de sustentabilidade e redução de custos.
-              </p>
+          </div>
+
+          {/* Para Instaladores */}
+          <div>
+            <div className="bg-orange-500 text-white p-6 rounded-t-lg">
+              <h3 className="text-2xl font-bold mb-2">🔧 Para Instaladores</h3>
+              <p className="text-orange-100">Suporte técnico especializado para profissionais</p>
+            </div>
+            <div className="bg-white p-8 rounded-b-lg shadow-lg">
+              <div className="grid md:grid-cols-3 gap-8 text-left">
+                <div className="p-6 border-l-4 border-orange-500">
+                  <h4 className="font-semibold text-orange-500 text-lg mb-3">Projetos e ART</h4>
+                  <ul className="text-gray-600 text-sm space-y-2">
+                    <li>• Projetos sob demanda</li>
+                    <li>• Emissão de ART</li>
+                    <li>• Documentação técnica</li>
+                    <li>• Aprovação CREA</li>
+                  </ul>
+                </div>
+                <div className="p-6 border-l-4 border-blue-600">
+                  <h4 className="font-semibold text-blue-600 text-lg mb-3">Homologação</h4>
+                  <ul className="text-gray-600 text-sm space-y-2">
+                    <li>• Processo junto à concessionária</li>
+                    <li>• Documentação completa</li>
+                    <li>• Acompanhamento de status</li>
+                    <li>• Resolução de pendências</li>
+                  </ul>
+                </div>
+                <div className="p-6 border-l-4 border-green-500">
+                  <h4 className="font-semibold text-green-500 text-lg mb-3">Suporte Técnico</h4>
+                  <ul className="text-gray-600 text-sm space-y-2">
+                    <li>• Consultoria especializada</li>
+                    <li>• Resolução de problemas</li>
+                    <li>• Treinamento técnico</li>
+                    <li>• Acompanhamento pós-instalação</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== 4. BENEFÍCIOS ===== */}
-      <section id="beneficios" className="py-20 bg-white text-center">
-        <h2 className="text-3xl font-bold text-gray-800">Benefícios da Energia Solar</h2>
-        <div className="mt-12 grid md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6">
-          <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Redução de Custos</h3>
-            <p className="text-gray-600">Economia de até 95% na conta de luz.</p>
-          </div>
-          <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Retorno Garantido</h3>
-            <p className="text-gray-600">Payback médio entre 3 a 5 anos.</p>
-          </div>
-          <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Valorização</h3>
-            <p className="text-gray-600">Imóvel mais atrativo e valorizado.</p>
-          </div>
-          <div className="p-6 bg-green-50 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Sustentabilidade</h3>
-            <p className="text-gray-600">
-              Menor impacto ambiental, energia limpa.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 5. COMO FUNCIONA ===== */}
-      <section id="como-funciona" className="py-20 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold text-gray-800">Como Funciona</h2>
-        <div className="mt-12 grid md:grid-cols-5 gap-6 max-w-6xl mx-auto px-6">
-          <div>
-            <HomeIcon className="w-10 h-10 text-orange-400 mx-auto" />
-            <p className="mt-3 text-blue-600">Análise de Viabilidade</p>
-          </div>
-          <div>
-            <Wrench className="w-10 h-10 text-orange-400 mx-auto" />
-            <p className="mt-3 text-blue-600">Visita Técnica</p>
-          </div>
-          <div>
-            <Users className="w-10 h-10 text-orange-400 mx-auto" />
-            <p className="mt-3 text-blue-600">Projeto por Engenheiros</p>
-          </div>
-          <div>
-            <CheckCircle className="w-10 h-10 text-orange-400 mx-auto" />
-            <p className="mt-3 text-blue-600">Instalação e Homologação</p>
-          </div>
-          <div>
-            <Leaf className="w-10 h-10 text-orange-400 mx-auto" />
-            <p className="mt-3 text-blue-600">Acompanhamento</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 6. PROJETOS ===== */}
+      {/* ===== 4. CASOS DE SUCESSO ===== */}
       <section id="projetos" className="py-20 bg-white text-center">
-        <h2 className="text-3xl font-bold text-gray-800">Projetos Realizados</h2>
-        <div className="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
-          <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
-            <Image
-              src="https://images.unsplash.com/photo-1509395176047-4a66953fd231"
-              alt="Residencial"
-              width={400}
-              height={250}
-              className="object-cover w-full h-48"
-            />
-            <div className="p-4">
-              <h3 className="font-semibold">Residencial</h3>
-              <p className="text-sm text-gray-600">
-                Economia de 80%. Potência: 5kWp.
-              </p>
+        <h2 className="text-3xl font-bold text-gray-800 mb-4">Casos de Sucesso</h2>
+        <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+          Projetos realizados com excelência técnica e agilidade na homologação.
+        </p>
+        
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div className="text-3xl mb-4">🏭</div>
+            <h3 className="font-semibold text-blue-600 text-lg mb-2">Usina Industrial</h3>
+            <p className="text-sm text-gray-600 mb-3">
+              <strong>74kWp homologado em 30 dias</strong><br/>
+              Caxias do Sul/RS
+            </p>
+            <div className="text-xs text-gray-500">
+              ✓ Projeto executivo completo<br/>
+              ✓ Homologação RGE Sul<br/>
+              ✓ ART emitida em 48h
             </div>
           </div>
-          <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
-            <Image
-              src="/images/solEnergia.jpg"
-              alt="Comercial"
-              width={400}
-              height={250}
-              className="object-cover w-full h-48"
-            />
-            <div className="p-4">
-              <h3 className="font-semibold">Comercial</h3>
-              <p className="text-sm text-gray-600">
-                Redução de 70%. Potência: 20kWp.
-              </p>
+          
+          <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div className="text-3xl mb-4">🏢</div>
+            <h3 className="font-semibold text-orange-600 text-lg mb-2">Comercial</h3>
+            <p className="text-sm text-gray-600 mb-3">
+              <strong>65kWp homologado em 20 dias</strong><br/>
+              Caxias do Sul/RS
+            </p>
+            <div className="text-xs text-gray-500">
+              ✓ Eficiência energética otimizada<br/>
+              ✓ Homologação CEEE Equatorial<br/>
+              ✓ Suporte técnico contínuo
             </div>
           </div>
-          <div className="bg-gray-100 rounded-lg shadow overflow-hidden">
-            <Image
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
-              alt="Industrial"
-              width={400}
-              height={250}
-              className="object-cover w-full h-48"
-            />
-            <div className="p-4">
-              <h3 className="font-semibold">Industrial</h3>
-              <p className="text-sm text-gray-600">
-                Economia de R$ 500 mil/ano. Potência: 100kWp.
-              </p>
+          
+          <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div className="text-3xl mb-4">🏠</div>
+            <h3 className="font-semibold text-green-600 text-lg mb-2">Residencial</h3>
+            <p className="text-sm text-gray-600 mb-3">
+              <strong>25kWp homologado em 8 dias</strong><br/>
+              Quarai/RS
+            </p>
+            <div className="text-xs text-gray-500">
+              ✓ Projeto personalizado<br/>
+              ✓ Homologação RGE Sul<br/>
+              ✓ Instalação supervisionada
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-12 bg-gray-50 p-8 rounded-lg max-w-4xl mx-auto">
+          <h3 className="text-xl font-semibold text-gray-800 mb-4">Nossos Números</h3>
+          <div className="grid md:grid-cols-4 gap-6 text-center">
+            <div>
+              <div className="text-3xl font-bold text-blue-600">1500+</div>
+              <div className="text-sm text-gray-600">Projetos Homologados</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-orange-500">98%</div>
+              <div className="text-sm text-gray-600">Taxa de Aprovação</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-green-500">15</div>
+              <div className="text-sm text-gray-600">Dias Média Homologação</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-purple-500">24h</div>
+              <div className="text-sm text-gray-600">Emissão de ART</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== 7. DIFERENCIAIS ===== */}
-      <section id="diferenciais" className="py-20 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold text-gray-800">Nossos Diferenciais</h2>
-        <div className="mt-12 grid md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6">
-          <div className="bg-white p-6 rounded-lg shadow">
-            <Award className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Engenheiros CREA</h3>
+      {/* ===== 5. QUEM SOMOS ===== */}
+      <section id="sobre" className="py-20 bg-gray-50 text-center">
+        <div className="max-w-5xl mx-auto px-6">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Quem Somos</h2>
+          <p className="text-lg text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
+            A <span className="font-semibold text-blue-600">Ultratech Sistemas</span> é uma
+            empresa de engenharia especializada em energia solar e elétrica, focada em 
+            <span className="font-semibold"> integradores e empresas do setor energético</span>. 
+            Com mais de 5 anos de experiência, oferecemos consultoria técnica, ART, 
+            homologação junto às concessionárias e soluções sob medida para aumentar 
+            a eficiência e segurança dos seus projetos.
+          </p>
+          
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <div className="bg-white p-6 rounded-lg shadow">
+              <div className="text-3xl mb-4">🎓</div>
+              <h3 className="font-semibold text-blue-600 mb-2">Experiência Técnica</h3>
+              <p className="text-sm text-gray-600">
+                Engenheiros registrados no CREA com especialização em energia solar e elétrica.
+              </p>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow">
+              <div className="text-3xl mb-4">⚡</div>
+              <h3 className="font-semibold text-orange-500 mb-2">Agilidade</h3>
+              <p className="text-sm text-gray-600">
+                Processos otimizados para homologação rápida e emissão de ART em até 24h.
+              </p>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow">
+              <div className="text-3xl mb-4">🤝</div>
+              <h3 className="font-semibold text-green-500 mb-2">Parceria</h3>
+              <p className="text-sm text-gray-600">
+                Relacionamento de longo prazo com instaladores e empresas do setor.
+              </p>
+            </div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow">
-            <Users className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Atendimento Personalizado</h3>
+
+          <div className="flex justify-center w-full max-w-3xl mx-auto">
+  <div className="w-full aspect-video rounded-lg shadow overflow-hidden">
+    <video
+      src="/videoEnergiasolar.mp4"
+      title="Ultratech Sistemas Energia Solar"
+      className="w-full aspect-video rounded-lg shadow"
+      autoPlay={true}
+      muted
+      loop
+    />
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      {/* ===== 6. DEPOIMENTOS ===== */}
+      <section className="py-20 bg-white text-center">
+        <h2 className="text-3xl font-bold text-gray-800 mb-4">O que Nossos Clientes Dizem</h2>
+        <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+          Depoimentos de integradores e empresas que confiam na nossa expertise técnica.
+        </p>
+        
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+          <div className="bg-gray-50 p-6 rounded-lg shadow">
+            <div className="text-yellow-400 text-2xl mb-4">⭐⭐⭐⭐⭐</div>
+            <p className="text-gray-600 italic mb-4">
+              "A Ultratech nos ajudou a homologar 15 projetos em apenas 2 meses. 
+              A agilidade e qualidade técnica são impressionantes."
+            </p>
+            <div className="text-sm">
+              <div className="font-semibold text-blue-600">João Silva</div>
+              <div className="text-gray-500">Integradora Solar RS</div>
+            </div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow">
-            <Wrench className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Suporte Pós-Instalação</h3>
+          
+          <div className="bg-gray-50 p-6 rounded-lg shadow">
+            <div className="text-yellow-400 text-2xl mb-4">⭐⭐⭐⭐⭐</div>
+            <p className="text-gray-600 italic mb-4">
+              "Excelente suporte técnico! Nosso projeto de 25kWp foi aprovado 
+              em tempo recorde. Recomendo para qualquer integrador."
+            </p>
+            <div className="text-sm">
+              <div className="font-semibold text-blue-600">Bruno</div>
+              <div className="text-gray-500">VWM Energia Solar</div>
+            </div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow">
-            <CheckCircle className="w-10 h-10 text-blue-600 mx-auto" />
-            <h3 className="mt-4 font-semibold text-orange-400">Garantia de Performance</h3>
+          
+          <div className="bg-gray-50 p-6 rounded-lg shadow">
+            <div className="text-yellow-400 text-2xl mb-4">⭐⭐⭐⭐⭐</div>
+            <p className="text-gray-600 italic mb-4">
+              "Profissionais qualificados e processos bem estruturados. 
+              Nossa empresa economizou muito tempo e dinheiro."
+            </p>
+            <div className="text-sm">
+              <div className="font-semibold text-blue-600">Lucio</div>
+              <div className="text-gray-500">Fronteira Sul Energia</div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ===== 8. BLOG ===== */}
-      <section id="blog" className="py-20 bg-white text-center">
-        <h2 className="text-3xl font-bold text-gray-800">Conteúdo Educativo</h2>
-        <div className="mt-12 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
-          <div className="bg-gray-100 p-6 rounded-lg shadow">
-            <BookOpen className="w-8 h-8 text-orange-400 mx-auto" />
-            <h3 className="mt-4 font-semibold">Artigos</h3>
-            <p className="text-gray-600 text-sm">
-              Leia conteúdos sobre energia solar e sustentabilidade.
-            </p>
-          </div>
-          <div className="bg-gray-100 p-6 rounded-lg shadow">
-            <BookOpen className="w-8 h-8 text-orange-400 mx-auto" />
-            <h3 className="mt-4 font-semibold">Vídeos</h3>
-            <p className="text-gray-600 text-sm">
-              Explicações rápidas e visuais sobre projetos e economia.
-            </p>
-          </div>
-          <div className="bg-gray-100 p-6 rounded-lg shadow">
-            <BookOpen className="w-8 h-8 text-orange-400 mx-auto" />
-            <h3 className="mt-4 font-semibold">Checklist Gratuito</h3>
-            <p className="text-gray-600 text-sm">
-              O que considerar antes de investir em energia solar.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 9. CHAMADA FINAL ===== */}
+      {/* ===== 7. CHAMADA FINAL ===== */}
       <section
         id="cta"
         className="py-20 bg-blue-600 text-white text-center relative"
       >
         <h2 className="text-3xl font-bold">
-          Pronto para economizar na sua conta de luz?
+          Pronto para otimizar seus projetos com engenharia especializada?
         </h2>
-        <p className="mt-4 max-w-2xl mx-auto">
-          Invista em sustentabilidade e transforme seu imóvel com energia solar.
+        <p className="mt-4 max-w-3xl mx-auto text-lg">
+          Conte com nossa consultoria técnica, ART, homologação e soluções sob medida 
+          para aumentar a eficiência e segurança dos seus projetos de energia solar e elétrica.
         </p>
-        <Link
-          href="#formulario"
-          className="mt-8 inline-block bg-white text-orange-400 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
-        >
-          Solicite seu projeto gratuito
-        </Link>
+        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+          <SmoothScrollLink
+            to="#formulario"
+            className="inline-block bg-white text-orange-400 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+          >
+            Para Integradores
+          </SmoothScrollLink>
+          <SmoothScrollLink
+            to="#formulario"
+            className="inline-block bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600 transition"
+          >
+            Para Empresas
+          </SmoothScrollLink>
+        </div>
       </section>
 
-      {/* ===== 10. FORMULÁRIO ===== */}
+      {/* ===== 8. FORMULÁRIO ===== */}
       <section id="formulario" className="py-20 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold text-gray-800">Solicite seu Orçamento</h2>
-        <form className="mt-10 max-w-2xl mx-auto grid gap-6 text-left">
-          <input
-            type="text"
-            placeholder="Nome completo"
-            className="p-3 border rounded text-gray-400"
-          />
-          <input
-            type="email"
-            placeholder="E-mail"
-            className="p-3 border rounded text-gray-400"
-          />
-          <input
-            type="tel"
-            placeholder="Telefone"
-            className="p-3 border rounded text-gray-400"
-          />
-          <select className="p-3 border rounded text-gray-400">
-            <option>Tipo de Imóvel</option>
-            <option>Residencial</option>
-            <option>Comercial</option>
-            <option>Industrial</option>
-          </select>
-          <input
-            type="text"
-            placeholder="Localização do Projeto"
-            className="p-3 border rounded text-gray-400"
-          />
-          <input
-            type="text"
-            placeholder="Consumo médio (kWh ou R$)"
-            className="p-3 border rounded text-gray-400"
-          />
-          <textarea
-            placeholder="Mensagem"
-            className="p-3 border rounded h-32 text-gray-400"
-          />
-          <button className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-orange-400 transition">
-            Quero meu orçamento
-          </button>
-        </form>
+        <h2 className="text-3xl font-bold text-gray-800">Solicite sua Consultoria</h2>
+        <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+          Preencha o formulário e nossa equipe técnica entrará em contato para entender suas necessidades.
+        </p>
+        
+        <div className="mt-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+         {/* Formulário B2B / Integradores */}
+<div className="bg-white p-8 rounded-lg shadow-lg">
+  <h3 className="text-xl font-semibold text-gray-800 mb-6">
+    Formulário de Contato - Ultratech Sistemas
+  </h3>
+  <form className="grid gap-6 text-left">
+    {/* Linha 1 */}
+    <div className="grid md:grid-cols-2 gap-4">
+      <input
+        type="text"
+        placeholder="Nome da Empresa / Integrador"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <input
+        type="text"
+        placeholder="CNPJ"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    {/* Linha 2 */}
+    <div className="grid md:grid-cols-2 gap-4">
+      <input
+        type="text"
+        placeholder="Nome do Responsável Técnico"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <input
+        type="text"
+        placeholder="Cargo / Função do Responsável"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    {/* Linha 3 */}
+    <div className="grid md:grid-cols-2 gap-4">
+      <input
+        type="email"
+        placeholder="E-mail de Contato"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <input
+        type="tel"
+        placeholder="Telefone / WhatsApp"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    {/* Linha 4 */}
+    <input
+      type="text"
+      placeholder="Cidade e Estado"
+      className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+
+    {/* Linha 5 */}
+    <div className="grid md:grid-cols-2 gap-4">
+      <select className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option>Tipo de Cliente</option>
+        <option>Empresa</option>
+        <option>Integrador / Instalador</option>
+      </select>
+      <select className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option>Tipo de Serviço Necessário</option>
+        <option>Projeto fotovoltaico com ART</option>
+        <option>Homologação junto à concessionária</option>
+        <option>Consultoria técnica em engenharia elétrica</option>
+        <option>Outro</option>
+      </select>
+    </div>
+
+    {/* Linha 6 */}
+    <div className="grid md:grid-cols-2 gap-4">
+      <input
+        type="text"
+        placeholder="Potência estimada do sistema (kWp)"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <input
+        type="text"
+        placeholder="Concessionária de Energia (ex.: RGE, CEEE, CPFL)"
+        className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+
+    {/* Linha 7 */}
+    <textarea
+      placeholder="Descrição do Projeto (detalhes técnicos, necessidades específicas)"
+      className="p-3 border rounded h-28 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+
+    {/* Linha 8 */}
+    <input
+      type="file"
+      accept=".pdf,.dwg,.doc,.docx"
+      className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+
+    {/* Consentimento LGPD */}
+    <label className="flex items-start gap-2 text-gray-600 text-sm">
+      <input type="checkbox" className="mt-1 w-4 h-4" />
+      <span>
+        Autorizo a Ultratech Sistemas a utilizar meus dados para contato e
+        elaboração de proposta.
+      </span>
+    </label>
+
+    {/* Botão */}
+    <button
+      type="submit"
+      className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-orange-400 transition font-semibold"
+    >
+      Enviar Solicitação
+    </button>
+  </form>
+</div>
+
+
+
+          {/* WhatsApp e Contato Direto */}
+          <div className="bg-white p-8 rounded-lg shadow-lg">
+            <h3 className="text-2xl font-semibold text-gray-800 mb-6">Contato Direto</h3>
+            
+            <div className="space-y-6">
+              <div className="text-center">
+                <div className="text-5xl mb-4">📱</div>
+                <h4 className="font-semibold text-green-600 mb-2">WhatsApp</h4>
+                <p className="text-sm text-gray-600 mb-4">
+                  Fale diretamente com nossa equipe técnica
+                </p>
+                <a
+                  href="https://wa.me/5554999961487?text=Olá! Gostaria de solicitar uma consultoria técnica para projeto de energia solar."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-semibold"
+                >
+                  Conversar no WhatsApp
+                </a>
+              </div>
+
+              <div className="border-t pt-6">
+                <h4 className="font-semibold text-blue-600 mb-4">Informações de Contato</h4>
+                <div className="space-y-3 text-sm text-gray-600">
+                  <div className="flex items-center gap-3">
+                    <Phone className="w-5 h-5 text-blue-600" />
+                    <span>(54) 99961-4879</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-blue-600" />
+                    <span>ultratechsistemas@gmail.com</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-5 h-5 text-blue-600" />
+                    <span>Caxias do Sul - RS</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded-lg">
+                <h5 className="font-semibold text-blue-800 mb-2">⚡ Resposta Rápida</h5>
+                <p className="text-sm text-blue-700">
+                  Nossa equipe responde em até 30 minutos durante o horário comercial.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ===== 11. RODAPÉ ===== */}
       <footer className="bg-gray-900 text-gray-300 py-10">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
-          <div>
-            <h3 className="font-semibold text-white">Contato</h3>
-            <p className="flex items-center gap-2 mt-2">
-              <Phone size={16} /> (54) 99999-9999
-            </p>
-            <p className="flex items-center gap-2 mt-2">
-              <Mail size={16} /> contato@ultratechsistemas.com.br
-            </p>
-            <p className="flex items-center gap-2 mt-2">
-              <MapPin size={16} /> Caxias do Sul - RS
-            </p>
-          </div>
+            <div>
+              <h3 className="font-semibold text-white">Contato</h3>
+              <p className="flex items-center gap-2 mt-2">
+                <Phone size={16} /> (54) 99961-4879
+              </p>
+              <p className="flex items-center gap-2 mt-2">
+                <Mail size={16} /> ultratechsistemas@gmail.com
+              </p>
+              <p className="flex items-center gap-2 mt-2">
+                <MapPin size={16} /> Caxias do Sul - RS
+              </p>
+              <div className="mt-3">
+                <h4 className="font-medium text-white text-sm mb-1">Horário de Atendimento</h4>
+                <p className="text-gray-300 text-sm">Segunda a Sexta: 09:00 - 18:00</p>
+              </div>
+            </div>
           <div>
             <h3 className="font-semibold text-white">Mapa do Site</h3>
             <ul className="mt-2 space-y-2 text-sm">
-              <li><Link href="#sobre">Sobre</Link></li>
-              <li><Link href="#servicos">Serviços</Link></li>
-              <li><Link href="#projetos">Projetos</Link></li>
-              <li><Link href="#blog">Blog</Link></li>
-              <li><Link href="#formulario">Contato</Link></li>
+              <li><SmoothScrollLink to="#sobre">Sobre</SmoothScrollLink></li>
+              <li><SmoothScrollLink to="#servicos">Serviços</SmoothScrollLink></li>
+              <li><SmoothScrollLink to="#beneficios">Benefícios</SmoothScrollLink></li>
+              <li><SmoothScrollLink to="#projetos">Projetos</SmoothScrollLink></li>
+              <li><SmoothScrollLink to="#formulario">Contato</SmoothScrollLink></li>
             </ul>
           </div>
-          <div>
-            <h3 className="font-semibold text-white">Redes Sociais</h3>
-            <p className="mt-2">[links para Instagram / LinkedIn / Facebook]</p>
-          </div>
+            <div>
+              <h3 className="font-semibold text-white">Redes Sociais</h3>
+              <div className="mt-2 space-y-2">
+                <p className="flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                  </svg>
+                  <a href="https://www.instagram.com/ultratechsistemas/" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition">Instagram</a>
+                </p>
+                <p className="flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  <a href="https://www.facebook.com/ultratechsistemas/" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition">Facebook</a>
+                </p>
+              </div>
+            </div>
         </div>
         <div className="mt-10 text-center text-sm text-gray-500">
-          © 2025 Ultratech Sistemas. Todos os direitos reservados.
+          © {new Date().getFullYear()} Ultratech Sistemas. Todos os direitos reservados.
         </div>
       </footer>
+
+      {/* Analytics e SpeedInsights - apenas em produção */}
+      {isProduction && <Analytics />}
+      {isProduction && <SpeedInsights />}
     </div>
   );
 }

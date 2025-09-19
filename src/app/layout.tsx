@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
   description:
-    "Projetos de energia solar, sistemas elétricos e consultoria em engenharia. Economia, sustentabilidade e eficiência para residências e empresas.",
+    "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
   keywords: [
     "energia solar",
     "painéis solares",
@@ -26,40 +15,86 @@ export const metadata: Metadata = {
     "sustentabilidade",
     "Ultratech Sistemas",
   ],
+  alternates: {
+    canonical: "https://ultratechsistemas.com.br",
+  },
   openGraph: {
     title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
     description:
       "Soluções inteligentes em energia solar e elétrica para residências e empresas.",
-    url: "https://www.ultratechsistemas.com.br",
+    url: "https://ultratechsistemas.com.br",
     siteName: "Ultratech Sistemas",
     images: [
       {
-        url: "/images/og-image.png", // imagem de preview (1200x630 recomendado)
+        url: "https://ultratechsistemas.com.br/Logo_ULTRATECH_HorizontalRGB.png",
         width: 1200,
         height: 630,
-        alt: "Ultratech Sistemas Energia Solar",
+        alt: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
       },
     ],
-    locale: "pt_BR",
-    type: "website",
   },
-  verification: {
-    google: "nVNJ-ZkNN39Lbz1Nu3nr8boppxClK8gYEcyBsHjAexM", // código do Google Search Console
+  twitter: {
+    card: "summary_large_image",
+    title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+    description:
+      "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
+    images: ["https://ultratechsistemas.com.br/og-image.jpg"],
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="pt-br">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="pt-BR">
+      <head>
+        {/* Google AdSense */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2168289191342379"
+          crossOrigin="anonymous"
+        />
+        
+        {/* JSON-LD para LocalBusiness */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "Ultratech Sistemas",
+              url: "https://ultratechsistemas.com.br",
+              logo: "https://ultratechsistemas.com.br/logoUltratechAzul.jpeg",
+              image: "https://ultratechsistemas.com.br/Logo_ULTRATECH_HorizontalRGB.png",
+              description:
+  "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Rua Henrique Leonardi, 645",
+                addressLocality: "Caxias do Sul",
+                addressRegion: "RS",
+                postalCode: "95095-180",
+                addressCountry: "BR",
+              },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: "-29.196015653901288",
+                longitude: "-51.206360044175945",
+              },
+              telephone: "+55-54-9999-61487",
+              priceRange: "$$",
+              openingHours: "Mo-Fr 09:00-18:00",
+              sameAs: [
+                "https://www.instagram.com/ultratech_projetos/",
+                "https://www.facebook.com/profile.php?id=61576290656674",
+              ],
+            }),
+          }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
