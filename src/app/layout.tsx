@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
     description:
       "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
-    images: ["https://ultratechsistemas.com.br/og-image.jpg"],
+    images: ["https://ultratechsistemas.com.br/public/imagens/solEnergia.jpg"],
   },
 };
 
