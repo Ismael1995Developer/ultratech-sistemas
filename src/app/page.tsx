@@ -427,8 +427,8 @@ export default function Home() {
                 preload="metadata"
                 poster="/public/logoUltratechAzul.jpeg"
               >
-                <source src="/video/videoenergiasolar.mp4" type="video/mp4" />
-                <source src="/video/videoenergiasolar.webm" type="video/webm" />
+                <source src="/video/videoEnergiasolar.mp4" type="video/mp4" />
+                <source src="/video/videoEnergiasolar.webm" type="video/webm" />
                 Seu navegador não suporta vídeo HTML5.
               </video>
             </div>
