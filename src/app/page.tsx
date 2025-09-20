@@ -29,7 +29,7 @@ function Header() {
         {/* Logo */}
         <SmoothScrollLink to="#hero" className="flex items-center gap-2">
           <Image
-            src="/Logo_ULTRATECH_HorizontalRGB.png"
+            src="/images/Logo_ULTRATECH_HorizontalRGB.png"
             alt="Ultratech Sistemas"
             width={160}
             height={40}
