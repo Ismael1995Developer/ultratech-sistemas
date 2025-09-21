@@ -3,9 +3,26 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
+  metadataBase: new URL("https://ultratechsistemas.com.br"),
+  title: {
+    default: "Ultratech Sistemas — Energia Solar e Engenharia Elétrica",
+    template: "%s | Ultratech Sistemas",
+  },
   description:
     "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#ff6b00" }],
+  },
   keywords: [
     "energia solar",
     "painéis solares",
@@ -16,10 +33,8 @@ export const metadata: Metadata = {
     "sustentabilidade",
     "Ultratech Sistemas",
   ],
-  alternates: {
-    canonical: "https://ultratechsistemas.com.br",
-  },
   openGraph: {
+    type: "website",
     title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
     description:
       "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor.",
@@ -41,12 +56,36 @@ export const metadata: Metadata = {
       "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
     images: ["https://ultratechsistemas.com.br/public/imagens/solEnergia.jpg"],
   },
+  alternates: { canonical: "https://ultratechsistemas.com.br" },
+  category: "technology",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        {/* Inicializa tema/dark/hc antes de pintar a página */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{
+            var t=localStorage.getItem('theme');
+            var r=document.documentElement;
+            r.classList.remove('dark','hc');
+            if(t==='dark') r.classList.add('dark');
+            else if(t==='hc') r.classList.add('hc');
+            else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+              r.classList.add('dark');
+            }
+          }catch(e){}})();`}
+        </Script>
+        {/* Mudança de layout dark/laght */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`try {
+             const s = localStorage.getItem('theme');
+             const m = window.matchMedia('(prefers-color-scheme: dark)').matches;
+             const t = s ?? (m ? 'dark' : 'light');
+             document.documentElement.classList.toggle('dark', t === 'dark');
+           } catch {}`}
+        </Script>
         {/* Google AdSense */}
         <Script
           async

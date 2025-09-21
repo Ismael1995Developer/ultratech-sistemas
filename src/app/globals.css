@@ -1,26 +1,161 @@
+/* app/globals.css — Tailwind v4 */
 @import "tailwindcss";
 
+/* ===== TOKENS DE COR EM HSL (sem o hsl()): ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* neutros */
+  --bg: 0 0% 100%;
+  --fg: 224 14% 14%;
+  --muted: 220 14% 96%;
+  --muted-fg: 224 10% 35%;
+  --border: 220 13% 86%;
+
+  /* marca (laranja) */
+  --brand: 25 100% 52%;
+  --brand-fg: 0 0% 100%;
+  --brand-50: 25 100% 97%;
+  --brand-100: 25 100% 93%;
+  --brand-200: 25 100% 86%;
+  --brand-300: 25 100% 74%;
+  --brand-400: 25 100% 63%;
+  --brand-500: 25 100% 52%;
+  --brand-600: 25 92% 44%;
+  --brand-700: 25 85% 36%;
+  --brand-800: 25 78% 30%;
+  --brand-900: 25 70% 24%;
+
+  /* estados */
+  --success: 142 70% 35%;
+  --warning: 38 92% 50%;
+  --danger: 0 85% 50%;
+
+  /* ==== PALETA AZUL ==== */
+  --blue-50: 213 100% 97%;
+  --blue-100: 214 95% 93%;
+  --blue-200: 213 97% 87%;
+  --blue-300: 212 96% 78%;
+  --blue-400: 213 94% 68%;
+  --blue-500: 217 91% 60%;
+  --blue-600: 221 83% 53%;
+  --blue-700: 224 76% 48%;
+  --blue-800: 226 71% 40%;
+  --blue-900: 224 64% 33%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  color-scheme: dark;
+  --bg: 222 47% 8%;
+  --fg: 210 40% 98%;
+  --muted: 217 33% 12%;
+  --muted-fg: 215 20% 72%;
+  --border: 217 19% 27%;
+  --brand-fg: 0 0% 100%;
+  /* Se quiser, escureça levemente o azul para dark: */
+  /* --blue-500: 221 83% 56%; --blue-600: 224 76% 52%; */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.hc {
+  color-scheme: light;
+  --bg: 0 0% 100%;
+  --fg: 0 0% 0%;
+  --muted: 0 0% 96%;
+  --muted-fg: 0 0% 10%;
+  --border: 0 0% 20%;
+  --brand: 25 100% 40%;
+  --brand-fg: 0 0% 100%;
+  /* Azul com mais contraste, se necessário: */
+  /* --blue-600: 221 100% 35%; */
 }
 
+/* ===== MAPEAMENTO PARA UTILITÁRIOS DO TAILWIND v4 =====
+   Com @theme e --color-*, você ganha classes como text-blue-600, bg-brand-500, etc.
+*/
+@theme {
+  /* neutros */
+  --color-bg: hsl(var(--bg));
+  --color-fg: hsl(var(--fg));
+  --color-muted: hsl(var(--muted));
+  --color-muted-fg: hsl(var(--muted-fg));
+  --color-border: hsl(var(--border));
+
+  /* marca */
+  --color-brand-50: hsl(var(--brand-50));
+  --color-brand-100: hsl(var(--brand-100));
+  --color-brand-200: hsl(var(--brand-200));
+  --color-brand-300: hsl(var(--brand-300));
+  --color-brand-400: hsl(var(--brand-400));
+  --color-brand-500: hsl(var(--brand-500));
+  --color-brand-600: hsl(var(--brand-600));
+  --color-brand-700: hsl(var(--brand-700));
+  --color-brand-800: hsl(var(--brand-800));
+  --color-brand-900: hsl(var(--brand-900));
+  --color-brand: hsl(var(--brand)); /* atalho */
+
+  /* azul */
+  --color-blue-50: hsl(var(--blue-50));
+  --color-blue-100: hsl(var(--blue-100));
+  --color-blue-200: hsl(var(--blue-200));
+  --color-blue-300: hsl(var(--blue-300));
+  --color-blue-400: hsl(var(--blue-400));
+  --color-blue-500: hsl(var(--blue-500));
+  --color-blue-600: hsl(var(--blue-600));
+  --color-blue-700: hsl(var(--blue-700));
+  --color-blue-800: hsl(var(--blue-800));
+  --color-blue-900: hsl(var(--blue-900));
+  --color-blue: hsl(var(--blue-600)); /* atalho p/ “blue” */
+}
+
+/* ===== RESET DO BODY (usar os tokens unificados bg/fg) ===== */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+}
+body {
+  background: hsl(var(--bg));
+  color: hsl(var(--fg));
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    "Helvetica Neue",
+    "Noto Sans",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    sans-serif;
+}
+
+@layer utilities {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 font-semibold shadow
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition;
+    background: hsl(var(--brand-700));
+    color: hsl(var(--brand-fg));
+  }
+  .btn-primary:hover {
+    background: hsl(var(--brand-600));
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 font-semibold shadow
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition;
+    background: hsl(var(--success));
+    color: #fff;
+  }
+  .btn-success:hover {
+    filter: brightness(1.1);
+  }
+
+  .btn-outline-brand {
+    @apply inline-flex items-center justify-center rounded-lg px-6 py-3 font-semibold border transition;
+    background: #fff;
+    color: hsl(var(--brand-700));
+    border-color: hsl(var(--brand-300));
+  }
+  .btn-outline-brand:hover {
+    background: hsl(var(--brand-50));
+  }
 }

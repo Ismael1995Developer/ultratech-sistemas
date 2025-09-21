@@ -7,6 +7,7 @@ import Image from "next/image";
 import SmoothScrollLink from "../components/SmoothScrollLink";
 import { CheckCircle, Mail, Phone, MapPin } from "lucide-react";
 import { Instagram, Facebook } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToglle";
 
 function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,9 +23,14 @@ function Header() {
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
-        scrolled ? "bg-white shadow-md" : "bg-transparent"
+        scrolled ? "bg-white dark:bg-[hsl(var(--bg))] shadow-md" : "bg-transparent"
       }`}
     >
+      <nav
+        className={`hidden md:flex gap-8 font-medium ${
+          scrolled ? "text-gray-800 dark:text-[hsl(var(--fg))]" : "text-white"
+        }`}
+      ></nav>
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         {/* Logo */}
         <SmoothScrollLink to="#hero" className="flex items-center gap-2">
@@ -61,18 +67,38 @@ function Header() {
         </nav>
 
         {/* Botão CTA */}
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center">
           <SmoothScrollLink
             to="#formulario"
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-orange-400 transition"
+            className="px-4 py-2 rounded-lg shadow transition
+               bg-[hsl(var(--brand-700))] text-[hsl(var(--brand-fg))]
+               hover:bg-[hsl(var(--brand-600))]
+               focus-visible:outline-none focus-visible:ring-2
+               focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2"
           >
             Solicitar Orçamento
           </SmoothScrollLink>
+          <ThemeToggle />
         </div>
       </div>
     </header>
   );
 }
+<div className="hidden md:flex items-center">
+  <SmoothScrollLink
+    to="#formulario"
+    className="px-4 py-2 rounded-lg shadow transition
+               bg-[hsl(var(--brand-700))] text-[hsl(var(--brand-fg))]
+               hover:bg-[hsl(var(--brand-600))]
+               focus-visible:outline-none focus-visible:ring-2
+               focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2"
+  >
+    Solicitar Orçamento
+  </SmoothScrollLink>
+
+  {/* Toggle dark/light ao lado */}
+  <ThemeToggle />
+</div>;
 
 export default function Home() {
   const slides = [
@@ -127,14 +153,19 @@ export default function Home() {
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <SmoothScrollLink
               to="#formulario"
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-orange-400 transition font-semibold"
+              className="bg-[hsl(var(--brand-600))] text-[hsl(var(--brand-fg))] px-6 py-3 rounded-lg shadow
+             hover:bg-[hsl(var(--blue-800))] font-semibold
+             focus-visible:outline-none focus-visible:ring-2
+             focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
             >
               Para Instaladores
             </SmoothScrollLink>
             <SmoothScrollLink
               to="#formulario"
-              className="bg-green-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg shadow
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-orange-600"
+              className="bg-[hsl(var(--success))] text-white px-6 py-3 rounded-lg shadow
+              hover:bg-[hsl(var(--danger))] font-semibold
+              focus-visible:outline-none focus-visible:ring-2
+              focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
             >
               Para Empresas
             </SmoothScrollLink>
@@ -260,14 +291,16 @@ export default function Home() {
 
           {/* Para Instaladores */}
           <div>
-            <div className="bg-orange-600 text-white p-6 rounded-t-lg">
+            <div className="p-6 rounded-t-lg bg-[hsl(var(--brand-600))] text-[hsl(var(--brand-fg))]">
               <h3 className="text-2xl font-bold mb-2">🔧 Para Instaladores</h3>
               <p className="text-orange-100">Suporte técnico especializado para profissionais</p>
             </div>
             <div className="bg-white p-8 rounded-b-lg shadow-lg">
               <div className="grid md:grid-cols-3 gap-8 text-left">
                 <div className="p-6 border-l-4 border-orange-500">
-                  <h4 className="font-semibold text-orange-500 text-lg mb-3">Projetos e ART</h4>
+                  <h4 className="font-semibold text-[hsl(var(--brand-700))] text-lg mb-3">
+                    Projetos e ART
+                  </h4>
                   <ul className="text-gray-600 text-sm space-y-2">
                     <li>• Projetos sob demanda</li>
                     <li>• Emissão de ART</li>
@@ -285,7 +318,9 @@ export default function Home() {
                   </ul>
                 </div>
                 <div className="p-6 border-l-4 border-green-500">
-                  <h4 className="font-semibold text-green-500 text-lg mb-3">Suporte Técnico</h4>
+                  <h4 className="font-semibold text-[hsl(var(--success))] text-lg mb-3">
+                    Suporte Técnico
+                  </h4>
                   <ul className="text-gray-600 text-sm space-y-2">
                     <li>• Consultoria especializada</li>
                     <li>• Resolução de problemas</li>
@@ -493,13 +528,19 @@ export default function Home() {
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <SmoothScrollLink
             to="#formulario"
-            className="inline-block bg-white text-orange-400 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+            className="bg-[hsl(var(--brand-500))] text-[hsl(var(--brand-fg))] px-6 py-3 rounded-lg shadow
+             hover:bg-[hsl(var(--blue-800))] font-semibold
+             focus-visible:outline-none focus-visible:ring-2
+             focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
           >
             Para Integradores
           </SmoothScrollLink>
           <SmoothScrollLink
             to="#formulario"
-            className="inline-block bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600 transition"
+            className="bg-[hsl(var(--success))] text-white px-6 py-3 rounded-lg shadow
+              hover:bg-[hsl(var(--danger))] font-semibold
+              focus-visible:outline-none focus-visible:ring-2
+              focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
           >
             Para Empresas
           </SmoothScrollLink>
@@ -650,17 +691,38 @@ export default function Home() {
               />
 
               {/* Linha 8 */}
-              <input
-                type="file"
-                name="anexos"
-                accept=".pdf,.dwg,.doc,.docx"
-                className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
+              <div>
+                <label htmlFor="anexos" className="block text-sm font-medium text-gray-800">
+                  Anexos
+                </label>
+                <input
+                  id="anexos"
+                  name="anexos"
+                  type="file"
+                  accept=".pdf,.dwg,.doc,.docx"
+                  className="mt-1 p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  aria-describedby="anexos-help"
+                  multiple
+                />
+                <p id="anexos-help" className="mt-1 text-sm text-muted-fg">
+                  Formatos permitidos: PDF, DWG, DOC, DOCX.
+                </p>
+              </div>
 
               {/* Consentimento LGPD */}
-              <label className="flex items-start gap-2 text-gray-600 text-sm">
-                <input type="checkbox" className="mt-1 w-4 h-4" required name="lgpdConsent" />
-                <span>
+              <label htmlFor="lgpd" className="inline-flex items-start gap-2">
+                <input
+                  id="lgpd"
+                  name="lgpd"
+                  type="checkbox"
+                  required
+                  className="mt-1 h-4 w-4 rounded bg-white border border-black
+             dark:border-white accent-blue-600
+             focus-visible:outline-none focus-visible:ring-2
+             focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                />
+
+                <span className="text-gray-600">
                   Autorizo a Ultratech Sistemas a utilizar meus dados para contato e elaboração de
                   proposta.
                 </span>
