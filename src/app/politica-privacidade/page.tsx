@@ -49,10 +49,10 @@ export default function PoliticaPrivacidade() {
             </h2>
             <div className="prose prose-gray dark:prose-invert max-w-none text-gray-900 dark:text-white">
               <p className="text-gray-900 dark:text-white">
-                A <strong>Ultratech Sistemas</strong> ("nós", "nosso" ou "empresa") está
-                comprometida com a proteção da privacidade e dos dados pessoais de nossos usuários.
-                Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e
-                protegemos suas informações pessoais em conformidade com:
+                A <strong>Ultratech Sistemas</strong> (&ldquo;nós&rdquo;, &ldquo;nosso&rdquo; ou
+                &ldquo;empresa&rdquo;) está comprometida com a proteção da privacidade e dos dados
+                pessoais de nossos usuários. Esta Política de Privacidade descreve como coletamos,
+                usamos, armazenamos e protegemos suas informações pessoais em conformidade com:
               </p>
               <ul className="text-gray-900 dark:text-white">
                 <li className="text-gray-900 dark:text-white">

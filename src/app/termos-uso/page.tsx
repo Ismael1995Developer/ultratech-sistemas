@@ -57,8 +57,8 @@ export default function TermosUso() {
               <p className="text-gray-900 dark:text-white">
                 Bem-vindo aos serviços da{" "}
                 <strong className="text-gray-900 dark:text-white">Ultratech Sistemas</strong>. Estes
-                Termos de Uso ("Termos") regem o uso de nossos serviços de engenharia elétrica e
-                energia solar.
+                Termos de Uso (&ldquo;Termos&rdquo;) regem o uso de nossos serviços de engenharia
+                elétrica e energia solar.
               </p>
               <p className="text-gray-900 dark:text-white">
                 Ao acessar ou utilizar nossos serviços, você concorda em cumprir e estar vinculado a
@@ -79,21 +79,23 @@ export default function TermosUso() {
               <ul className="text-gray-900 dark:text-white">
                 <li className="text-gray-900 dark:text-white">
                   <strong className="text-gray-900 dark:text-white">
-                    "Empresa" ou "Ultratech"
+                    &ldquo;Empresa&rdquo; ou &ldquo;Ultratech&rdquo;
                   </strong>{" "}
                   refere-se à Ultratech Sistemas
                 </li>
                 <li className="text-gray-900 dark:text-white">
-                  <strong className="text-gray-900 dark:text-white">"Cliente" ou "Usuário"</strong>{" "}
+                  <strong className="text-gray-900 dark:text-white">
+                    &ldquo;Cliente&rdquo; ou &ldquo;Usuário&rdquo;
+                  </strong>{" "}
                   refere-se à pessoa física ou jurídica que utiliza nossos serviços
                 </li>
                 <li className="text-gray-900 dark:text-white">
-                  <strong className="text-gray-900 dark:text-white">"Serviços"</strong> incluem
-                  projetos de engenharia, ART, homologação e consultoria técnica
+                  <strong className="text-gray-900 dark:text-white">&ldquo;Serviços&rdquo;</strong>{" "}
+                  incluem projetos de engenharia, ART, homologação e consultoria técnica
                 </li>
                 <li className="text-gray-900 dark:text-white">
-                  <strong className="text-gray-900 dark:text-white">"Site"</strong> refere-se ao
-                  website ultratechsistemas.com.br
+                  <strong className="text-gray-900 dark:text-white">&ldquo;Site&rdquo;</strong>{" "}
+                  refere-se ao website ultratechsistemas.com.br
                 </li>
               </ul>
             </div>

@@ -42,7 +42,7 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
 
     script.onload = () => {
       window.dataLayer = window.dataLayer || [];
-      function gtag(...args: any[]) {
+      function gtag(...args: unknown[]) {
         window.dataLayer.push(args);
       }
       window.gtag = gtag;
@@ -95,8 +95,8 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
 // Extensão do Window para TypeScript
 declare global {
   interface Window {
-    gtag: (...args: any[]) => void;
-    dataLayer: any[];
-    fbq: (...args: any[]) => void;
+    gtag: (...args: unknown[]) => void;
+    dataLayer: unknown[];
+    fbq: (...args: unknown[]) => void;
   }
 }

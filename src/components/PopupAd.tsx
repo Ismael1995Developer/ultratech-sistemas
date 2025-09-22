@@ -47,6 +47,10 @@ export default function PopupAd() {
       <div
         className="fixed inset-0 bg-black bg-opacity-50 z-50 transition-opacity duration-300"
         onClick={handleClose}
+        onKeyDown={(e) => e.key === "Escape" && handleClose()}
+        role="button"
+        tabIndex={0}
+        aria-label="Fechar popup"
       />
 
       {/* Popup */}
@@ -118,8 +122,8 @@ export default function PopupAd() {
             {/* Destaque */}
             <div className="bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 p-4 rounded-lg mb-6">
               <p className="text-sm text-gray-800 dark:text-gray-200 text-center font-medium">
-                "Nunca mais você vai usar as velhas planilhas do Excel ou do Word. Gere a partir de
-                agora propostas profissionais de maneira rápida e fácil."
+                &ldquo;Nunca mais você vai usar as velhas planilhas do Excel ou do Word. Gere a
+                partir de agora propostas profissionais de maneira rápida e fácil.&rdquo;
               </p>
             </div>
 
