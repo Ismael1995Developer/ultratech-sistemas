@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import SmoothScrollLink from "../components/SmoothScrollLink";
-import { CheckCircle, Mail, Phone, MapPin } from "lucide-react";
+import { CheckCircle, Mail, Phone, MapPin, XCircle } from "lucide-react";
 import { Instagram, Facebook } from "lucide-react";
 import PopupAd from "../components/PopupAd";
 import PriceTablePopup from "../components/PriceTablePopup";
@@ -108,9 +108,63 @@ export default function Home() {
   const [current, setCurrent] = useState(0);
   const [isAnnual, setIsAnnual] = useState(false);
   const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const handlePlanToggle = (annual: boolean) => {
     setIsAnnual(annual);
+  };
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitMessage(null);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const data = {
+        empresa: formData.get("empresa"),
+        telefone: formData.get("telefone"),
+        responsavel: formData.get("responsavel"),
+        cargo: formData.get("cargo"),
+        email: formData.get("email"),
+        cpfCnpj: formData.get("CPF"),
+        cidade: formData.get("cidade"),
+        estado: formData.get("estado"),
+        tipoCliente: formData.get("tipoCliente"),
+        tipoServico: formData.get("tipoServico"),
+        potencia: formData.get("potencia"),
+        concessionaria: formData.get("concessionaria"),
+        descricaoProjeto: formData.get("descricaoProjeto"),
+        lgpd: formData.get("lgpd") === "on",
+      };
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        setSubmitMessage({ type: "success", text: result.message });
+        // Limpa o formulário
+        e.currentTarget.reset();
+      } else {
+        setSubmitMessage({ type: "error", text: result.error || "Erro ao enviar solicitação" });
+      }
+    } catch (error) {
+      console.error("Erro ao enviar formulário:", error);
+      setSubmitMessage({ type: "error", text: "Erro de conexão. Tente novamente." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const calculatePrice = (monthlyPrice: number) => {
@@ -993,7 +1047,7 @@ export default function Home() {
               Formulário de Contato - Ultratech Sistemas
             </h3>
 
-            <form className="grid gap-6 text-left">
+            <form onSubmit={handleFormSubmit} className="grid gap-6 text-left">
               {/* Linha 1 */}
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
@@ -1332,12 +1386,37 @@ export default function Home() {
                 </span>
               </label>
 
+              {/* Mensagem de Feedback */}
+              {submitMessage && (
+                <div
+                  className={`p-4 rounded-lg ${
+                    submitMessage.type === "success"
+                      ? "bg-green-50 border border-green-200 text-green-800"
+                      : "bg-red-50 border border-red-200 text-red-800"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    {submitMessage.type === "success" ? (
+                      <CheckCircle className="w-5 h-5 text-green-600" />
+                    ) : (
+                      <XCircle className="w-5 h-5 text-red-600" />
+                    )}
+                    <span className="font-medium">{submitMessage.text}</span>
+                  </div>
+                </div>
+              )}
+
               {/* Botão */}
               <button
                 type="submit"
-                className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                disabled={isSubmitting}
+                className={`px-6 py-3 rounded-lg font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 transition ${
+                  isSubmitting
+                    ? "bg-gray-400 text-gray-200 cursor-not-allowed"
+                    : "bg-blue-700 text-white hover:bg-blue-800"
+                }`}
               >
-                Enviar Solicitação
+                {isSubmitting ? "Enviando..." : "Enviar Solicitação"}
               </button>
             </form>
           </div>

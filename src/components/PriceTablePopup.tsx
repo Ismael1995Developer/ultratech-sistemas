@@ -1,7 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Calculator, MessageCircle } from "lucide-react";
+import { X, Calculator, MessageCircle, Tag, CheckCircle, XCircle } from "lucide-react";
+import {
+  validateCoupon,
+  applyDiscount,
+  calculateDiscountAmount,
+  type CouponData,
+} from "../lib/couponValidator";
 
 interface PriceTablePopupProps {
   isOpen: boolean;
@@ -32,6 +38,10 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
   const [breakdown, setBreakdown] = useState<
     Array<{ range: string; power: number; price: number; total: number }>
   >([]);
+  const [couponCode, setCouponCode] = useState<string>("");
+  const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
+  const [couponError, setCouponError] = useState<string>("");
+  const [finalPrice, setFinalPrice] = useState<number>(0);
 
   const calculatePrice = (powerValue: number) => {
     if (powerValue <= 0) {
@@ -102,11 +112,47 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
 
     setCalculatedPrice(total);
     setBreakdown(breakdownItems);
+
+    // Recalcula o preço final com cupom aplicado
+    if (appliedCoupon) {
+      const discountedPrice = applyDiscount(total, appliedCoupon.discountPercentage);
+      setFinalPrice(discountedPrice);
+    } else {
+      setFinalPrice(total);
+    }
   };
 
   useEffect(() => {
     calculatePrice(power);
-  }, [power]);
+  }, [power, appliedCoupon]);
+
+  const handleCouponSubmit = () => {
+    if (!couponCode.trim()) {
+      setCouponError("Digite um código de cupom");
+      return;
+    }
+
+    const coupon = validateCoupon(couponCode);
+
+    if (coupon) {
+      setAppliedCoupon(coupon);
+      setCouponError("");
+      // Recalcula o preço com o desconto
+      const discountedPrice = applyDiscount(calculatedPrice, coupon.discountPercentage);
+      setFinalPrice(discountedPrice);
+    } else {
+      setCouponError("Cupom inválido ou expirado");
+      setAppliedCoupon(null);
+      setFinalPrice(calculatedPrice);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponCode("");
+    setCouponError("");
+    setFinalPrice(calculatedPrice);
+  };
 
   const handlePowerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseFloat(e.target.value) || 0;
@@ -114,23 +160,36 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
   };
 
   const generateWhatsAppMessage = () => {
+    const discountAmount = appliedCoupon
+      ? calculateDiscountAmount(calculatedPrice, appliedCoupon.discountPercentage)
+      : 0;
+
     const message = `Olá! Gostaria de solicitar uma proposta para projeto de energia solar.
 
 📊 *Informações do Projeto:*
 • Potência: ${power} kWp
-• Valor estimado: R$ ${calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+• Valor base: R$ ${calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
 
 ${
-  breakdown.length > 0
-    ? `📋 *Detalhamento do Cálculo:*
+  appliedCoupon
+    ? `🎫 *Cupom Aplicado:*
+• Código: ${appliedCoupon.code}
+• Desconto: ${appliedCoupon.discountPercentage}% (R$ ${discountAmount.toLocaleString("pt-BR", { minimumFractionDigits: 2 })})
+• Valor final: R$ ${finalPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+
+`
+    : ""
+}${
+      breakdown.length > 0
+        ? `📋 *Detalhamento do Cálculo:*
 ${breakdown
   .map(
     (item) =>
       `• ${item.range}: ${item.power} kWp × R$ ${item.price}/kWp = R$ ${item.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`
   )
   .join("\n")}`
-    : ""
-}
+        : ""
+    }
 
 Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.`;
 
@@ -209,11 +268,88 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
                   </div>
                   <div className="text-center">
                     <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                      R$ {calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                      R$ {finalPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                     </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Valor Total</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      {appliedCoupon ? "Valor Final" : "Valor Total"}
+                    </div>
+                    {appliedCoupon && (
+                      <div className="text-xs text-green-600 dark:text-green-400 mt-1">
+                        Desconto: {appliedCoupon.discountPercentage}%
+                      </div>
+                    )}
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Campo de Cupom */}
+            <div className="mb-8">
+              <h4 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Cupom de Desconto
+              </h4>
+              <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                {!appliedCoupon ? (
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex-1">
+                      <label
+                        htmlFor="coupon-input"
+                        className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                      >
+                        Código do Cupom
+                      </label>
+                      <input
+                        id="coupon-input"
+                        type="text"
+                        value={couponCode}
+                        onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                        placeholder="Digite o código do cupom"
+                        className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                      />
+                      {couponError && (
+                        <div className="flex items-center gap-2 mt-2 text-red-600 dark:text-red-400 text-sm">
+                          <XCircle className="w-4 h-4" />
+                          {couponError}
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-end">
+                      <button
+                        onClick={handleCouponSubmit}
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors cursor-pointer flex items-center gap-2"
+                      >
+                        <Tag className="w-4 h-4" />
+                        Aplicar Cupom
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg border border-green-200 dark:border-green-700">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
+                        <div>
+                          <div className="font-semibold text-green-800 dark:text-green-200">
+                            Cupom Aplicado: {appliedCoupon.code}
+                          </div>
+                          <div className="text-sm text-green-600 dark:text-green-400">
+                            {appliedCoupon.description}
+                          </div>
+                          <div className="text-sm text-green-600 dark:text-green-400">
+                            Desconto de {appliedCoupon.discountPercentage}% aplicado
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        onClick={handleRemoveCoupon}
+                        className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors cursor-pointer"
+                        title="Remover cupom"
+                      >
+                        <XCircle className="w-5 h-5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -286,6 +422,30 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
                         R$ {calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                       </div>
                     </div>
+                    {appliedCoupon && (
+                      <>
+                        <div className="flex justify-between items-center py-2 border-t border-blue-200 dark:border-blue-700">
+                          <div className="text-sm font-medium text-gray-800 dark:text-gray-200">
+                            Desconto ({appliedCoupon.code}): {appliedCoupon.discountPercentage}%
+                          </div>
+                          <div className="text-sm font-semibold text-red-600 dark:text-red-400">
+                            -R${" "}
+                            {calculateDiscountAmount(
+                              calculatedPrice,
+                              appliedCoupon.discountPercentage
+                            ).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center py-2 pt-4 border-t-2 border-green-300 dark:border-green-600">
+                          <div className="text-lg font-bold text-gray-800 dark:text-white">
+                            Valor Final
+                          </div>
+                          <div className="text-lg font-bold text-green-600 dark:text-green-400">
+                            R$ {finalPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
