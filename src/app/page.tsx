@@ -1486,12 +1486,9 @@ export default function Home() {
 
       {/* Popup Ad */}
       <PopupAd />
-      
+
       {/* Price Table Popup */}
-      <PriceTablePopup 
-        isOpen={isPricePopupOpen} 
-        onClose={() => setIsPricePopupOpen(false)} 
-      />
+      <PriceTablePopup isOpen={isPricePopupOpen} onClose={() => setIsPricePopupOpen(false)} />
     </div>
   );
 }

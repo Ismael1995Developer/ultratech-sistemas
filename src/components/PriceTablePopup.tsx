@@ -29,7 +29,9 @@ const priceRanges: PriceRange[] = [
 export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProps) {
   const [power, setPower] = useState<number>(0);
   const [calculatedPrice, setCalculatedPrice] = useState<number>(0);
-  const [breakdown, setBreakdown] = useState<Array<{ range: string; power: number; price: number; total: number }>>([]);
+  const [breakdown, setBreakdown] = useState<
+    Array<{ range: string; power: number; price: number; total: number }>
+  >([]);
 
   const calculatePrice = (powerValue: number) => {
     if (powerValue <= 0) {
@@ -39,7 +41,8 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
     }
 
     let total = 0;
-    const breakdownItems: Array<{ range: string; power: number; price: number; total: number }> = [];
+    const breakdownItems: Array<{ range: string; power: number; price: number; total: number }> =
+      [];
     let remainingPower = powerValue;
 
     // Primeira faixa: até 7,5 kWp (Fast Track)
@@ -69,9 +72,9 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
     // Demais faixas
     for (let i = 1; i < priceRanges.length; i++) {
       const range = priceRanges[i];
-      
+
       if (remainingPower <= 0) break;
-      
+
       if (range.max === null) {
         // Acima de 500 kWp - sob consulta
         breakdownItems.push({
@@ -115,12 +118,19 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
 
 📊 *Informações do Projeto:*
 • Potência: ${power} kWp
-• Valor estimado: R$ ${calculatedPrice.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+• Valor estimado: R$ ${calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
 
-${breakdown.length > 0 ? `📋 *Detalhamento do Cálculo:*
-${breakdown.map(item => 
-  `• ${item.range}: ${item.power} kWp × R$ ${item.price}/kWp = R$ ${item.total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
-).join('\n')}` : ''}
+${
+  breakdown.length > 0
+    ? `📋 *Detalhamento do Cálculo:*
+${breakdown
+  .map(
+    (item) =>
+      `• ${item.range}: ${item.power} kWp × R$ ${item.price}/kWp = R$ ${item.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`
+  )
+  .join("\n")}`
+    : ""
+}
 
 Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.`;
 
@@ -180,13 +190,16 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
               <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
                 <div className="flex flex-col sm:flex-row gap-4 items-end">
                   <div className="flex-1">
-                    <label htmlFor="power-input" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label
+                      htmlFor="power-input"
+                      className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >
                       Potência do Projeto (kWp)
                     </label>
                     <input
                       id="power-input"
                       type="number"
-                      value={power || ''}
+                      value={power || ""}
                       onChange={handlePowerChange}
                       placeholder="Ex: 12.5"
                       step="0.1"
@@ -196,7 +209,7 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
                   </div>
                   <div className="text-center">
                     <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                      R$ {calculatedPrice.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                      R$ {calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">Valor Total</div>
                   </div>
@@ -231,7 +244,7 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
                           {range.price === 0 ? (
                             <span className="text-orange-600 font-semibold">Sob consulta</span>
                           ) : (
-                            `R$ ${range.price.toLocaleString('pt-BR')}/kWp`
+                            `R$ ${range.price.toLocaleString("pt-BR")}/kWp`
                           )}
                         </td>
                       </tr>
@@ -250,26 +263,27 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
                 <div className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
                   <div className="space-y-3">
                     {breakdown.map((item, index) => (
-                      <div key={index} className="flex justify-between items-center py-2 border-b border-blue-200 dark:border-blue-700 last:border-b-0">
+                      <div
+                        key={index}
+                        className="flex justify-between items-center py-2 border-b border-blue-200 dark:border-blue-700 last:border-b-0"
+                      >
                         <div className="flex-1">
                           <div className="text-sm font-medium text-gray-800 dark:text-gray-200">
                             {item.range}
                           </div>
                           <div className="text-xs text-gray-600 dark:text-gray-400">
-                            {item.power} kWp × R$ {item.price.toLocaleString('pt-BR')}/kWp
+                            {item.power} kWp × R$ {item.price.toLocaleString("pt-BR")}/kWp
                           </div>
                         </div>
                         <div className="text-sm font-semibold text-blue-600 dark:text-blue-400">
-                          R$ {item.total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                          R$ {item.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                         </div>
                       </div>
                     ))}
                     <div className="flex justify-between items-center py-2 pt-4 border-t-2 border-blue-300 dark:border-blue-600">
-                      <div className="text-lg font-bold text-gray-800 dark:text-white">
-                        Total
-                      </div>
+                      <div className="text-lg font-bold text-gray-800 dark:text-white">Total</div>
                       <div className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                        R$ {calculatedPrice.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                        R$ {calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                       </div>
                     </div>
                   </div>
@@ -286,7 +300,10 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
                 <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                   <li>• O preço base inclui projeto/homologação até 7,5 kWp (Fast Track)</li>
                   <li>• Subestação (quando aplicável) é cobrada à parte</li>
-                  <li>• Serviços adicionais (manutenção, verificação, vistoria, relatórios especiais, etc.) são cobrados à parte conforme escopo</li>
+                  <li>
+                    • Serviços adicionais (manutenção, verificação, vistoria, relatórios especiais,
+                    etc.) são cobrados à parte conforme escopo
+                  </li>
                   <li>• Para acima de 500 kWp, orçamento customizado</li>
                 </ul>
               </div>
