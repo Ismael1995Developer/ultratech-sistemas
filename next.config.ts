@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
 
   // Otimizações experimentais
   experimental: {
-    optimizeCss: true,
     optimizePackageImports: ["lucide-react"],
   },
 
