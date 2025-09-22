@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import CookieBanner from "../components/CookieBanner";
+import CookieScriptManager from "../components/CookieScriptManager";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -64,34 +66,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        {/* Inicializa tema/dark/hc antes de pintar a página */}
-        <Script id="theme-init" strategy="beforeInteractive">
+        {/* Preconnect hints para domínios externos */}
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+        <link rel="preconnect" href="https://fundingchoicesmessages.google.com" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+        {/* DNS prefetch para recursos críticos */}
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://fundingchoicesmessages.google.com" />
+
+        {/* Inicializa tema - sempre light por padrão */}
+        <Script id="theme-init-script" strategy="beforeInteractive">
           {`(function(){try{
             var t=localStorage.getItem('theme');
             var r=document.documentElement;
+            // Remove todas as classes de tema
             r.classList.remove('dark','hc');
-            if(t==='dark') r.classList.add('dark');
-            else if(t==='hc') r.classList.add('hc');
-            else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+            // Aplica apenas se estiver salvo como 'dark', caso contrário mantém light
+            if(t==='dark') {
               r.classList.add('dark');
             }
           }catch(e){}})();`}
         </Script>
-        {/* Mudança de layout dark/laght */}
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`try {
-             const s = localStorage.getItem('theme');
-             const m = window.matchMedia('(prefers-color-scheme: dark)').matches;
-             const t = s ?? (m ? 'dark' : 'light');
-             document.documentElement.classList.toggle('dark', t === 'dark');
-           } catch {}`}
-        </Script>
-        {/* Google AdSense */}
+        {/* Google AdSense - carregamento otimizado */}
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2168289191342379"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
 
         {/* JSON-LD para ProfessionalService */}
@@ -133,7 +136,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <CookieScriptManager>
+          {children}
+          <CookieBanner />
+        </CookieScriptManager>
+      </body>
     </html>
   );
 }

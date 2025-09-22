@@ -3,7 +3,7 @@
 
 /* ===== TOKENS DE COR EM HSL (sem o hsl()): ===== */
 :root {
-  /* neutros */
+  /* neutros - sempre light por padrão */
   --bg: 0 0% 100%;
   --fg: 224 14% 14%;
   --muted: 220 14% 96%;
