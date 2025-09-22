@@ -33,7 +33,7 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
     if (typeof window === "undefined") return;
 
     // Carrega Google Analytics apenas se não estiver já carregado
-    if (window.gtag) return;
+    if (typeof window.gtag === "function") return;
 
     const script = document.createElement("script");
     script.async = true;
@@ -43,7 +43,9 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
     script.onload = () => {
       window.dataLayer = window.dataLayer || [];
       function gtag(...args: unknown[]) {
-        window.dataLayer.push(args);
+        if (window.dataLayer) {
+          window.dataLayer.push(args);
+        }
       }
       window.gtag = gtag;
       gtag("js", new Date());
@@ -71,7 +73,7 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
     if (typeof window === "undefined") return;
 
     // Verifica se já existe
-    if (window.fbq) return;
+    if (typeof window.fbq === "function") return;
 
     const script = document.createElement("script");
     script.innerHTML = `
@@ -95,8 +97,8 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
 // Extensão do Window para TypeScript
 declare global {
   interface Window {
-    gtag: (...args: unknown[]) => void;
-    dataLayer: unknown[];
-    fbq: (...args: unknown[]) => void;
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+    fbq?: (...args: unknown[]) => void;
   }
 }

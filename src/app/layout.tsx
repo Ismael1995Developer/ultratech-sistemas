@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import CookieBanner from "../components/CookieBanner";
 import CookieScriptManager from "../components/CookieScriptManager";
+import ThemeManager from "../components/ThemeManager";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -80,20 +81,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="theme-init-script" strategy="beforeInteractive">
           {`(function(){
             try {
-              // Sempre inicia com light para evitar hidratação
+              // Força tema light no servidor e cliente
               var r = document.documentElement;
               r.classList.remove('dark', 'hc');
-              
-              // Aplica tema salvo apenas após hidratação
-              setTimeout(function() {
-                var t = localStorage.getItem('theme');
-                if (t === 'dark') {
-                  r.classList.add('dark');
-                }
-              }, 0);
+              r.setAttribute('data-theme', 'light');
             } catch(e) {
-              // Fallback: sempre light
-              document.documentElement.classList.remove('dark', 'hc');
+              // Fallback silencioso
             }
           })();`}
         </Script>
@@ -145,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <ThemeManager />
         <CookieScriptManager>
           {children}
           <CookieBanner />
