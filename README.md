@@ -1,195 +1,76 @@
-# Personal Portfolio
+# Ultratech Sistemas – Website Comercial
 
 <p align="center">
-  <img src="./public/logo.png" alt="Logo do projeto" width="160" />
+  <img src="./public/ultratech-logo.png" alt="Ultratech Sistemas" width="180" />
 </p>
 
-## 📖 Descrição do Projeto
+## 📖 Descrição
 
-**Personal Portfolio** é um website de apresentação profissional, com foco em:
+Site institucional da **Ultratech Sistemas** com foco em conversão (solicitar orçamento) e venda recorrente de projetos **Fast Track** (até 7,5 kW), com página de **Planos** (Ultra, Power e UltraPower), portfólio técnico e contatos.
 
-- Perfil e bio do desenvolvedor;
-- Skills e hard skills (Front-end, boas práticas, acessibilidade, performance, SEO técnico);
-- Showcase de projetos com cards, links para repositórios e cases;
-- Padrão de codificação (código limpo, semântico, responsivo);
-- SEO & Open Graph para melhor visualização em mecanismos de busca e compartilhamento;
-- UI consistente com componentes acessíveis.
+**Principais objetivos:**
 
-### Projeto pensado para **desempenho, acessibilidade e escalabilidade**, seguindo boas práticas do ecossistema **React/Next.js**.
+* Apresentar **serviços** (projetos, homologação, consultoria);
+* Vender **assinaturas** (3 planos) e **projetos avulsos**;
+* **Gerar leads** (formulário/WhatsApp com tracking);
+* Cumprir **SEO técnico + LGPD**;
+* Desempenho e acessibilidade (Next/Tailwind).
 
-## 🚀 Como instalar o projeto e rodar
 
-### 🔗 Acesso Web (produção)
 
-O site está hospedado na **Vercel**.  
-URL [https://personal-portfolio-topaz-eight.vercel.app/]
+## 🚀 Produção
 
-## 📂 Estrutura de Pastas
+**Domínio principal:** `https://www.ultratechsistemas.com.br` (Vercel)
+
+### DNS & Deploy
+
+1. Aponte o domínio na Vercel (Project → Settings → Domains).
+2. Certifique canonical e redirects (www → raiz ou vice-versa).
+3. Configure as **ENV** (abaixo) antes do build.
+
+
+## 📂 Estrutura de Pastas (sugerida – App Router)
 
 ```bash
-personal-portfolio/
-├─ app/                    # Rotas/Layouts (se usar App Router)
-│  ├─ layout.tsx
-│  ├─ page.tsx
-│  └─ (projects)/...       # Rotas aninhadas para projetos
-├─ components/             # Componentes reutilizáveis (shadcn/ui + custom)
-├─ lib/                    # Utils, configs (ex.: next-seo.config.ts)
-├─ public/                 # Imagens (logo, fotos, favicons, og-images)
-├─ styles/                 # globals.css, tailwind utilities
-├─ types/                  # Tipagens compartilhadas
-├─ data/                   # JSON/TS com lista de projetos/skills
+ultratech-site/
+├─ app/
+│  ├─ layout.tsx               # metadados globais + GTM/Analytics
+│  ├─ page.tsx                 # Home
+│  ├─ planos/page.tsx          # Tabela Ultra/Power/UltraPower + CTA
+│  ├─ servicos/page.tsx        # Descritivo dos serviços
+│  ├─ portfolio/page.tsx       # Cases e entregáveis
+│  ├─ contato/page.tsx         # Form + WhatsApp
+│  ├─ politicas/privacidade/page.tsx
+│  ├─ politicas/termos/page.tsx
+│  ├─ robots.ts                # robots.txt
+│  ├─ sitemap.ts               # sitemap.xml
+│  └─ api/lead/route.ts        # (opcional) endpoint para leads
+├─ components/                 # Header, Footer, CTA, Cards, PricingTable
+├─ lib/
+│  ├─ seo.ts                   # next-seo helpers (se usar)
+│  └─ schema.ts                # JSON-LD builders
+├─ public/
+│  ├─ ultratech-logo.png
+│  ├─ og-ultratech.jpg
+│  ├─ favicon.ico
+│  └─ icons/*                  # favicons/pwa se desejar
+├─ styles/                     # globals.css
+├─ data/
+│  ├─ planos.ts                # preços/benefícios centralizados
+│  └─ servicos.ts
 ├─ tailwind.config.ts
-├─ postcss.config.js
 ├─ next.config.js
 ├─ tsconfig.json
 └─ package.json
 ```
 
-## ♿ Acessibilidade, SEO e Performance
 
-A11y: componentes Radix + semântica correta + foco/teclado.
 
-SEO: next-seo, metatags OG/Twitter, sitemaps.
+## 🔧 Dependências (ajuste para Next 15.x, coerente com seu build)
 
-Performance: imagens otimizadas (next/image), prefetch de rotas, lazy loading.
-
-Responsividade: Tailwind + breakpoints consistentes.
-
-## 🗂 Versionamento
-
-Versão atual: 1.0.0 (inicial)
-
-# 👤 Autor
-
-_José Ismael Correia_
-
-📧 ismael1995internacional@gmail.com
-
-## 📞 Contato e Suporte
-
-Issues e melhorias: abra uma Issue ou Pull Request no GitHub.
-
-Implantação: verifique o painel da Vercel e logs de build para troubleshooting.
-
-### 💻 Execução local
-
-```bash
-# 1) Clonar o repositório
-git clone https://github.com/<seu-usuario>/<seu-repo>.git
-cd <seu-repo>
-
-# 2) Instalar dependências
-npm install
-# ou
-yarn
-# ou
-pnpm install
-
-# 3) Rodar em desenvolvimento
-npm run dev
-# ou
-yarn dev
-# ou
-pnpm dev
-
-# 4) Acessar
-http://localhost:3000
-
-npm run build
-npm run start
-
-```
-
-## 📌 Como usar o projeto
-
-Edite o conteúdo em app/ ou pages/ (conforme o setup do seu Next.js).
-
-Cadastre seus projetos e skills em fontes de dados (JSON/TS) ou CMS.
-
-Configure SEO em next-seo.config.ts e utilize <DefaultSeo /> / <NextSeo />.
-
-Ajuste tema/estilos em tailwind.config.ts e classes utilitárias.
-
-Atualize imagens (logo, foto de perfil, thumbs) em public/.
-
-## 📜 Licença do Projeto
-
-Este repositório está licenciado sob a MIT License.
-Consulte o arquivo LICENSE
-
-## 💡 Notas:
-
-## 📚 Libs utilizadas
-
-**Next.js**
-– framework React para web moderna
-
-**React**
-– biblioteca UI
-
-**TypeScript**
-– tipagem estática
-
-**Tailwind CSS**
-– estilização utilitária
-
-**shadcn/ui**
-– camada de componentes pronta, sobre Radix
-
-**Radix UI**
-– primitives acessíveis
-
-**next-seo**
-– helpers para SEO
-
-**lucide-react**
-– ícones
-
-## 🛠 Ferramentas, linguagem e frameworks
-
-Linguagem: TypeScript
-
-Frameworks: Next.js, React
-
-Estilos: Tailwind CSS + shadcn/ui
-
-Ícones: lucide-react
-
-SEO: next-seo
-
-Controle de versão: Git + GitHub
-
-CI/CD & Hosting: Vercel
-
-Qualidade de código: ESLint + Prettier
-
-## 📦 Dependências
-
-Runtime (dependencies)
-
-next
-
-react / react-dom
-
-next-seo (MIT)
-
-lucide-react (ISC)
-
-shadcn/ui
-
-Radix UI (MIT)
-
-Desenvolvimento (devDependencies)
-
-typescript, @types/react, @types/node
-
-tailwindcss, postcss, autoprefixer
-
-eslint, eslint-config-next, prettier
-
-```bash
+```json
 {
-  "name": "personal-portfolio",
+  "name": "ultratech-sistemas",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -199,40 +80,319 @@ eslint, eslint-config-next, prettier
     "lint": "next lint"
   },
   "dependencies": {
-    "next": "^14.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "next-seo": "^6.1.0",
-    "lucide-react": "^0.460.0"
+    "next": "15.5.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "next-seo": "6.5.0",
+    "lucide-react": "0.462.0"
   },
   "devDependencies": {
-    "typescript": "^5.4.0",
-    "@types/node": "^20.11.0",
-    "@types/react": "^18.2.0",
-    "tailwindcss": "^3.4.0",
-    "postcss": "^8.4.35",
-    "autoprefixer": "^10.4.20",
-    "eslint": "^9.0.0",
-    "eslint-config-next": "^14.0.0",
-    "prettier": "^3.2.5"
+    "typescript": "5.6.2",
+    "@types/node": "22.7.5",
+    "@types/react": "18.3.5",
+    "tailwindcss": "3.4.14",
+    "postcss": "8.4.47",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.12.0",
+    "eslint-config-next": "15.5.3",
+    "prettier": "3.3.3"
   }
 }
-
 ```
 
-## 📄 Licenças de Terceiros (avisos)
+> **Nota:** No Next 15, `cookies()` e `headers()` são **assíncronos**. Use `await cookies()` (você já recebeu esse ajuste).
 
-Biblioteca / Recurso Licença Fonte
-next-seo MIT GitHub
 
-Radix UI (primitives) MIT radix-ui.com
 
-shadcn/ui MIT ui.shadcn.com
+## 🔐 Variáveis de Ambiente (.env)
 
-lucide-react ISC GitHub
+```env
+NEXT_PUBLIC_SITE_URL=https://www.ultratechsistemas.com.br
+NEXT_PUBLIC_WHATSAPP=5554992143922
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
+NEXT_PUBLIC_GOOGLE_ANALYTICS=G-XXXXXXXXXX
+NEXT_PUBLIC_FACEBOOK_PIXEL=XXXXXXXXXXXXXXX
+```
 
-Tailwind CSS MIT tailwindcss.com
 
-React / React DOM MIT react.dev
 
-Next.js MIT nextjs.org
+## 🧠 Metadados (Next 15 – `app/layout.tsx`)
+
+```tsx
+// app/layout.tsx
+import type { Metadata } from "next";
+import "./globals.css";
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ultratechsistemas.com.br";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl),
+  title: {
+    default: "Ultratech Sistemas – Projetos Fotovoltaicos & Homologação",
+    template: "%s | Ultratech Sistemas"
+  },
+  description:
+    "Projetos fotovoltaicos Fast Track (até 7,5 kW), homologação junto à concessionária e engenharia para micro e minigeração. Planos Ultra, Power e UltraPower com SLA garantido.",
+  keywords: [
+    "projeto fotovoltaico",
+    "energia solar",
+    "homologação",
+    "microgeração",
+    "minigeração",
+    "engenharia elétrica",
+    "Ultratech Sistemas"
+  ],
+  alternates: {
+    canonical: baseUrl
+  },
+  openGraph: {
+    type: "website",
+    url: baseUrl,
+    title: "Ultratech Sistemas – Projetos Fotovoltaicos & Homologação",
+    description:
+      "Escalabilidade e previsibilidade com nossos planos mensais de projetos: Ultra, Power e UltraPower.",
+    images: [{ url: "/og-ultratech.jpg", width: 1200, height: 630, alt: "Ultratech Sistemas" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ultratech Sistemas",
+    description:
+      "Projetos fotovoltaicos e homologação com SLA. Planos Ultra, Power e UltraPower.",
+    images: ["/og-ultratech.jpg"]
+  },
+  robots: { index: true, follow: true }
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+
+## 🤖 Robots e Sitemap
+
+```ts
+// app/robots.ts
+import { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
+  const base = process.env.NEXT_PUBLIC_SITE_URL!;
+  return {
+    rules: [{ userAgent: "*", allow: "/" }],
+    sitemap: `${base}/sitemap.xml`
+  };
+}
+```
+
+```ts
+// app/sitemap.ts
+import { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = process.env.NEXT_PUBLIC_SITE_URL!;
+  return [
+    { url: `${base}/`, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${base}/planos`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/servicos`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/portfolio`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/contato`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/politicas/privacidade`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/politicas/termos`, changeFrequency: "yearly", priority: 0.3 }
+  ];
+}
+```
+
+
+
+## 💳 Página de Planos (preços e bullets centralizados)
+
+```ts
+// data/planos.ts
+export const planos = [
+  {
+    nome: "Ultra",
+    preco: 690,
+    incluso: "2 projetos/mês (≤ 7,5 kW)",
+    excedente: "R$ 449 por projeto",
+    sla: "Até 5 dias úteis",
+    revisoes: "1 por projeto",
+    suporte: "Horário comercial",
+    destaque: false,
+    cta: "Escolher Ultra"
+  },
+  {
+    nome: "Power",
+    preco: 1990,
+    incluso: "5 projetos/mês (≤ 7,5 kW)",
+    excedente: "R$ 399 por projeto",
+    sla: "Até 72h úteis",
+    revisoes: "2 por projeto",
+    suporte: "Prioritário + painel",
+    destaque: true,
+    cta: "Escolher Power"
+  },
+  {
+    nome: "UltraPower",
+    preco: 4990,
+    incluso: "12 projetos/mês (≤ 7,5 kW)",
+    excedente: "R$ 349 por projeto",
+    sla: "24–48h úteis",
+    revisoes: "Ilimitadas (mesmo escopo)",
+    suporte: "Engenheiro dedicado",
+    destaque: false,
+    cta: "Escolher UltraPower"
+  }
+];
+```
+
+> Na UI, renderize a tabela (como no seu design) e **links de ação**: “Assinar no Hotmart” (URLs das três ofertas). Abaixo, seção **Projetos acima de 7,5 kW** com tabela por kWp e nota “Subestação e serviços adicionais: preço à parte”.
+
+
+
+## 🧾 Schema.org (JSON-LD – Organização + Serviço/Oferta)
+
+```tsx
+// lib/schema.ts
+export const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Ultratech Sistemas",
+  url: process.env.NEXT_PUBLIC_SITE_URL,
+  logo: "/ultratech-logo.png",
+  sameAs: [
+    "https://www.instagram.com/ultratechsistemas/"
+  ],
+  contactPoint: [{
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    telephone: "+55-54-99214-3922",
+    areaServed: "BR",
+    availableLanguage: ["Portuguese"]
+  }]
+};
+
+export const offerPlansJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Projetos Fotovoltaicos Fast Track (até 7,5 kW)",
+  provider: { "@type": "Organization", name: "Ultratech Sistemas" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Planos de Assinatura",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "Ultra",
+        price: "690",
+        priceCurrency: "BRL",
+        url: `${process.env.NEXT_PUBLIC_SITE_URL}/planos`
+      },
+      {
+        "@type": "Offer",
+        name: "Power",
+        price: "1990",
+        priceCurrency: "BRL",
+        url: `${process.env.NEXT_PUBLIC_SITE_URL}/planos`
+      },
+      {
+        "@type": "Offer",
+        name: "UltraPower",
+        price: "4990",
+        priceCurrency: "BRL",
+        url: `${process.env.NEXT_PUBLIC_SITE_URL}/planos`
+      }
+    ]
+  }
+};
+```
+
+No layout ou na página de **Planos**, injete:
+
+```tsx
+{/* Dentro do <body> */}
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offerPlansJsonLd) }} />
+```
+
+
+
+## ⚖️ LGPD e Políticas
+
+**Privacidade (resumo para página):**
+
+* Dados coletados: cadastrais e técnicos necessários à elaboração do projeto.
+* Finalidade: **execução de contrato** e atendimento (art. 7º, V e VI, LGPD).
+* Compartilhamento: apenas com **parceiros operacionais** (ex.: concessionária) quando necessário.
+* **Direitos do titular**: acesso, correção, portabilidade, eliminação – e canal de contato.
+* Cookies: banner e preferência do usuário armazenada (use o componente de consentimento; lembre-se do `await cookies()`).
+
+**Termos (pontos-chave):**
+
+* Definição do **escopo** do projeto Fast Track (até 7,5 kW).
+* **SLA** inicia após recepção completa dos insumos.
+* Revisões conforme plano; alterações substanciais geram **nova ordem**.
+* Excedentes e **acima de 7,5 kW**: preços específicos; **subestação** e adicionais à parte.
+* Cancelamento da assinatura no Hotmart; reembolso conforme CDC/execução iniciada.
+
+
+
+## 📈 Tracking & Ads
+
+No `app/layout.tsx`, adicione GTM/GA apenas se houver consentimento (implemente via tag manager + consent mode, se desejar). Exemplo GTM básico:
+
+```tsx
+{/* Head (se preferir via next/script no body) */}
+{process.env.NEXT_PUBLIC_GTM_ID && (
+  <script
+    dangerouslySetInnerHTML={{
+      __html: `
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','${process.env.NEXT_PUBLIC_GTM_ID}');
+      `
+    }}
+  />
+)}
+```
+
+E o `<noscript>` no `<body>` se quiser cobertura.
+
+
+## 🧪 Qualidade
+
+* **ESLint/Prettier** já configurados; rode `npm run lint` em CI.
+* Acessibilidade: uso de semântica HTML e focos visíveis; teste com Lighthouse.
+* Imagens com `next/image`; OG 1200×630.
+
+
+## 💼 Conteúdo das Páginas (resumo)
+
+**Home**
+Hero com proposta de valor + CTA “Solicitar orçamento”. Provas (logos, depoimentos), resumo dos planos, processo em passos, FAQs.
+
+**Planos**
+Tabela Ultra/Power/UltraPower (preços e bullets do `data/planos.ts`), observação de **acima de 7,5 kW** (tabela kWp) e botão **Assinar no Hotmart** para cada oferta.
+
+**Serviços**
+Escopo técnico, entregáveis, concessionárias atendidas, diferenciais (SLA, revisão, documentação).
+
+**Portfólio**
+Cards de cases (sem dados sensíveis), prints dos entregáveis.
+
+**Contato**
+Form (nome, e-mail, telefone, cidade/UF, potência estimada) + WhatsApp. Política de consentimento.
+
+**Políticas**
+Privacidade + Termos (com itens acima).
+
+
+
+
+
+
