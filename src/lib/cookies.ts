@@ -8,9 +8,11 @@ export interface CookieConsent {
   timestamp: string;
 }
 
-export function getCookieConsent(): CookieConsent | null {
+const COOKIE_NAME = "cookie_consent";
+
+export async function getCookieConsent(): Promise<CookieConsent | null> {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const cookieConsent = cookieStore.get(COOKIE_NAME);
 
     if (!cookieConsent) return null;
@@ -22,18 +24,18 @@ export function getCookieConsent(): CookieConsent | null {
   }
 }
 
-export function hasAnalyticsConsent(): boolean {
-  const consent = getCookieConsent();
+export async function hasAnalyticsConsent(): Promise<boolean> {
+  const consent = await getCookieConsent();
   return consent?.analytics ?? false;
 }
 
-export function hasMarketingConsent(): boolean {
-  const consent = getCookieConsent();
+export async function hasMarketingConsent(): Promise<boolean> {
+  const consent = await getCookieConsent();
   return consent?.marketing ?? false;
 }
 
-export function hasPreferencesConsent(): boolean {
-  const consent = getCookieConsent();
+export async function hasPreferencesConsent(): Promise<boolean> {
+  const consent = await getCookieConsent();
   return consent?.preferences ?? false;
 }
 
