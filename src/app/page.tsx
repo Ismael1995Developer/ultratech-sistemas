@@ -153,19 +153,19 @@ export default function Home() {
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <SmoothScrollLink
               to="#formulario"
-              className="bg-[hsl(var(--brand-600))] text-[hsl(var(--brand-fg))] px-6 py-3 rounded-lg shadow
-             hover:bg-[hsl(var(--blue-800))] font-semibold
+              className="bg-orange-600 text-white px-6 py-3 rounded-lg shadow
+             hover:bg-orange-700 font-semibold
              focus-visible:outline-none focus-visible:ring-2
-             focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
+             focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition"
             >
               Para Instaladores
             </SmoothScrollLink>
             <SmoothScrollLink
               to="#formulario"
-              className="bg-[hsl(var(--success))] text-white px-6 py-3 rounded-lg shadow
-              hover:bg-[hsl(var(--danger))] font-semibold
+              className="bg-green-600 text-white px-6 py-3 rounded-lg shadow
+              hover:bg-green-700 font-semibold
               focus-visible:outline-none focus-visible:ring-2
-              focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
+              focus-visible:ring-green-500 focus-visible:ring-offset-2 transition"
             >
               Para Empresas
             </SmoothScrollLink>
@@ -291,7 +291,7 @@ export default function Home() {
 
           {/* Para Instaladores */}
           <div>
-            <div className="p-6 rounded-t-lg bg-[hsl(var(--brand-600))] text-[hsl(var(--brand-fg))]">
+            <div className="p-6 rounded-t-lg bg-orange-600 text-white">
               <h3 className="text-2xl font-bold mb-2">🔧 Para Instaladores</h3>
               <p className="text-orange-100">Suporte técnico especializado para profissionais</p>
             </div>
@@ -318,9 +318,7 @@ export default function Home() {
                   </ul>
                 </div>
                 <div className="p-6 border-l-4 border-green-500">
-                  <h4 className="font-semibold text-[hsl(var(--success))] text-lg mb-3">
-                    Suporte Técnico
-                  </h4>
+                  <h4 className="font-semibold text-green-700 text-lg mb-3">Suporte Técnico</h4>
                   <ul className="text-gray-600 text-sm space-y-2">
                     <li>• Consultoria especializada</li>
                     <li>• Resolução de problemas</li>
@@ -403,7 +401,7 @@ export default function Home() {
               <div className="text-sm text-gray-600">Taxa de Aprovação</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-green-500">15</div>
+              <div className="text-3xl font-bold text-green-600">15</div>
               <div className="text-sm text-gray-600">Dias Média Homologação</div>
             </div>
             <div>
@@ -437,14 +435,14 @@ export default function Home() {
             </div>
             <div className="bg-white p-6 rounded-lg shadow">
               <div className="text-3xl mb-4">⚡</div>
-              <h3 className="font-semibold text-orange-500 mb-2">Agilidade</h3>
+              <h3 className="font-semibold text-orange-600 mb-2">Agilidade</h3>
               <p className="text-sm text-gray-600">
                 Processos otimizados para homologação rápida e emissão de ART em até 24h.
               </p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow">
               <div className="text-3xl mb-4">🤝</div>
-              <h3 className="font-semibold text-green-500 mb-2">Parceria</h3>
+              <h3 className="font-semibold text-green-600 mb-2">Parceria</h3>
               <p className="text-sm text-gray-600">
                 Relacionamento de longo prazo com instaladores e empresas do setor.
               </p>
@@ -528,19 +526,19 @@ export default function Home() {
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <SmoothScrollLink
             to="#formulario"
-            className="bg-[hsl(var(--brand-500))] text-[hsl(var(--brand-fg))] px-6 py-3 rounded-lg shadow
-             hover:bg-[hsl(var(--blue-800))] font-semibold
+            className="bg-orange-600 text-white px-6 py-3 rounded-lg shadow
+             hover:bg-orange-700 font-semibold
              focus-visible:outline-none focus-visible:ring-2
-             focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
+             focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition"
           >
             Para Integradores
           </SmoothScrollLink>
           <SmoothScrollLink
             to="#formulario"
-            className="bg-[hsl(var(--success))] text-white px-6 py-3 rounded-lg shadow
-              hover:bg-[hsl(var(--danger))] font-semibold
+            className="bg-green-600 text-white px-6 py-3 rounded-lg shadow
+              hover:bg-green-700 font-semibold
               focus-visible:outline-none focus-visible:ring-2
-              focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2 transition"
+              focus-visible:ring-green-500 focus-visible:ring-offset-2 transition"
           >
             Para Empresas
           </SmoothScrollLink>
@@ -565,130 +563,293 @@ export default function Home() {
             <form className="grid gap-6 text-left">
               {/* Linha 1 */}
               <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  name="empresa"
-                  placeholder="Nome da Empresa / Integrador"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                />
-                <input
-                  type="text"
-                  name="telefone"
-                  placeholder="Digite seu telefone"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                />
+                <div>
+                  <label htmlFor="empresa" className="block text-sm font-medium text-gray-700 mb-2">
+                    Nome da Empresa / Integrador *
+                  </label>
+                  <input
+                    id="empresa"
+                    type="text"
+                    name="empresa"
+                    placeholder="Digite o nome da empresa ou integrador"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="telefone"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Telefone *
+                  </label>
+                  <input
+                    id="telefone"
+                    type="tel"
+                    name="telefone"
+                    placeholder="(XX) XXXXX-XXXX"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                  />
+                </div>
               </div>
 
               {/* Linha 2 */}
               <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  name="responsavel"
-                  placeholder="Nome do Responsável Técnico"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                />
-                <input
-                  type="text"
-                  name="cargo"
-                  placeholder="Cargo / Função do Responsável"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                />
+                <div>
+                  <label
+                    htmlFor="responsavel"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Nome do Responsável Técnico *
+                  </label>
+                  <input
+                    id="responsavel"
+                    type="text"
+                    name="responsavel"
+                    placeholder="Digite o nome do responsável técnico"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="cargo" className="block text-sm font-medium text-gray-700 mb-2">
+                    Cargo / Função do Responsável *
+                  </label>
+                  <input
+                    id="cargo"
+                    type="text"
+                    name="cargo"
+                    placeholder="Ex: Engenheiro, Diretor, etc."
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                  />
+                </div>
               </div>
               {/* Linha 3 */}
               <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="E-mail de Contato"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                  onInvalid={(e) =>
-                    e.currentTarget.setCustomValidity("Por favor, insira um e-mail válido.")
-                  }
-                  onInput={(e) => e.currentTarget.setCustomValidity("")}
-                />
-                {/* {CNPJ e CPJ} */}
-                <input
-                  type="text"
-                  name="CPF"
-                  placeholder="digite seu CPF ou CNPJ"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                />
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                    E-mail de Contato *
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="seu@email.com"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                    onInvalid={(e) =>
+                      e.currentTarget.setCustomValidity("Por favor, insira um e-mail válido.")
+                    }
+                    onInput={(e) => e.currentTarget.setCustomValidity("")}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="cpf-cnpj"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    CPF ou CNPJ *
+                  </label>
+                  <input
+                    id="cpf-cnpj"
+                    type="text"
+                    name="CPF"
+                    placeholder="000.000.000-00 ou 00.000.000/0000-00"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                  />
+                </div>
               </div>
 
               {/* Linha 4 */}
-              <input
-                type="text"
-                name="cidadeUf"
-                placeholder="Cidade e Estado"
-                className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                required
-              />
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="cidade" className="block text-sm font-medium text-gray-700 mb-2">
+                    Cidade *
+                  </label>
+                  <input
+                    id="cidade"
+                    type="text"
+                    name="cidade"
+                    placeholder="Ex: Caxias do Sul"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="estado" className="block text-sm font-medium text-gray-700 mb-2">
+                    Estado *
+                  </label>
+                  <select
+                    id="estado"
+                    name="estado"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                    defaultValue=""
+                    aria-describedby="estado-help"
+                  >
+                    <option value="" disabled>
+                      Selecione o estado
+                    </option>
+                    <option value="AC">Acre (AC)</option>
+                    <option value="AL">Alagoas (AL)</option>
+                    <option value="AP">Amapá (AP)</option>
+                    <option value="AM">Amazonas (AM)</option>
+                    <option value="BA">Bahia (BA)</option>
+                    <option value="CE">Ceará (CE)</option>
+                    <option value="DF">Distrito Federal (DF)</option>
+                    <option value="ES">Espírito Santo (ES)</option>
+                    <option value="GO">Goiás (GO)</option>
+                    <option value="MA">Maranhão (MA)</option>
+                    <option value="MT">Mato Grosso (MT)</option>
+                    <option value="MS">Mato Grosso do Sul (MS)</option>
+                    <option value="MG">Minas Gerais (MG)</option>
+                    <option value="PA">Pará (PA)</option>
+                    <option value="PB">Paraíba (PB)</option>
+                    <option value="PR">Paraná (PR)</option>
+                    <option value="PE">Pernambuco (PE)</option>
+                    <option value="PI">Piauí (PI)</option>
+                    <option value="RJ">Rio de Janeiro (RJ)</option>
+                    <option value="RN">Rio Grande do Norte (RN)</option>
+                    <option value="RS">Rio Grande do Sul (RS)</option>
+                    <option value="RO">Rondônia (RO)</option>
+                    <option value="RR">Roraima (RR)</option>
+                    <option value="SC">Santa Catarina (SC)</option>
+                    <option value="SP">São Paulo (SP)</option>
+                    <option value="SE">Sergipe (SE)</option>
+                    <option value="TO">Tocantins (TO)</option>
+                  </select>
+                  <p id="estado-help" className="mt-1 text-xs text-gray-500">
+                    Selecione o estado onde está localizado o projeto
+                  </p>
+                </div>
+              </div>
 
               {/* Linha 5 */}
               <div className="grid md:grid-cols-2 gap-4">
-                <select
-                  name="tipoCliente"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Tipo de Cliente
-                  </option>
-                  <option value="empresa">Empresa</option>
-                  <option value="integrador">Integrador / Instalador</option>
-                </select>
+                <div>
+                  <label
+                    htmlFor="tipoCliente"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Tipo de Cliente *
+                  </label>
+                  <select
+                    id="tipoCliente"
+                    name="tipoCliente"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                    defaultValue=""
+                    aria-describedby="tipoCliente-help"
+                  >
+                    <option value="" disabled>
+                      Selecione o tipo de cliente
+                    </option>
+                    <option value="empresa">Empresa</option>
+                    <option value="integrador">Integrador / Instalador</option>
+                  </select>
+                  <p id="tipoCliente-help" className="mt-1 text-xs text-gray-500">
+                    Selecione se você representa uma empresa ou é um integrador/instalador
+                  </p>
+                </div>
 
-                <select
-                  name="tipoServico"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Tipo de Serviço Necessário
-                  </option>
-                  <option value="projeto-art">Projeto fotovoltaico com ART</option>
-                  <option value="homologacao">Homologação junto à concessionária</option>
-                  <option value="consultoria">Consultoria técnica em engenharia elétrica</option>
-                  <option value="outro">Outro</option>
-                </select>
+                <div>
+                  <label
+                    htmlFor="tipoServico"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Tipo de Serviço Necessário *
+                  </label>
+                  <select
+                    id="tipoServico"
+                    name="tipoServico"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    required
+                    defaultValue=""
+                    aria-describedby="tipoServico-help"
+                  >
+                    <option value="" disabled>
+                      Selecione o serviço necessário
+                    </option>
+                    <option value="projeto-art">Projeto fotovoltaico com ART</option>
+                    <option value="homologacao">Homologação junto à concessionária</option>
+                    <option value="consultoria">Consultoria técnica em engenharia elétrica</option>
+                    <option value="outro">Outro</option>
+                  </select>
+                  <p id="tipoServico-help" className="mt-1 text-xs text-gray-500">
+                    Escolha o tipo de serviço que você precisa
+                  </p>
+                </div>
               </div>
 
               {/* Linha 6 */}
               <div className="grid md:grid-cols-2 gap-4">
-                {/* Potência como número (permite decimais) */}
-                <input
-                  type="number"
-                  name="potencia"
-                  inputMode="decimal"
-                  step="0.1"
-                  min="0"
-                  placeholder="Potência estimada do sistema (kWp)"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
+                <div>
+                  <label
+                    htmlFor="potencia"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Potência Estimada do Sistema (kWp)
+                  </label>
+                  <input
+                    id="potencia"
+                    type="number"
+                    name="potencia"
+                    inputMode="decimal"
+                    step="0.1"
+                    min="0"
+                    placeholder="Ex: 10.5"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    aria-describedby="potencia-help"
+                  />
+                  <p id="potencia-help" className="mt-1 text-xs text-gray-500">
+                    Informe a potência estimada em quilowatts pico (opcional)
+                  </p>
+                </div>
 
-                <input
-                  type="text"
-                  name="concessionaria"
-                  placeholder="Concessionária de Energia (ex.: RGE, CEEE, CPFL)"
-                  className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
+                <div>
+                  <label
+                    htmlFor="concessionaria"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    Concessionária de Energia
+                  </label>
+                  <input
+                    id="concessionaria"
+                    type="text"
+                    name="concessionaria"
+                    placeholder="Ex: RGE, CEEE, CPFL"
+                    className="p-3 border rounded text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+                    aria-describedby="concessionaria-help"
+                  />
+                  <p id="concessionaria-help" className="mt-1 text-xs text-gray-500">
+                    Informe a concessionária de energia da região (opcional)
+                  </p>
+                </div>
               </div>
 
               {/* Linha 7 */}
-              <textarea
-                name="descricaoProjeto"
-                placeholder="Descrição do Projeto (detalhes técnicos, necessidades específicas)"
-                className="p-3 border rounded h-28 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                required
-              />
+              <div>
+                <label
+                  htmlFor="descricaoProjeto"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Descrição do Projeto *
+                </label>
+                <textarea
+                  id="descricaoProjeto"
+                  name="descricaoProjeto"
+                  placeholder="Descreva os detalhes técnicos e necessidades específicas do seu projeto..."
+                  className="p-3 border rounded h-28 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full resize-vertical"
+                  required
+                  aria-describedby="descricaoProjeto-help"
+                />
+                <p id="descricaoProjeto-help" className="mt-1 text-xs text-gray-500">
+                  Forneça o máximo de detalhes sobre seu projeto para melhor atendimento
+                </p>
+              </div>
 
               {/* Linha 8 */}
               <div>
@@ -731,7 +892,7 @@ export default function Home() {
               {/* Botão */}
               <button
                 type="submit"
-                className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-orange-400 transition font-semibold cursor-pointer"
+                className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 Enviar Solicitação
               </button>
@@ -745,7 +906,7 @@ export default function Home() {
             <div className="space-y-6">
               <div className="text-center">
                 <div className="text-5xl mb-4">📱</div>
-                <h4 className="font-semibold text-green-600 mb-2">WhatsApp</h4>
+                <h4 className="font-semibold text-green-700 mb-2">WhatsApp</h4>
                 <p className="text-sm text-gray-600 mb-4">
                   Fale diretamente com nossa equipe técnica
                 </p>
@@ -753,7 +914,7 @@ export default function Home() {
                   href="https://wa.me/5554999961487?text=Olá! Gostaria de solicitar uma consultoria técnica para projeto de energia solar."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-semibold"
+                  className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold"
                 >
                   Conversar no WhatsApp
                 </a>
@@ -855,7 +1016,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="mt-10 text-center text-sm text-gray-500">
+        <div className="mt-10 text-center text-sm text-gray-400">
           © {new Date().getFullYear()} Ultratech Sistemas. Todos os direitos reservados.
         </div>
       </footer>
