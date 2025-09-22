@@ -1,7 +1,7 @@
 # Ultratech Sistemas – Website Comercial
 
 <p align="center">
-  <img src="./public/ultratech-logo.png" alt="Ultratech Sistemas" width="180" />
+  <img src="./app/faicon.icon" alt="Ultratech Sistemas" width="180" />
 </p>
 
 ## 📖 Descrição
