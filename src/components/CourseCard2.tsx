@@ -236,7 +236,7 @@ export default function CourseCard2({ className = "" }: CourseCard2Props) {
             currentCourse === "promo"
               ? "bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600"
               : "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
-          } text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 flex items-center justify-center gap-2`}
+          } text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 flex items-center justify-center gap-2 cursor-pointer`}
         >
           <Zap className="w-5 h-5" />
           {currentCourse === "promo" ? "Garantir Promoção" : "Acessar Curso"}

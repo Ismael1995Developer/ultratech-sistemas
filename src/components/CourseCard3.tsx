@@ -109,7 +109,7 @@ export default function CourseCard3({ className = "" }: CourseCard3Props) {
         onClick={() =>
           window.open("https://chk.eduzz.com/2443793?a=22372178", "_blank", "noopener,noreferrer")
         }
-        className="w-full bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 flex items-center justify-center gap-2"
+        className="w-full bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 flex items-center justify-center gap-2 cursor-pointer"
       >
         <Zap className="w-5 h-5" />
         Garantir Vaga Agora

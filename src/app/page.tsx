@@ -9,6 +9,7 @@ import { CheckCircle, Mail, Phone, MapPin } from "lucide-react";
 import { Instagram, Facebook } from "lucide-react";
 import PopupAd from "../components/PopupAd";
 import PriceTablePopup from "../components/PriceTablePopup";
+import ScrollToTopButton from "../components/ScrollToTopButton";
 import CourseCard1 from "../components/CourseCard1";
 import CourseCard2 from "../components/CourseCard2";
 import CourseCard3 from "../components/CourseCard3";
@@ -63,17 +64,17 @@ function Header({ onOpenPricePopup }: { onOpenPricePopup: () => void }) {
           <SmoothScrollLink to="#servicos" className="hover:text-orange-400 transition">
             Serviços
           </SmoothScrollLink>
-          <SmoothScrollLink to="#cursos" className="hover:text-orange-400 transition">
-            Cursos
-          </SmoothScrollLink>
-          <SmoothScrollLink to="#planos" className="hover:text-orange-400 transition">
-            Planos
-          </SmoothScrollLink>
           <SmoothScrollLink to="#projetos" className="hover:text-orange-400 transition">
             Projetos
           </SmoothScrollLink>
           <SmoothScrollLink to="#sobre" className="hover:text-orange-400 transition">
             Sobre
+          </SmoothScrollLink>
+          <SmoothScrollLink to="#cursos" className="hover:text-orange-400 transition">
+            Cursos
+          </SmoothScrollLink>
+          <SmoothScrollLink to="#planos" className="hover:text-orange-400 transition">
+            Planos
           </SmoothScrollLink>
           <SmoothScrollLink to="#formulario" className="hover:text-orange-400 transition">
             Contato
@@ -542,7 +543,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <SmoothScrollLink
                 to="#formulario"
-                className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
               >
                 Solicitar Informações
               </SmoothScrollLink>
@@ -550,7 +551,7 @@ export default function Home() {
                 href="https://wa.me/5554999961487?text=Olá! Gostaria de saber mais sobre os cursos da Ultratech Sistemas."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2"
+                className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 📱 WhatsApp
               </a>
@@ -1356,7 +1357,7 @@ export default function Home() {
                   href="https://wa.me/5554999961487?text=Olá! Gostaria de solicitar uma consultoria técnica para projeto de energia solar."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold"
+                  className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold cursor-pointer"
                 >
                   Conversar no WhatsApp
                 </a>
@@ -1489,6 +1490,9 @@ export default function Home() {
 
       {/* Price Table Popup */}
       <PriceTablePopup isOpen={isPricePopupOpen} onClose={() => setIsPricePopupOpen(false)} />
+
+      {/* Scroll to Top Button */}
+      <ScrollToTopButton />
     </div>
   );
 }
