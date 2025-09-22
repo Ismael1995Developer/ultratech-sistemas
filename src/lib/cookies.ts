@@ -11,7 +11,7 @@ export interface CookieConsent {
 export function getCookieConsent(): CookieConsent | null {
   try {
     const cookieStore = cookies();
-    const cookieConsent = cookieStore.get("cookie-consent");
+    const cookieConsent = cookieStore.get(COOKIE_NAME);
 
     if (!cookieConsent) return null;
 

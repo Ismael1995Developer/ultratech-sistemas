@@ -17,7 +17,7 @@ export default function ThemeManager() {
           root.classList.remove("dark");
           root.setAttribute("data-theme", "light");
         }
-      } catch (error) {
+      } catch {
         // Fallback: mantém light
         document.documentElement.classList.remove("dark");
         document.documentElement.setAttribute("data-theme", "light");

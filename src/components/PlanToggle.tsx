@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, CreditCard, Smartphone, Wallet } from "lucide-react";
+import { Calendar } from "lucide-react";
 
 interface PlanToggleProps {
   onToggle: (isAnnual: boolean) => void;
