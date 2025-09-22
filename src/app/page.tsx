@@ -8,13 +8,14 @@ import SmoothScrollLink from "../components/SmoothScrollLink";
 import { CheckCircle, Mail, Phone, MapPin } from "lucide-react";
 import { Instagram, Facebook } from "lucide-react";
 import PopupAd from "../components/PopupAd";
+import PriceTablePopup from "../components/PriceTablePopup";
 import CourseCard1 from "../components/CourseCard1";
 import CourseCard2 from "../components/CourseCard2";
 import CourseCard3 from "../components/CourseCard3";
 import PlanToggle from "../components/PlanToggle";
 import PaymentMethods from "../components/PaymentMethods";
 
-function Header() {
+function Header({ onOpenPricePopup }: { onOpenPricePopup: () => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -81,16 +82,16 @@ function Header() {
 
         {/* Botão CTA */}
         <div className="hidden md:flex items-center">
-          <SmoothScrollLink
-            to="#formulario"
-            className="px-4 py-2 rounded-lg shadow transition
+          <button
+            onClick={onOpenPricePopup}
+            className="px-4 py-2 rounded-lg shadow transition cursor-pointer
                bg-[hsl(var(--brand-600))] text-[hsl(var(--brand-fg))]
                hover:bg-[hsl(var(--brand-600))]
                focus-visible:outline-none focus-visible:ring-2
                focus-visible:ring-[hsl(var(--brand))] focus-visible:ring-offset-2"
           >
             Solicitar Orçamento
-          </SmoothScrollLink>
+          </button>
         </div>
       </div>
     </header>
@@ -105,6 +106,7 @@ export default function Home() {
   ];
   const [current, setCurrent] = useState(0);
   const [isAnnual, setIsAnnual] = useState(false);
+  const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
 
   const handlePlanToggle = (annual: boolean) => {
     setIsAnnual(annual);
@@ -147,7 +149,7 @@ export default function Home() {
 
   return (
     <div className="font-sans">
-      <Header />
+      <Header onOpenPricePopup={() => setIsPricePopupOpen(true)} />
       {/* ===== 1. HERO SECTION ===== */}
       <section className="relative h-screen w-full overflow-hidden" id="hero">
         {slides.map((slide, index) => (
@@ -182,24 +184,24 @@ export default function Home() {
 
           {/* CTAs específicos para diferentes públicos */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <SmoothScrollLink
-              to="#formulario"
+            <button
+              onClick={() => setIsPricePopupOpen(true)}
               className="bg-orange-600 text-white px-6 py-3 rounded-lg shadow
              hover:bg-orange-700 font-semibold
              focus-visible:outline-none focus-visible:ring-2
-             focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition"
+             focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition cursor-pointer"
             >
               Para Instaladores
-            </SmoothScrollLink>
-            <SmoothScrollLink
-              to="#formulario"
+            </button>
+            <button
+              onClick={() => setIsPricePopupOpen(true)}
               className="bg-green-600 text-white px-6 py-3 rounded-lg shadow
               hover:bg-green-700 font-semibold
               focus-visible:outline-none focus-visible:ring-2
-              focus-visible:ring-green-500 focus-visible:ring-offset-2 transition"
+              focus-visible:ring-green-500 focus-visible:ring-offset-2 transition cursor-pointer"
             >
               Para Empresas
-            </SmoothScrollLink>
+            </button>
           </div>
 
           {/* Indicadores de confiança */}
@@ -638,9 +640,14 @@ export default function Home() {
                 </div>
               </div>
 
-              <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+              <a
+                href="https://pay.hotmart.com/C102026628E?off=03w33b8a"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors cursor-pointer inline-block text-center"
+              >
                 Escolher Ultra
-              </button>
+              </a>
             </div>
 
             {/* Plano Power - Recomendado */}
@@ -720,9 +727,14 @@ export default function Home() {
                 </div>
               </div>
 
-              <button className="w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+              <a
+                href="https://pay.hotmart.com/C102026628E?off=sbg2izyy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-bold py-3 px-6 rounded-lg transition-colors cursor-pointer inline-block text-center"
+              >
                 Escolher Power
-              </button>
+              </a>
             </div>
 
             {/* Plano UltraPower */}
@@ -795,9 +807,14 @@ export default function Home() {
                 </div>
               </div>
 
-              <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+              <a
+                href="https://pay.hotmart.com/C102026628E?off=zw8w6d2o"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition-colors cursor-pointer inline-block text-center"
+              >
                 Escolher UltraPower
-              </button>
+              </a>
             </div>
           </div>
 
@@ -864,12 +881,12 @@ export default function Home() {
                 equipe de engenheiros especializados está pronta para acelerar seus resultados.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <SmoothScrollLink
-                  to="#formulario"
-                  className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                <button
+                  onClick={() => setIsPricePopupOpen(true)}
+                  className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
                 >
                   Solicitar Proposta
-                </SmoothScrollLink>
+                </button>
                 <a
                   href="https://wa.me/5554999961487?text=Olá! Gostaria de conhecer os planos de projetos da Ultratech Sistemas."
                   target="_blank"
@@ -939,24 +956,24 @@ export default function Home() {
           a eficiência e segurança dos seus projetos de energia solar e elétrica.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-          <SmoothScrollLink
-            to="#formulario"
+          <button
+            onClick={() => setIsPricePopupOpen(true)}
             className="bg-orange-600 text-white px-6 py-3 rounded-lg shadow
              hover:bg-orange-700 font-semibold
              focus-visible:outline-none focus-visible:ring-2
-             focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition"
+             focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition cursor-pointer"
           >
             Para Integradores
-          </SmoothScrollLink>
-          <SmoothScrollLink
-            to="#formulario"
+          </button>
+          <button
+            onClick={() => setIsPricePopupOpen(true)}
             className="bg-green-600 text-white px-6 py-3 rounded-lg shadow
               hover:bg-green-700 font-semibold
               focus-visible:outline-none focus-visible:ring-2
-              focus-visible:ring-green-500 focus-visible:ring-offset-2 transition"
+              focus-visible:ring-green-500 focus-visible:ring-offset-2 transition cursor-pointer"
           >
             Para Empresas
-          </SmoothScrollLink>
+          </button>
         </div>
       </section>
 
@@ -1469,6 +1486,12 @@ export default function Home() {
 
       {/* Popup Ad */}
       <PopupAd />
+      
+      {/* Price Table Popup */}
+      <PriceTablePopup 
+        isOpen={isPricePopupOpen} 
+        onClose={() => setIsPricePopupOpen(false)} 
+      />
     </div>
   );
 }
