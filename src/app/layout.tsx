@@ -78,16 +78,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Inicializa tema - sempre light por padrão */}
         <Script id="theme-init-script" strategy="beforeInteractive">
-          {`(function(){try{
-            var t=localStorage.getItem('theme');
-            var r=document.documentElement;
-            // Remove todas as classes de tema
-            r.classList.remove('dark','hc');
-            // Aplica apenas se estiver salvo como 'dark', caso contrário mantém light
-            if(t==='dark') {
-              r.classList.add('dark');
+          {`(function(){
+            try {
+              // Sempre inicia com light para evitar hidratação
+              var r = document.documentElement;
+              r.classList.remove('dark', 'hc');
+              
+              // Aplica tema salvo apenas após hidratação
+              setTimeout(function() {
+                var t = localStorage.getItem('theme');
+                if (t === 'dark') {
+                  r.classList.add('dark');
+                }
+              }, 0);
+            } catch(e) {
+              // Fallback: sempre light
+              document.documentElement.classList.remove('dark', 'hc');
             }
-          }catch(e){}})();`}
+          })();`}
         </Script>
         {/* Google AdSense - carregamento otimizado */}
         <Script

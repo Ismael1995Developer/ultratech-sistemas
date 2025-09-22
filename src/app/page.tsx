@@ -480,28 +480,8 @@ export default function Home() {
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Curso 1 */}
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
-              <div className="text-4xl mb-4">📚</div>
-              <h3 className="text-xl font-bold text-blue-800 dark:text-blue-400 mb-3">
-                Projetos Fotovoltaicos
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
-                Aprenda a dimensionar e projetar sistemas solares desde o básico até projetos
-                complexos.
-              </p>
-              <ul className="text-left text-sm text-gray-600 dark:text-gray-300 space-y-2 mb-6">
-                <li>• Dimensionamento técnico</li>
-                <li>• Análise de viabilidade</li>
-                <li>• Softwares especializados</li>
-                <li>• Normas ABNT e ANEEL</li>
-                <li>• Homologação de projetos</li>
-              </ul>
-              <div className="flex justify-between items-center">
-                <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">R$ 497</span>
-                <span className="text-sm text-gray-500 dark:text-gray-400">40h</span>
-              </div>
-            </div>
+            {/* Curso 1 - Descomplicando Energia Solar */}
+            <CourseCard1 />
 
             {/* Curso 2 */}
             <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
