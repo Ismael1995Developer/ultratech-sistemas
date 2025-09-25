@@ -212,13 +212,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }
           })();`}
         </Script>
-        {/* Google AdSense - carregamento otimizado */}
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2168289191342379"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
+        {/* Google AdSense será carregado pelo CookieScriptManager quando o usuário consentir */}
 
         {/* JSON-LD para LocalBusiness */}
         <Script
@@ -421,6 +415,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }),
           }}
         />
+
+        {/* Google AdSense será carregado pelo CookieScriptManager quando o usuário consentir */}
       </head>
       <body>
         <ThemeManager />

@@ -3,6 +3,12 @@
 import { useEffect } from "react";
 import { useCookies } from "../hooks/useCookies";
 
+// Configurações do Google Analytics
+const GA_ID = "G-9DRY88GZ8W";
+
+// Configurações do Google AdSense
+const ADSENSE_CLIENT_ID = "ca-pub-2168289191342379";
+
 interface CookieScriptManagerProps {
   children?: React.ReactNode;
 }
@@ -35,9 +41,11 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
     // Carrega Google Analytics apenas se não estiver já carregado
     if (typeof window.gtag === "function") return;
 
+    // Usa a constante definida no topo do arquivo
+
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(script);
 
     script.onload = () => {
@@ -49,8 +57,10 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
       }
       window.gtag = gtag;
       gtag("js", new Date());
-      gtag("config", process.env.NEXT_PUBLIC_GA_ID, {
+      gtag("config", GA_ID, {
         anonymize_ip: true,
+        allow_google_signals: false, // Desabilita sinais do Google para LGPD
+        allow_ad_personalization_signals: false, // Desabilita personalização de anúncios
         cookie_flags: "SameSite=Lax;Secure",
       });
     };
@@ -64,7 +74,7 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
 
     const script = document.createElement("script");
     script.async = true;
-    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`;
     script.crossOrigin = "anonymous";
     document.head.appendChild(script);
   };
@@ -97,8 +107,6 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
 // Extensão do Window para TypeScript
 declare global {
   interface Window {
-    gtag?: (...args: unknown[]) => void;
-    dataLayer?: unknown[];
     fbq?: (...args: unknown[]) => void;
   }
 }
