@@ -16,6 +16,29 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
   useEffect(() => {
     if (isLoading) return;
 
+    // Configurar consentimento inicial do GTM
+    const configureGTMConsent = () => {
+      if (typeof window === "undefined" || !window.dataLayer) return;
+
+      // Configura consentimento inicial do GTM
+      window.dataLayer.push({
+        event: "gtm.init",
+        gtm: {
+          consent: {
+            analytics_storage: canUseAnalytics() ? "granted" : "denied",
+            ad_storage: canUseMarketing() ? "granted" : "denied",
+            ad_user_data: canUseMarketing() ? "granted" : "denied",
+            ad_personalization: canUseMarketing() ? "granted" : "denied",
+            functionality_storage: "granted", // Sempre permitido
+            personalization_storage: canUseMarketing() ? "granted" : "denied",
+            security_storage: "granted", // Sempre permitido
+          },
+        },
+      });
+    };
+
+    configureGTMConsent();
+
     // Google Analytics já está carregado no layout principal
     // Apenas configuramos consentimento se necessário
     if (canUseAnalytics()) {
