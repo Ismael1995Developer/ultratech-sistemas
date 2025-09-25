@@ -23,9 +23,14 @@ export const metadata: Metadata = {
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon.ico" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-    other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#ff6b00" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    other: [
+      { rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#ff6b00" },
+      { rel: "icon", url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+      { rel: "icon", url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
   },
+  manifest: "/site.webmanifest",
   keywords: [
     "energia solar",
     "painéis solares",
@@ -35,20 +40,47 @@ export const metadata: Metadata = {
     "eficiência energética",
     "sustentabilidade",
     "Ultratech Sistemas",
+    "projetos fotovoltaicos",
+    "homologação ANEEL",
+    "ART engenharia",
+    "concessionárias energia",
+    "instaladores energia solar",
+    "integradores energia solar",
+    "usinas fotovoltaicas",
+    "sistemas fotovoltaicos",
+    "energia renovável",
+    "Caxias do Sul",
+    "Rio Grande do Sul",
+    "CREA",
+    "engenharia elétrica industrial",
+    "laudos técnicos",
+    "auditoria energética",
+    "termografia",
+    "monitoramento energético",
   ],
   openGraph: {
     type: "website",
     title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
     description:
-      "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor.",
+      "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
     url: "https://ultratechsistemas.com.br",
     siteName: "Ultratech Sistemas",
+    locale: "pt_BR",
+    countryName: "Brasil",
     images: [
       {
-        url: "https://ultratechsistemas.com.br/Logo_ULTRATECH_HorizontalRGB.png",
+        url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
         width: 1200,
         height: 630,
         alt: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+        type: "image/png",
+      },
+      {
+        url: "https://ultratechsistemas.com.br/images/solEnergia.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Projetos de Energia Solar - Ultratech Sistemas",
+        type: "image/jpeg",
       },
     ],
   },
@@ -57,10 +89,41 @@ export const metadata: Metadata = {
     title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
     description:
       "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
-    images: ["https://ultratechsistemas.com.br/public/imagens/solEnergia.jpg"],
+    images: [
+      {
+        url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+        alt: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+        width: 1200,
+        height: 630,
+      },
+      {
+        url: "https://ultratechsistemas.com.br/images/solEnergia.jpg",
+        alt: "Projetos de Energia Solar - Ultratech Sistemas",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    creator: "@ultratechsistemas",
+    site: "@ultratechsistemas",
   },
-  alternates: { canonical: "https://ultratechsistemas.com.br" },
+  alternates: {
+    canonical: "https://ultratechsistemas.com.br",
+    languages: {
+      "pt-BR": "https://ultratechsistemas.com.br",
+    },
+  },
   category: "technology",
+  authors: [{ name: "Ultratech Sistemas" }],
+  creator: "Ultratech Sistemas",
+  publisher: "Ultratech Sistemas",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  verification: {
+    google: "googlefd5591f9b1ad46e7",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -76,6 +139,65 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* DNS prefetch para recursos críticos */}
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://fundingchoicesmessages.google.com" />
+
+        {/* Metadados adicionais para SEO */}
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <meta name="googlebot" content="index, follow" />
+        <meta name="bingbot" content="index, follow" />
+        <meta name="language" content="pt-BR" />
+        <meta name="geo.region" content="BR-RS" />
+        <meta name="geo.placename" content="Caxias do Sul" />
+        <meta name="geo.position" content="-29.196015653901288;-51.206360044175945" />
+        <meta name="ICBM" content="-29.196015653901288, -51.206360044175945" />
+        <meta name="DC.title" content="Ultratech Sistemas - Energia Solar e Engenharia Elétrica" />
+        <meta name="DC.creator" content="Ultratech Sistemas" />
+        <meta
+          name="DC.subject"
+          content="Energia Solar, Engenharia Elétrica, Projetos Fotovoltaicos"
+        />
+        <meta
+          name="DC.description"
+          content="Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor"
+        />
+        <meta name="DC.publisher" content="Ultratech Sistemas" />
+        <meta name="DC.contributor" content="Ultratech Sistemas" />
+        <meta name="DC.date" content="2024-01-01" />
+        <meta name="DC.type" content="Service" />
+        <meta name="DC.format" content="text/html" />
+        <meta name="DC.identifier" content="https://ultratechsistemas.com.br" />
+        <meta name="DC.language" content="pt-BR" />
+        <meta name="DC.coverage" content="Brasil" />
+        <meta
+          name="DC.rights"
+          content="© 2024 Ultratech Sistemas. Todos os direitos reservados."
+        />
+
+        {/* Schema.org para LocalBusiness */}
+        <meta itemProp="name" content="Ultratech Sistemas" />
+        <meta
+          itemProp="description"
+          content="Engenharia especializada em projetos de energia solar e elétrica"
+        />
+        <meta itemProp="url" content="https://ultratechsistemas.com.br" />
+        <meta itemProp="telephone" content="+55 54 99996-1487" />
+        <meta itemProp="email" content="ultratechsistemas@gmail.com" />
+        <meta
+          itemProp="address"
+          content="Rua Henrique Leonardi, 645, Caxias do Sul, RS, 95095-180"
+        />
+        <meta itemProp="openingHours" content="Mo-Fr 09:00-18:00" />
+
+        {/* Preload de recursos críticos */}
+        <link
+          rel="preload"
+          href="/images/Logo_ULTRATECH_HorizontalRGB.png"
+          as="image"
+          type="image/png"
+        />
+        <link rel="preload" href="/images/solEnergia.jpg" as="image" type="image/jpeg" />
 
         {/* Inicializa tema - sempre light por padrão */}
         <Script id="theme-init-script" strategy="beforeInteractive">
@@ -98,19 +220,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="lazyOnload"
         />
 
-        {/* JSON-LD para ProfessionalService */}
+        {/* JSON-LD para LocalBusiness */}
         <Script
-          id="json-ld-ultratech"
+          id="json-ld-localbusiness"
           type="application/ld+json"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "ProfessionalService",
+              "@type": "LocalBusiness",
+              "@id": "https://ultratechsistemas.com.br/#organization",
               name: "Ultratech Sistemas",
+              alternateName: "Ultratech",
               url: "https://ultratechsistemas.com.br",
-              logo: "https://ultratechsistemas.com.br/logoUltratechAzul.jpeg",
-              image: "https://ultratechsistemas.com.br/Logo_ULTRATECH_HorizontalRGB.png",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+                width: 400,
+                height: 100,
+              },
+              image: [
+                "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+                "https://ultratechsistemas.com.br/images/solEnergia.jpg",
+              ],
               description:
                 "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
               address: {
@@ -127,11 +259,164 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 longitude: -51.206360044175945,
               },
               telephone: "+55 54 99996-1487",
+              email: "ultratechsistemas@gmail.com",
               priceRange: "$$",
               openingHours: "Mo-Fr 09:00-18:00",
+              foundingDate: "2019",
+              numberOfEmployees: "5-10",
+              areaServed: {
+                "@type": "Country",
+                name: "Brasil",
+              },
+              serviceArea: {
+                "@type": "GeoCircle",
+                geoMidpoint: {
+                  "@type": "GeoCoordinates",
+                  latitude: -29.196015653901288,
+                  longitude: -51.206360044175945,
+                },
+                geoRadius: "500000",
+              },
               sameAs: [
                 "https://www.instagram.com/ultratech_projetos/",
                 "https://www.facebook.com/profile.php?id=61576290656674",
+              ],
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Serviços de Engenharia",
+                itemListElement: [
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Projetos de Energia Solar",
+                      description: "Projetos fotovoltaicos completos com ART e homologação",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Engenharia Elétrica",
+                      description: "Projetos elétricos industriais e prediais",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Consultoria Técnica",
+                      description: "Consultoria especializada em energia solar e elétrica",
+                    },
+                  },
+                ],
+              },
+            }),
+          }}
+        />
+
+        {/* JSON-LD para Organization */}
+        <Script
+          id="json-ld-organization"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": "https://ultratechsistemas.com.br/#organization",
+              name: "Ultratech Sistemas",
+              url: "https://ultratechsistemas.com.br",
+              logo: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+              description:
+                "Empresa de engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor energético.",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Rua Henrique Leonardi, 645",
+                addressLocality: "Caxias do Sul",
+                addressRegion: "RS",
+                postalCode: "95095-180",
+                addressCountry: "BR",
+              },
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+55 54 99996-1487",
+                contactType: "customer service",
+                availableLanguage: "Portuguese",
+                areaServed: "BR",
+              },
+              sameAs: [
+                "https://www.instagram.com/ultratech_projetos/",
+                "https://www.facebook.com/profile.php?id=61576290656674",
+              ],
+            }),
+          }}
+        />
+
+        {/* JSON-LD para WebSite */}
+        <Script
+          id="json-ld-website"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": "https://ultratechsistemas.com.br/#website",
+              url: "https://ultratechsistemas.com.br",
+              name: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+              description:
+                "Site oficial da Ultratech Sistemas - Engenharia especializada em projetos de energia solar e elétrica",
+              publisher: {
+                "@id": "https://ultratechsistemas.com.br/#organization",
+              },
+              potentialAction: {
+                "@type": "SearchAction",
+                target: {
+                  "@type": "EntryPoint",
+                  urlTemplate: "https://ultratechsistemas.com.br/?s={search_term_string}",
+                },
+                "query-input": "required name=search_term_string",
+              },
+              inLanguage: "pt-BR",
+            }),
+          }}
+        />
+
+        {/* JSON-LD para BreadcrumbList */}
+        <Script
+          id="json-ld-breadcrumb"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Início",
+                  item: "https://ultratechsistemas.com.br",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Serviços",
+                  item: "https://ultratechsistemas.com.br/#servicos",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: "Energia Solar",
+                  item: "https://ultratechsistemas.com.br/#servicos",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 4,
+                  name: "Engenharia Elétrica",
+                  item: "https://ultratechsistemas.com.br/#servicos",
+                },
               ],
             }),
           }}

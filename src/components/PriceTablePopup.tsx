@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { X, Calculator, MessageCircle, Tag, CheckCircle, XCircle } from "lucide-react";
 import {
   validateCoupon,
@@ -43,88 +43,91 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
   const [couponError, setCouponError] = useState<string>("");
   const [finalPrice, setFinalPrice] = useState<number>(0);
 
-  const calculatePrice = (powerValue: number) => {
-    if (powerValue <= 0) {
-      setCalculatedPrice(0);
-      setBreakdown([]);
-      return;
-    }
-
-    let total = 0;
-    const breakdownItems: Array<{ range: string; power: number; price: number; total: number }> =
-      [];
-    let remainingPower = powerValue;
-
-    // Primeira faixa: até 7,5 kWp (Fast Track)
-    if (remainingPower > 0 && remainingPower <= 7.5) {
-      const powerInRange = remainingPower;
-      const rangeTotal = 499; // Preço fixo para Fast Track
-      total += rangeTotal;
-      breakdownItems.push({
-        range: "Até 7,5 kWp (Fast Track)",
-        power: powerInRange,
-        price: 499,
-        total: rangeTotal,
-      });
-      remainingPower = 0;
-    } else if (remainingPower > 7.5) {
-      const rangeTotal = 499; // Preço fixo para Fast Track
-      total += rangeTotal;
-      breakdownItems.push({
-        range: "Até 7,5 kWp (Fast Track)",
-        power: 7.5,
-        price: 499,
-        total: rangeTotal,
-      });
-      remainingPower -= 7.5;
-    }
-
-    // Demais faixas
-    for (let i = 1; i < priceRanges.length; i++) {
-      const range = priceRanges[i];
-
-      if (remainingPower <= 0) break;
-
-      if (range.max === null) {
-        // Acima de 500 kWp - sob consulta
-        breakdownItems.push({
-          range: range.description,
-          power: remainingPower,
-          price: 0,
-          total: 0,
-        });
-        break;
+  const calculatePrice = useCallback(
+    (powerValue: number) => {
+      if (powerValue <= 0) {
+        setCalculatedPrice(0);
+        setBreakdown([]);
+        return;
       }
 
-      const powerInRange = Math.min(remainingPower, range.max - range.min);
-      if (powerInRange > 0) {
-        const rangeTotal = powerInRange * range.price;
+      let total = 0;
+      const breakdownItems: Array<{ range: string; power: number; price: number; total: number }> =
+        [];
+      let remainingPower = powerValue;
+
+      // Primeira faixa: até 7,5 kWp (Fast Track)
+      if (remainingPower > 0 && remainingPower <= 7.5) {
+        const powerInRange = remainingPower;
+        const rangeTotal = 499; // Preço fixo para Fast Track
         total += rangeTotal;
         breakdownItems.push({
-          range: range.description,
+          range: "Até 7,5 kWp (Fast Track)",
           power: powerInRange,
-          price: range.price,
+          price: 499,
           total: rangeTotal,
         });
-        remainingPower -= powerInRange;
+        remainingPower = 0;
+      } else if (remainingPower > 7.5) {
+        const rangeTotal = 499; // Preço fixo para Fast Track
+        total += rangeTotal;
+        breakdownItems.push({
+          range: "Até 7,5 kWp (Fast Track)",
+          power: 7.5,
+          price: 499,
+          total: rangeTotal,
+        });
+        remainingPower -= 7.5;
       }
-    }
 
-    setCalculatedPrice(total);
-    setBreakdown(breakdownItems);
+      // Demais faixas
+      for (let i = 1; i < priceRanges.length; i++) {
+        const range = priceRanges[i];
 
-    // Recalcula o preço final com cupom aplicado
-    if (appliedCoupon) {
-      const discountedPrice = applyDiscount(total, appliedCoupon.discountPercentage);
-      setFinalPrice(discountedPrice);
-    } else {
-      setFinalPrice(total);
-    }
-  };
+        if (remainingPower <= 0) break;
+
+        if (range.max === null) {
+          // Acima de 500 kWp - sob consulta
+          breakdownItems.push({
+            range: range.description,
+            power: remainingPower,
+            price: 0,
+            total: 0,
+          });
+          break;
+        }
+
+        const powerInRange = Math.min(remainingPower, range.max - range.min);
+        if (powerInRange > 0) {
+          const rangeTotal = powerInRange * range.price;
+          total += rangeTotal;
+          breakdownItems.push({
+            range: range.description,
+            power: powerInRange,
+            price: range.price,
+            total: rangeTotal,
+          });
+          remainingPower -= powerInRange;
+        }
+      }
+
+      setCalculatedPrice(total);
+      setBreakdown(breakdownItems);
+
+      // Recalcula o preço final com cupom aplicado
+      if (appliedCoupon) {
+        const discountedPrice = applyDiscount(total, appliedCoupon.discountPercentage);
+        setFinalPrice(discountedPrice);
+      } else {
+        setFinalPrice(total);
+      }
+    },
+    [appliedCoupon]
+  );
 
   useEffect(() => {
     calculatePrice(power);
-  }, [power, appliedCoupon]);
+  }, [power, appliedCoupon, calculatePrice]);
 
   const handleCouponSubmit = () => {
     if (!couponCode.trim()) {

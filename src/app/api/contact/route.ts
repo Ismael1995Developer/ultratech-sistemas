@@ -3,7 +3,9 @@ import nodemailer from "nodemailer";
 
 export async function POST(request: NextRequest) {
   try {
+    console.log("📧 API de contato chamada");
     const body = await request.json();
+    console.log("📧 Dados recebidos:", { empresa: body.empresa, email: body.email });
     const {
       empresa,
       telefone,
@@ -48,6 +50,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Email inválido" }, { status: 400 });
     }
 
+    // Verificar se as variáveis de ambiente estão configuradas
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      console.error("❌ Variáveis de ambiente não configuradas");
+      return NextResponse.json(
+        { error: "Configuração de email não encontrada. Entre em contato com o administrador." },
+        { status: 500 }
+      );
+    }
+
+    console.log("📧 Configurando transporter do Nodemailer");
     // Configuração do transporter do Nodemailer
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -159,7 +171,9 @@ export async function POST(request: NextRequest) {
     };
 
     // Envio do email
+    console.log("📧 Enviando email...");
     await transporter.sendMail(mailOptions);
+    console.log("✅ Email enviado com sucesso!");
 
     return NextResponse.json(
       {

@@ -1,0 +1,96 @@
+export default function Services() {
+  return (
+    <section id="servicos" className="py-20 bg-gray-50">
+      <div className="max-w-6xl mx-auto px-6 text-center">
+        <h2 className="text-3xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
+        <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+          Soluções técnicas especializadas para diferentes perfis de clientes no setor energético.
+        </p>
+
+        {/* Para Empresas */}
+        <div className="mb-16">
+          <div className="bg-blue-700 text-white p-6 rounded-t-lg">
+            <h3 className="text-2xl font-bold mb-2">🏢 Para Empresas</h3>
+            <p className="text-white">Soluções completas para empresas do setor energético</p>
+          </div>
+          <div className="bg-white p-8 rounded-b-lg shadow-lg">
+            <div className="grid md:grid-cols-3 gap-8 text-left">
+              <div className="p-6 border-l-4 border-blue-600">
+                <h4 className="font-semibold text-blue-800 text-lg mb-3">
+                  Projetos de Usinas Fotovoltaicas
+                </h4>
+                <ul className="text-gray-600 text-sm space-y-2">
+                  <li>• Dimensionamento técnico</li>
+                  <li>• Análise de viabilidade</li>
+                  <li>• Projeto executivo completo</li>
+                  <li>• Homologação ANEEL</li>
+                </ul>
+              </div>
+              <div className="p-6 border-l-4 border-orange-500">
+                <h4 className="font-semibold text-orange-700 text-lg mb-3">
+                  Eficiência Energética
+                </h4>
+                <ul className="text-gray-600 text-sm space-y-2">
+                  <li>• Auditoria energética</li>
+                  <li>• Redução de custos</li>
+                  <li>• Otimização de sistemas</li>
+                  <li>• Monitoramento de performance</li>
+                  <li>• Termografia</li>
+                </ul>
+              </div>
+              <div className="p-6 border-l-4 border-green-500">
+                <h4 className="font-semibold text-green-700 text-lg mb-3">Engenharia Elétrica</h4>
+                <ul className="text-gray-600 text-sm space-y-2">
+                  <li>• Projetos industriais</li>
+                  <li>• Instalações prediais</li>
+                  <li>• Laudos técnicos</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Para Instaladores */}
+        <div>
+          <div className="p-6 rounded-t-lg bg-orange-600 text-white">
+            <h3 className="text-2xl font-bold mb-2">🔧 Para Instaladores</h3>
+            <p className="text-orange-100">Suporte técnico especializado para profissionais</p>
+          </div>
+          <div className="bg-white p-8 rounded-b-lg shadow-lg">
+            <div className="grid md:grid-cols-3 gap-8 text-left">
+              <div className="p-6 border-l-4 border-orange-500">
+                <h4 className="font-semibold text-[hsl(var(--brand-700))] text-lg mb-3">
+                  Projetos e ART
+                </h4>
+                <ul className="text-gray-600 text-sm space-y-2">
+                  <li>• Projetos sob demanda</li>
+                  <li>• Emissão de ART</li>
+                  <li>• Documentação técnica</li>
+                  <li>• Aprovação CREA</li>
+                </ul>
+              </div>
+              <div className="p-6 border-l-4 border-blue-600">
+                <h4 className="font-semibold text-blue-600 text-lg mb-3">Homologação</h4>
+                <ul className="text-gray-600 text-sm space-y-2">
+                  <li>• Processo junto à concessionária</li>
+                  <li>• Documentação completa</li>
+                  <li>• Acompanhamento de status</li>
+                  <li>• Resolução de pendências</li>
+                </ul>
+              </div>
+              <div className="p-6 border-l-4 border-green-500">
+                <h4 className="font-semibold text-green-700 text-lg mb-3">Suporte Técnico</h4>
+                <ul className="text-gray-600 text-sm space-y-2">
+                  <li>• Consultoria especializada</li>
+                  <li>• Resolução de problemas</li>
+                  <li>• Treinamento técnico</li>
+                  <li>• Acompanhamento pós-instalação</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
