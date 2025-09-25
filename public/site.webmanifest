@@ -6,17 +6,27 @@
     {
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/Logo_ULTRATECH_HorizontalRGB.png",
+      "sizes": "400x100",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "theme_color": "#ff6b00",
   "background_color": "#ffffff",
   "display": "standalone",
   "start_url": "/",
-  "scope": "/"
+  "scope": "/",
+  "lang": "pt-BR",
+  "orientation": "portrait-primary"
 }

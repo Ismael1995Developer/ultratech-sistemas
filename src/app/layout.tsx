@@ -22,12 +22,18 @@ export const metadata: Metadata = {
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon.ico" },
+      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     other: [
       { rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#ff6b00" },
-      { rel: "icon", url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
-      { rel: "icon", url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
+      {
+        rel: "icon",
+        url: "/images/Logo_ULTRATECH_HorizontalRGB.png",
+        sizes: "400x100",
+        type: "image/png",
+      },
     ],
   },
   manifest: "/site.webmanifest",
@@ -70,17 +76,17 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
-        width: 1200,
-        height: 630,
-        alt: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
+        width: 400,
+        height: 100,
+        alt: "Ultratech Sistemas - Logo",
         type: "image/png",
       },
       {
-        url: "https://ultratechsistemas.com.br/images/solEnergia.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Projetos de Energia Solar - Ultratech Sistemas",
-        type: "image/jpeg",
+        url: "https://ultratechsistemas.com.br/android-chrome-512x512.png",
+        width: 512,
+        height: 512,
+        alt: "Ultratech Sistemas - Ícone",
+        type: "image/png",
       },
     ],
   },
@@ -92,15 +98,15 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
-        alt: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
-        width: 1200,
-        height: 630,
+        alt: "Ultratech Sistemas - Logo",
+        width: 400,
+        height: 100,
       },
       {
-        url: "https://ultratechsistemas.com.br/images/solEnergia.jpg",
-        alt: "Projetos de Energia Solar - Ultratech Sistemas",
-        width: 1200,
-        height: 630,
+        url: "https://ultratechsistemas.com.br/android-chrome-512x512.png",
+        alt: "Ultratech Sistemas - Ícone",
+        width: 512,
+        height: 512,
       },
     ],
     creator: "@ultratechsistemas",
@@ -173,6 +179,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta
           name="DC.rights"
           content="© 2024 Ultratech Sistemas. Todos os direitos reservados."
+        />
+
+        {/* Logo para Google */}
+        <meta
+          name="image"
+          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+        />
+        <meta
+          name="logo"
+          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+        />
+        <meta
+          property="og:logo"
+          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+        />
+        <meta
+          name="twitter:logo"
+          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
         />
 
         {/* Schema.org para LocalBusiness */}
@@ -272,6 +296,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
                 width: 400,
                 height: 100,
+                caption: "Ultratech Sistemas - Logo",
               },
               image: [
                 "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
