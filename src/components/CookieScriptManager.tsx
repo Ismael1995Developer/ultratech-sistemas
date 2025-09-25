@@ -3,9 +3,6 @@
 import { useEffect } from "react";
 import { useCookies } from "../hooks/useCookies";
 
-// Configurações do Google Analytics
-const GA_ID = "G-9DRY88GZ8W";
-
 // Configurações do Google AdSense
 const ADSENSE_CLIENT_ID = "ca-pub-2168289191342379";
 
@@ -19,9 +16,14 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
   useEffect(() => {
     if (isLoading) return;
 
-    // Google Analytics
+    // Google Analytics já está carregado no layout principal
+    // Apenas configuramos consentimento se necessário
     if (canUseAnalytics()) {
-      loadGoogleAnalytics();
+      // Google Analytics já carregado, apenas configuramos consentimento
+      configureGoogleAnalyticsConsent(true);
+    } else {
+      // Usuário não consentiu com analytics
+      configureGoogleAnalyticsConsent(false);
     }
 
     // Google AdSense (Marketing)
@@ -35,35 +37,16 @@ export default function CookieScriptManager({ children }: CookieScriptManagerPro
     }
   }, [canUseAnalytics, canUseMarketing, isLoading]);
 
-  const loadGoogleAnalytics = () => {
-    if (typeof window === "undefined") return;
+  const configureGoogleAnalyticsConsent = (consent: boolean) => {
+    if (typeof window === "undefined" || typeof window.gtag !== "function") return;
 
-    // Carrega Google Analytics apenas se não estiver já carregado
-    if (typeof window.gtag === "function") return;
-
-    // Usa a constante definida no topo do arquivo
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-    document.head.appendChild(script);
-
-    script.onload = () => {
-      window.dataLayer = window.dataLayer || [];
-      function gtag(...args: unknown[]) {
-        if (window.dataLayer) {
-          window.dataLayer.push(args);
-        }
-      }
-      window.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", GA_ID, {
-        anonymize_ip: true,
-        allow_google_signals: false, // Desabilita sinais do Google para LGPD
-        allow_ad_personalization_signals: false, // Desabilita personalização de anúncios
-        cookie_flags: "SameSite=Lax;Secure",
-      });
-    };
+    // Configura o consentimento do Google Analytics
+    window.gtag("consent", "update", {
+      analytics_storage: consent ? "granted" : "denied",
+      ad_storage: "denied", // Sempre negado para LGPD
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
   };
 
   const loadGoogleAdSense = () => {

@@ -212,6 +212,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }
           })();`}
         </Script>
+
+        {/* Google Analytics - carregamento imediato com configurações de privacidade */}
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-9DRY88GZ8W"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-9DRY88GZ8W', {
+                anonymize_ip: true,
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false,
+                cookie_flags: 'SameSite=Lax;Secure'
+              });
+            `,
+          }}
+        />
+
         {/* Google AdSense será carregado pelo CookieScriptManager quando o usuário consentir */}
 
         {/* JSON-LD para LocalBusiness */}
