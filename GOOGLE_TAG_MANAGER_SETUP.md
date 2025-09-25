@@ -78,7 +78,7 @@ Para verificar se o Google Tag Manager está funcionando:
   gtm: {
     consent: {
       analytics_storage: "granted" | "denied",
-      ad_storage: "granted" | "denied", 
+      ad_storage: "granted" | "denied",
       ad_user_data: "granted" | "denied",
       ad_personalization: "granted" | "denied",
       functionality_storage: "granted", // Sempre permitido
@@ -92,18 +92,21 @@ Para verificar se o Google Tag Manager está funcionando:
 ### 🎯 Benefícios da Implementação
 
 #### ✅ **Para Desenvolvedores:**
+
 - **Gerenciamento centralizado** de todas as tags
 - **Deploy sem código** para novas tags
 - **Debug fácil** com Preview Mode
 - **Versionamento** e rollback de configurações
 
 #### ✅ **Para Marketing:**
+
 - **Conversões rastreáveis** facilmente
 - **Eventos personalizados** sem desenvolvimento
 - **Testes A/B** integrados
 - **Relatórios detalhados** no GTM
 
 #### ✅ **Para LGPD:**
+
 - **Consentimento granular** por tipo de cookie
 - **Controle dinâmico** baseado na escolha do usuário
 - **Transparência total** sobre coleta de dados
@@ -131,6 +134,7 @@ Google Tag Manager (GTM-KR5TMVZQ)
 ### 📞 Suporte
 
 Em caso de dúvidas sobre a implementação, consulte:
+
 - Google Tag Manager Help Center
 - Documentação do Next.js sobre Scripts
 - LGPD - Lei Geral de Proteção de Dados
