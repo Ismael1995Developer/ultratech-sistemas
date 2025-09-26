@@ -7,7 +7,8 @@ interface SmoothScrollLinkProps {
   children: React.ReactNode;
   offset?: number;
   duration?: number;
-  className?: string; // 👈 adiciona esta prop
+  className?: string;
+  onClick?: () => void;
 }
 
 const SmoothScrollLink: React.FC<SmoothScrollLinkProps> = ({
@@ -15,7 +16,8 @@ const SmoothScrollLink: React.FC<SmoothScrollLinkProps> = ({
   children,
   offset = 0,
   duration = 800,
-  className, // 👈 pega a prop
+  className,
+  onClick,
 }) => {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
@@ -46,6 +48,11 @@ const SmoothScrollLink: React.FC<SmoothScrollLinkProps> = ({
     }
 
     requestAnimationFrame(animation);
+
+    // Executa o onClick se fornecido
+    if (onClick) {
+      onClick();
+    }
   };
 
   return (

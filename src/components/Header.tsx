@@ -10,6 +10,7 @@ interface HeaderProps {
 
 export default function Header({ onOpenPricePopup }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +19,14 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <header
@@ -46,7 +55,7 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
 
         {/* Menu Desktop */}
         <nav
-          className={`hidden md:flex gap-8 font-medium ${
+          className={`hidden lg:flex gap-8 font-medium ${
             scrolled ? "text-gray-800" : "text-white"
           }`}
         >
@@ -79,8 +88,8 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
           </SmoothScrollLink>
         </nav>
 
-        {/* Botão CTA */}
-        <div className="hidden md:flex items-center">
+        {/* Botão CTA Desktop */}
+        <div className="hidden lg:flex items-center">
           <button
             onClick={onOpenPricePopup}
             className="px-4 py-2 rounded-lg shadow transition cursor-pointer
@@ -92,7 +101,139 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
             Solicitar Orçamento
           </button>
         </div>
+
+        {/* Botão Hambúrguer Tablet e Mobile */}
+        <button
+          onClick={toggleMobileMenu}
+          className={`lg:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1 ${
+            scrolled ? "text-gray-800" : "text-white"
+          }`}
+          aria-label="Toggle mobile menu"
+        >
+          <span
+            className={`w-6 h-0.5 bg-current transition-all duration-300 ${
+              isMobileMenuOpen ? "rotate-45 translate-y-1.5" : ""
+            }`}
+          />
+          <span
+            className={`w-6 h-0.5 bg-current transition-all duration-300 ${
+              isMobileMenuOpen ? "opacity-0" : ""
+            }`}
+          />
+          <span
+            className={`w-6 h-0.5 bg-current transition-all duration-300 ${
+              isMobileMenuOpen ? "-rotate-45 -translate-y-1.5" : ""
+            }`}
+          />
+        </button>
       </div>
+
+      {/* Menu Tablet e Mobile */}
+      <div
+        className={`lg:hidden fixed top-0 left-0 w-full h-screen bg-white dark:bg-[hsl(var(--bg))] z-40 transform transition-transform duration-300 ease-in-out ${
+          isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
+        }`}
+      >
+        <div className="pt-20 px-6">
+          {/* Logo no Mobile */}
+          <div className="mb-8">
+            <SmoothScrollLink to="#hero" onClick={closeMobileMenu}>
+              <Image
+                src="/images/Logo_ULTRATECH_HorizontalRGB.png"
+                alt="Ultratech Sistemas"
+                width={160}
+                height={40}
+                priority
+                quality={90}
+                sizes="160px"
+              />
+            </SmoothScrollLink>
+          </div>
+
+          {/* Links do Menu Mobile */}
+          <nav className="flex flex-col space-y-6">
+            <SmoothScrollLink
+              to="#beneficios"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Benefícios
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#servicos"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Serviços
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#servicos-eletricos"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Engenharia Elétrica
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#projetos"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Projetos
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#valores"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Valores
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#sobre"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Sobre
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#cursos"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Cursos
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#planos"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Planos
+            </SmoothScrollLink>
+            <SmoothScrollLink
+              to="#formulario"
+              onClick={closeMobileMenu}
+              className="text-gray-800 dark:text-[hsl(var(--fg))] text-lg font-medium hover:text-orange-400 transition"
+            >
+              Contato
+            </SmoothScrollLink>
+          </nav>
+        </div>
+      </div>
+
+      {/* Overlay Tablet e Mobile */}
+      {isMobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-30"
+          onClick={closeMobileMenu}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              closeMobileMenu();
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          aria-label="Close mobile menu"
+        />
+      )}
     </header>
   );
 }
