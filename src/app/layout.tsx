@@ -30,7 +30,7 @@ export const metadata: Metadata = {
       { rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#ff6b00" },
       {
         rel: "icon",
-        url: "/images/Logo_ULTRATECH_HorizontalRGB.png",
+        url: "/android-chrome-512x512.png",
         sizes: "400x100",
         type: "image/png",
       },
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     countryName: "Brasil",
     images: [
       {
-        url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+        url: "https://ultratechsistemas.com.br/apple-touch-icon.png",
         width: 400,
         height: 100,
         alt: "Ultratech Sistemas - Logo",
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
       "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
     images: [
       {
-        url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+        url: "https://ultratechsistemas.com.br/android-chrome-512x512.png",
         alt: "Ultratech Sistemas - Logo",
         width: 400,
         height: 100,
@@ -182,21 +182,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
 
         {/* Logo para Google */}
-        <meta
-          name="image"
-          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
-        />
-        <meta
-          name="logo"
-          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
-        />
+        <meta name="image" content="https://ultratechsistemas.com.br/android-chrome-512x512.png" />
+        <meta name="logo" content="https://ultratechsistemas.com.br/android-chrome-512x512.png" />
         <meta
           property="og:logo"
-          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+          content="https://ultratechsistemas.com.br/android-chrome-512x512.png"
         />
         <meta
           name="twitter:logo"
-          content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+          content="https://ultratechsistemas.com.br/android-chrome-512x512.png"
         />
 
         {/* Schema.org para LocalBusiness */}
@@ -215,13 +209,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta itemProp="openingHours" content="Mo-Fr 09:00-18:00" />
 
         {/* Preload de recursos críticos */}
-        <link
-          rel="preload"
-          href="/images/Logo_ULTRATECH_HorizontalRGB.png"
-          as="image"
-          type="image/png"
-        />
-        <link rel="preload" href="/images/solEnergia.jpg" as="image" type="image/jpeg" />
+        <link rel="preload" href="/android-chrome-512x512.png" as="image" type="image/png" />
+        <link rel="preload" href="/apple-touch-icon.png" as="image" type="image/png" />
 
         {/* Inicializa tema - sempre light por padrão */}
         <Script id="theme-init-script" strategy="beforeInteractive">
@@ -293,14 +282,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               url: "https://ultratechsistemas.com.br",
               logo: {
                 "@type": "ImageObject",
-                url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+                url: "https://ultratechsistemas.com.br/android-chrome-512x512.png",
                 width: 400,
                 height: 100,
                 caption: "Ultratech Sistemas - Logo",
               },
               image: [
-                "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
-                "https://ultratechsistemas.com.br/images/solEnergia.jpg",
+                "https://ultratechsistemas.com.br/android-chrome-512x512.png",
+                "https://ultratechsistemas.com.br/apple-touch-icon.png",
               ],
               description:
                 "Engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor. Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para aumentar a eficiência e a segurança dos seus projetos.",
@@ -386,7 +375,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@id": "https://ultratechsistemas.com.br/#organization",
               name: "Ultratech Sistemas",
               url: "https://ultratechsistemas.com.br",
-              logo: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+              logo: "https://ultratechsistemas.com.br/android-chrome-512x512.png",
               description:
                 "Empresa de engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor energético.",
               address: {

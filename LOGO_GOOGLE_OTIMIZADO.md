@@ -34,10 +34,22 @@ icons: {
 
 ```html
 <!-- Logo para Google -->
-<meta name="image" content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png" />
-<meta name="logo" content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png" />
-<meta property="og:logo" content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png" />
-<meta name="twitter:logo" content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png" />
+<meta
+  name="image"
+  content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+/>
+<meta
+  name="logo"
+  content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+/>
+<meta
+  property="og:logo"
+  content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+/>
+<meta
+  name="twitter:logo"
+  content="https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png"
+/>
 ```
 
 ### 3. **Open Graph Otimizado:**
@@ -128,23 +140,27 @@ twitter: {
 ## 📊 **Por que Estas Configurações Funcionam:**
 
 ### ✅ **Múltiplos Formatos:**
+
 - **Favicons tradicionais** - 16x16, 32x32, ico
 - **Ícones Android** - 192x192, 512x512
 - **Apple Touch Icon** - 180x180
 - **Logo principal** - 400x100 (ideal para Google)
 
 ### ✅ **Metadados Específicos:**
+
 - **`name="logo"`** - Tag específica para logo
 - **`name="image"`** - Imagem principal
 - **`og:logo`** - Open Graph logo
 - **`twitter:logo`** - Twitter logo
 
 ### ✅ **Schema.org Estruturado:**
+
 - **ImageObject** com dimensões exatas
 - **Caption** descritiva
 - **URL absoluta** para acessibilidade
 
 ### ✅ **Web Manifest Completo:**
+
 - **Purpose** definido corretamente
 - **Múltiplos tamanhos** para diferentes usos
 - **Logo principal** incluído
@@ -152,17 +168,20 @@ twitter: {
 ## 🎯 **Benefícios para SEO:**
 
 ### 📈 **Google Search:**
+
 - **Logo reconhecido** automaticamente
 - **Rich snippets** com logo
 - **Knowledge Graph** potencial
 - **Brand recognition** melhorada
 
 ### 📱 **Redes Sociais:**
+
 - **Preview cards** com logo
 - **Compartilhamento** otimizado
 - **Brand consistency** mantida
 
 ### 🔍 **Ferramentas de Desenvolvimento:**
+
 - **Lighthouse** score melhorado
 - **SEO audit** otimizado
 - **Accessibility** melhorada
@@ -178,16 +197,19 @@ twitter: {
 ## 🔍 **Como Verificar:**
 
 ### 1. **Google Search Console:**
+
 - Verificar se logo aparece nos resultados
 - Monitorar rich snippets
 - Acompanhar brand queries
 
 ### 2. **Ferramentas de Teste:**
+
 - **Google Rich Results Test**
 - **Facebook Sharing Debugger**
 - **Twitter Card Validator**
 
 ### 3. **Browser DevTools:**
+
 - Verificar metadados no `<head>`
 - Confirmar URLs dos ícones
 - Testar acessibilidade
