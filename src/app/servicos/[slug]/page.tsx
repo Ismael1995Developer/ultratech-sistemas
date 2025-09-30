@@ -3,6 +3,17 @@ import StructuredDataScripts from "../../../components/StructuredDataScripts";
 import { ServiceData } from "../../../lib/structured-data";
 import { spdaMetadata, generatePageMetadata } from "../../../lib/seo-metadata";
 
+// Gerar parâmetros estáticos para exportação
+export async function generateStaticParams() {
+  return [
+    { slug: "laudos-eletricos" },
+    { slug: "projetos-fotovoltaicos" },
+    { slug: "termografia-eletrica" },
+    { slug: "engenharia-eletrica-industrial" },
+    { slug: "consultoria-tecnica" },
+  ];
+}
+
 // Exemplo de dados de serviço específico
 const spdaService: ServiceData = {
   serviceType: "Laudo e Inspeção de SPDA",

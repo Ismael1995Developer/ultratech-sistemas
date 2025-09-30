@@ -4,6 +4,17 @@ import StructuredDataScripts from "../../../components/StructuredDataScripts";
 import { CourseData } from "../../../lib/structured-data";
 import { cursoEnergiaSolarMetadata, generatePageMetadata } from "../../../lib/seo-metadata";
 
+// Gerar parâmetros estáticos para exportação
+export async function generateStaticParams() {
+  return [
+    { slug: "energia-solar-fotovoltaica" },
+    { slug: "engenharia-eletrica-industrial" },
+    { slug: "spda-aterramento" },
+    { slug: "termografia-eletrica" },
+    { slug: "projetos-fotovoltaicos" },
+  ];
+}
+
 // Exemplo de dados de curso específico
 const solarCourse: CourseData = {
   name: "Curso de Energia Solar Fotovoltaica",

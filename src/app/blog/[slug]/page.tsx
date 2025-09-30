@@ -4,6 +4,17 @@ import ArticleStructuredData from "../../../components/ArticleStructuredData";
 import { ArticleData } from "../../../lib/structured-data";
 import { blogPostsMetadata, generatePageMetadata } from "../../../lib/seo-metadata";
 
+// Gerar parâmetros estáticos para exportação
+export async function generateStaticParams() {
+  return [
+    { slug: "como-homologar-sistema-fotovoltaico" },
+    { slug: "guia-completo-spda-aterramento" },
+    { slug: "energia-solar-residencial" },
+    { slug: "projetos-eletricos-industriais" },
+    { slug: "termografia-eletrica-aplicacoes" },
+  ];
+}
+
 // Exemplo de dados de artigo - em produção, estes viriam de um CMS
 const sampleArticle: ArticleData = {
   headline: "Como Homologar um Sistema Fotovoltaico Passo a Passo",

@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
+    "build:apache": "next build && npm run copy:htaccess",
+    "copy:htaccess": "copy public\\.htaccess dist\\",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
