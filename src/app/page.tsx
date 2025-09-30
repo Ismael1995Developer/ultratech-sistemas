@@ -20,6 +20,7 @@ import DeveloperBanner from "../components/DeveloperBanner";
 import PopupAd from "../components/PopupAd";
 import PriceTablePopup from "../components/PriceTablePopup";
 import ScrollToTopButton from "../components/ScrollToTopButton";
+import StructuredDataScripts from "../components/StructuredDataScripts";
 
 export default function Home() {
   const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
@@ -60,6 +61,9 @@ export default function Home() {
           <SpeedInsights />
         </>
       )}
+
+      {/* Dados Estruturados para SEO */}
+      <StructuredDataScripts includeServices={true} includeCourses={true} includeFAQ={true} />
     </div>
   );
 }
