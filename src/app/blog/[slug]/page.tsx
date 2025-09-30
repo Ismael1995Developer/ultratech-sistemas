@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import ArticleStructuredData from "../../../components/ArticleStructuredData";
 import { ArticleData } from "../../../lib/structured-data";
 import { blogPostsMetadata, generatePageMetadata } from "../../../lib/seo-metadata";
@@ -32,9 +33,11 @@ export default function BlogPost() {
                 {new Date(sampleArticle.datePublished).toLocaleDateString("pt-BR")}
               </time>
             </div>
-            <img
+            <Image
               src={sampleArticle.image}
               alt={sampleArticle.headline}
+              width={800}
+              height={400}
               className="w-full h-64 object-cover rounded-lg"
             />
           </header>

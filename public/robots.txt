@@ -1,27 +1,51 @@
+# Robots.txt otimizado para SEO - Ultratech Sistemas
+# Permite indexação completa para melhor performance no Google Search
+
 User-agent: *
 Allow: /
+Allow: /images/
+Allow: /video/
+Allow: /_next/static/
+Allow: /_next/image
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin/
 Disallow: /private/
 Disallow: *.json
 Disallow: /configuracoes-cookies
+Disallow: /apple-icon.png.png
 
+# Configurações específicas para Googlebot
 User-agent: Googlebot
 Allow: /
+Allow: /images/
+Allow: /video/
+Allow: /_next/static/
+Allow: /_next/image
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin/
 Disallow: /private/
 Disallow: *.json
+Disallow: /configuracoes-cookies
+Disallow: /apple-icon.png.png
 
+# Configurações específicas para Bingbot
 User-agent: Bingbot
 Allow: /
+Allow: /images/
+Allow: /video/
+Allow: /_next/static/
+Allow: /_next/image
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin/
 Disallow: /private/
 Disallow: *.json
+Disallow: /configuracoes-cookies
+Disallow: /apple-icon.png.png
 
+# Sitemaps
 Sitemap: https://ultratechsistemas.com.br/sitemap.xml
+Sitemap: https://ultratechsistemas.com.br/sitemap-images.xml
 

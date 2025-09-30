@@ -67,6 +67,18 @@ export interface FAQData {
   answer: string;
 }
 
+export interface PlanData {
+  name: string;
+  description: string;
+  price: string;
+  priceCurrency: string;
+  billingIncrement: string;
+  url: string;
+  features: string[];
+  category: string;
+  availability: string;
+}
+
 // Dados base da empresa
 export const companyData: OrganizationData = {
   name: "Ultratech Sistemas Projetos e Tecnologia Ltda.",
@@ -219,6 +231,84 @@ export const faqData: FAQData[] = [
     question: "Como funciona o suporte pós-curso?",
     answer:
       "Oferecemos 6 meses de suporte gratuito via WhatsApp e email, além de acesso ao grupo exclusivo de alunos no Telegram.",
+  },
+  {
+    question: "Qual a diferença entre os planos Ultra, Power e UltraPower?",
+    answer:
+      "O plano Ultra é ideal para iniciantes com 2 projetos/mês. O Power é o mais vendido com 5 projetos/mês e SLA de 72h. O UltraPower oferece 12 projetos/mês com engenheiro dedicado e SLA de 24-48h.",
+  },
+  {
+    question: "Posso cancelar meu plano a qualquer momento?",
+    answer:
+      "Sim, não há fidelidade. O cancelamento pode ser feito com aviso prévio de 30 dias, sem multas ou taxas adicionais.",
+  },
+  {
+    question: "Como funciona o rollover de projetos?",
+    answer:
+      "Até 50% da franquia mensal pode ser acumulada por 30 dias, permitindo maior flexibilidade no uso dos projetos incluídos no plano.",
+  },
+  {
+    question: "Qual o custo de projetos excedentes?",
+    answer:
+      "Projetos excedentes custam R$ 449 (Ultra), R$ 399 (Power) ou R$ 349 (UltraPower) cada, com desconto progressivo conforme o plano escolhido.",
+  },
+];
+
+// Planos de assinatura
+export const plansData: PlanData[] = [
+  {
+    name: "Plano Ultra",
+    description:
+      "Ideal para iniciantes e baixo volume de projetos. Inclui 2 projetos por mês com SLA de até 5 dias úteis.",
+    price: "690.00",
+    priceCurrency: "BRL",
+    billingIncrement: "P1M",
+    url: "https://ultratechsistemas.com.br/#planos",
+    features: [
+      "2 projetos/mês incluídos (≤ 7,5 kW)",
+      "Excedente: R$ 449 cada",
+      "SLA: até 5 dias úteis",
+      "1 revisão por projeto",
+      "Suporte: horário comercial",
+    ],
+    category: "Projetos de Energia Solar",
+    availability: "https://schema.org/InStock",
+  },
+  {
+    name: "Plano Power",
+    description:
+      "Mais vendido! Para parceiros com fluxo constante. Inclui 5 projetos por mês com SLA de 72h e suporte prioritário.",
+    price: "1990.00",
+    priceCurrency: "BRL",
+    billingIncrement: "P1M",
+    url: "https://ultratechsistemas.com.br/#planos",
+    features: [
+      "5 projetos/mês incluídos (≤ 7,5 kW)",
+      "Excedente: R$ 399 cada",
+      "SLA: até 72h úteis",
+      "2 revisões por projeto",
+      "Suporte prioritário + painel",
+    ],
+    category: "Projetos de Energia Solar",
+    availability: "https://schema.org/InStock",
+  },
+  {
+    name: "Plano UltraPower",
+    description:
+      "Para alto volume e urgência. Inclui 12 projetos por mês com engenheiro dedicado e SLA de 24-48h.",
+    price: "4990.00",
+    priceCurrency: "BRL",
+    billingIncrement: "P1M",
+    url: "https://ultratechsistemas.com.br/#planos",
+    features: [
+      "12 projetos/mês incluídos (≤ 7,5 kW)",
+      "Excedente: R$ 349 cada",
+      "SLA: 24-48h úteis",
+      "Revisões ilimitadas",
+      "Engenheiro dedicado",
+    ],
+    category: "Projetos de Energia Solar",
+    availability: "https://schema.org/InStock",
   },
 ];
 
@@ -429,5 +519,77 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url: strin
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+/**
+ * Gera schema JSON-LD para Plano/Produto de Assinatura
+ */
+export function generatePlanSchema(plan: PlanData) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: plan.name,
+    description: plan.description,
+    category: plan.category,
+    brand: {
+      "@type": "Brand",
+      name: "Ultratech Sistemas",
+    },
+    offers: {
+      "@type": "Offer",
+      url: plan.url,
+      priceCurrency: plan.priceCurrency,
+      price: plan.price,
+      priceSpecification: {
+        "@type": "RecurringPaymentsPriceSpecification",
+        price: plan.price,
+        priceCurrency: plan.priceCurrency,
+        billingIncrement: plan.billingIncrement,
+      },
+      availability: plan.availability,
+      seller: {
+        "@type": "Organization",
+        name: "Ultratech Sistemas",
+      },
+    },
+    additionalProperty: plan.features.map((feature, index) => ({
+      "@type": "PropertyValue",
+      name: `Recurso ${index + 1}`,
+      value: feature,
+    })),
+  };
+}
+
+/**
+ * Gera schema JSON-LD para SoftwareApplication (Planos como Software)
+ */
+export function generateSoftwareApplicationSchema(plan: PlanData) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: plan.name,
+    description: plan.description,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: {
+      "@type": "Offer",
+      url: plan.url,
+      priceCurrency: plan.priceCurrency,
+      price: plan.price,
+      priceSpecification: {
+        "@type": "RecurringPaymentsPriceSpecification",
+        price: plan.price,
+        priceCurrency: plan.priceCurrency,
+        billingIncrement: plan.billingIncrement,
+      },
+      availability: plan.availability,
+    },
+    provider: {
+      "@type": "Organization",
+      name: "Ultratech Sistemas",
+      url: "https://ultratechsistemas.com.br",
+    },
+    featureList: plan.features,
   };
 }

@@ -3,8 +3,7 @@
  * Executa: node scripts/validate-structured-data.js
  */
 
-const fs = require("fs");
-const path = require("path");
+// Scripts de validação de dados estruturados - imports removidos para evitar warnings ESLint
 
 // Simula os dados estruturados (em produção, estes viriam do build)
 const structuredData = {

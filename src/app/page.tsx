@@ -63,7 +63,12 @@ export default function Home() {
       )}
 
       {/* Dados Estruturados para SEO */}
-      <StructuredDataScripts includeServices={true} includeCourses={true} includeFAQ={true} />
+      <StructuredDataScripts
+        includeServices={true}
+        includeCourses={true}
+        includeFAQ={true}
+        includePlans={true}
+      />
     </div>
   );
 }

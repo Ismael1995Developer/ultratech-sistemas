@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import StructuredDataScripts from "../../../components/StructuredDataScripts";
 import { CourseData } from "../../../lib/structured-data";
 import { cursoSpdaMetadata, generatePageMetadata } from "../../../lib/seo-metadata";
@@ -54,9 +55,11 @@ export default function CursoSpdaPage() {
 
           <div className="grid md:grid-cols-2 gap-8 mb-8">
             <div>
-              <img
+              <Image
                 src={cursoSpda.image}
                 alt={cursoSpda.name}
+                width={600}
+                height={400}
                 className="w-full h-64 object-cover rounded-lg"
               />
             </div>

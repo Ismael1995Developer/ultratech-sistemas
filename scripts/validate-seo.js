@@ -3,8 +3,7 @@
  * Executa: node scripts/validate-seo.js
  */
 
-const fs = require("fs");
-const path = require("path");
+// Scripts de validação SEO - imports removidos para evitar warnings ESLint
 
 // Simula os metadados implementados
 const seoData = {
@@ -105,7 +104,7 @@ const seoData = {
 };
 
 // Função para validar título
-function validateTitle(title, pageName) {
+function validateTitle(title) {
   const errors = [];
   const warnings = [];
 
@@ -135,7 +134,7 @@ function validateTitle(title, pageName) {
 }
 
 // Função para validar descrição
-function validateDescription(description, pageName) {
+function validateDescription(description) {
   const errors = [];
   const warnings = [];
 
@@ -165,7 +164,7 @@ function validateDescription(description, pageName) {
 }
 
 // Função para validar palavras-chave
-function validateKeywords(keywords, pageName) {
+function validateKeywords(keywords) {
   const errors = [];
   const warnings = [];
 
@@ -201,7 +200,7 @@ function validateKeywords(keywords, pageName) {
 }
 
 // Função para validar URL
-function validateURL(url, pageName) {
+function validateURL(url) {
   const errors = [];
   const warnings = [];
 
@@ -226,7 +225,7 @@ function validateURL(url, pageName) {
 }
 
 // Função para validar dados de curso
-function validateCourseData(course, pageName) {
+function validateCourseData(course) {
   const errors = [];
   const warnings = [];
 
@@ -246,7 +245,7 @@ function validateCourseData(course, pageName) {
 }
 
 // Função para validar dados de blog
-function validateBlogData(blog, pageName) {
+function validateBlogData(blog) {
   const errors = [];
   const warnings = [];
 
@@ -269,7 +268,7 @@ function validatePage(pageData, pageName) {
   let totalWarnings = 0;
 
   // Validar título
-  const titleResult = validateTitle(pageData.title, pageName);
+  const titleResult = validateTitle(pageData.title);
   if (titleResult.errors.length > 0) {
     console.log(`   Título: ${titleResult.errors.join(", ")}`);
     totalErrors += titleResult.errors.length;
@@ -280,7 +279,7 @@ function validatePage(pageData, pageName) {
   }
 
   // Validar descrição
-  const descResult = validateDescription(pageData.description, pageName);
+  const descResult = validateDescription(pageData.description);
   if (descResult.errors.length > 0) {
     console.log(`   Descrição: ${descResult.errors.join(", ")}`);
     totalErrors += descResult.errors.length;
@@ -291,7 +290,7 @@ function validatePage(pageData, pageName) {
   }
 
   // Validar palavras-chave
-  const keywordsResult = validateKeywords(pageData.keywords, pageName);
+  const keywordsResult = validateKeywords(pageData.keywords);
   if (keywordsResult.errors.length > 0) {
     console.log(`   Palavras-chave: ${keywordsResult.errors.join(", ")}`);
     totalErrors += keywordsResult.errors.length;
@@ -302,7 +301,7 @@ function validatePage(pageData, pageName) {
   }
 
   // Validar URL
-  const urlResult = validateURL(pageData.url, pageName);
+  const urlResult = validateURL(pageData.url);
   if (urlResult.errors.length > 0) {
     console.log(`   URL: ${urlResult.errors.join(", ")}`);
     totalErrors += urlResult.errors.length;
@@ -314,7 +313,7 @@ function validatePage(pageData, pageName) {
 
   // Validações específicas por tipo
   if (pageData.price) {
-    const courseResult = validateCourseData(pageData, pageName);
+    const courseResult = validateCourseData(pageData);
     if (courseResult.warnings.length > 0) {
       console.log(`   Curso: ${courseResult.warnings.join(", ")}`);
       totalWarnings += courseResult.warnings.length;
@@ -322,7 +321,7 @@ function validatePage(pageData, pageName) {
   }
 
   if (pageData.author) {
-    const blogResult = validateBlogData(pageData, pageName);
+    const blogResult = validateBlogData(pageData);
     if (blogResult.warnings.length > 0) {
       console.log(`   Blog: ${blogResult.warnings.join(", ")}`);
       totalWarnings += blogResult.warnings.length;
