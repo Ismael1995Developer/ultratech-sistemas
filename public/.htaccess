@@ -133,3 +133,9 @@ ErrorDocument 404 /404.html
 
 # Bloquear acesso a pastas do sistema
 RedirectMatch 403 /\..*$
+
+# Garantir que as imagens sejam servidas corretamente
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|avif|svg|ico)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

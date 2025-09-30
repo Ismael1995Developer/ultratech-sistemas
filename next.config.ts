@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Configurações de otimização de imagem
+  // Configurações de otimização de imagem para exportação estática
   images: {
+    unoptimized: true, // Necessário para exportação estática
     formats: ["image/webp", "image/avif"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -42,6 +43,7 @@ const nextConfig: NextConfig = {
   distDir: "dist",
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
+  assetPrefix: "", // Garantir que não há prefixo de assets
 
   // Configurações de poweredByHeader
   poweredByHeader: false,

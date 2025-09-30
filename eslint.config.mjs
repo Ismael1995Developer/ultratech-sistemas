@@ -18,7 +18,7 @@ const eslintConfig = [
     "plugin:prettier/recommended"
   ),
   {
-    ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts"],
+    ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "dist/**", "next-env.d.ts"],
   },
 ];
 
