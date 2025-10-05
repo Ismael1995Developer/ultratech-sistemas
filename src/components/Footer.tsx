@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, Instagram, Facebook } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import SmoothScrollLink from "./SmoothScrollLink";
 
 export default function Footer() {
@@ -29,7 +30,7 @@ export default function Footer() {
               <SmoothScrollLink to="#sobre">Sobre</SmoothScrollLink>
             </li>
             <li>
-              <SmoothScrollLink to="#servicos">Serviços</SmoothScrollLink>
+              <Link href="/servicos">Serviços</Link>
             </li>
             <li>
               <SmoothScrollLink to="#beneficios">Benefícios</SmoothScrollLink>

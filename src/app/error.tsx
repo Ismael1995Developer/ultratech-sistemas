@@ -23,7 +23,7 @@ export default function Error({
         <div className="mb-8">
           <Link href="/" className="inline-block">
             <Image
-              src="/images/Logo_ULTRATECH_HorizontalRGB.png"
+              src="/icon.png"
               alt="Ultratech Sistemas"
               width={200}
               height={60}

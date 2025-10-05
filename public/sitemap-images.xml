@@ -1,67 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   
-  <!-- Imagens da Página Principal -->
+  <!-- Página Principal com Imagens -->
   <url>
     <loc>https://ultratechsistemas.com.br/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png</image:loc>
-      <image:title>Logo Ultratech Sistemas - Horizontal</image:title>
-      <image:caption>Logo oficial da Ultratech Sistemas</image:caption>
+      <image:title>Ultratech Sistemas - Energia Solar e Engenharia Elétrica</image:title>
+      <image:caption>Empresa especializada em projetos de energia solar e elétrica</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/Logo_ULTRATECH_VerticalRGB.png</image:loc>
-      <image:title>Logo Ultratech Sistemas - Vertical</image:title>
+      <image:title>Ultratech Sistemas - Logo Vertical</image:title>
       <image:caption>Logo vertical da Ultratech Sistemas</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/hero1.webp</image:loc>
-      <image:title>Energia Solar Fotovoltaica - Ultratech</image:title>
-      <image:caption>Projetos de energia solar fotovoltaica</image:caption>
+      <image:title>Sistemas de Energia Solar Fotovoltaica</image:title>
+      <image:caption>Instalação de painéis solares em residência</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/hero2.webp</image:loc>
-      <image:title>Engenharia Elétrica Industrial</image:title>
-      <image:caption>Serviços de engenharia elétrica industrial</image:caption>
+      <image:title>Projetos de Engenharia Elétrica Industrial</image:title>
+      <image:caption>Projetos elétricos industriais especializados</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/hero3.webp</image:loc>
-      <image:title>Laudos e Inspeções Elétricas</image:title>
-      <image:caption>Laudos de SPDA e inspeções elétricas</image:caption>
+      <image:title>Laudos e Inspeções Técnicas</image:title>
+      <image:caption>Laudos técnicos e inspeções de SPDA</image:caption>
     </image:image>
-  </url>
-
-  <!-- Imagens de Serviços -->
-  <url>
-    <loc>https://ultratechsistemas.com.br/servicos/laudos-eletricos</loc>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/solEnergia.webp</image:loc>
+      <image:title>Curso de Energia Solar Fotovoltaica</image:title>
+      <image:caption>Capacitação em energia solar fotovoltaica</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/industrial.webp</image:loc>
+      <image:title>Curso de Engenharia Elétrica Industrial</image:title>
+      <image:caption>Treinamento em engenharia elétrica industrial</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/aterramento.webp</image:loc>
+      <image:title>Curso de SPDA e Aterramento</image:title>
+      <image:caption>Capacitação em sistemas de proteção contra descargas atmosféricas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/termografia.webp</image:loc>
+      <image:title>Curso de Termografia Elétrica</image:title>
+      <image:caption>Treinamento em termografia elétrica</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/laudos.webp</image:loc>
-      <image:title>Laudos Elétricos - SPDA</image:title>
-      <image:caption>Serviço de laudos de SPDA e aterramento</image:caption>
+      <image:title>Laudos Técnicos Especializados</image:title>
+      <image:caption>Serviços de laudos e inspeções técnicas</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/laudosinspecao.webp</image:loc>
-      <image:title>Inspeção de SPDA</image:title>
-      <image:caption>Inspeção técnica de sistemas de proteção contra descargas atmosféricas</image:caption>
-    </image:image>
-  </url>
-
-  <url>
-    <loc>https://ultratechsistemas.com.br/servicos/projetos-fotovoltaicos</loc>
-    <image:image>
-      <image:loc>https://ultratechsistemas.com.br/images/solEnergia.webp</image:loc>
-      <image:title>Projetos de Energia Solar</image:title>
-      <image:caption>Projetos fotovoltaicos completos com ART e homologação</image:caption>
+      <image:title>Inspeções de SPDA</image:title>
+      <image:caption>Inspeção de sistemas de proteção contra descargas atmosféricas</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/projetos.webp</image:loc>
-      <image:title>Projetos Elétricos</image:title>
-      <image:caption>Projetos elétricos industriais e prediais</image:caption>
+      <image:title>Projetos Fotovoltaicos</image:title>
+      <image:caption>Projetos completos de sistemas fotovoltaicos</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/residencial.webp</image:loc>
+      <image:title>Energia Solar Residencial</image:title>
+      <image:caption>Sistemas fotovoltaicos para residências</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/comercial.webp</image:loc>
+      <image:title>Energia Solar Comercial</image:title>
+      <image:caption>Sistemas fotovoltaicos para empresas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/spda.webp</image:loc>
+      <image:title>Sistemas de Proteção contra Descargas Atmosféricas</image:title>
+      <image:caption>Projetos e laudos de SPDA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/android-chrome-512x512.png</image:loc>
+      <image:title>Ultratech Sistemas - Ícone</image:title>
+      <image:caption>Ícone da empresa Ultratech Sistemas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/apple-touch-icon.png</image:loc>
+      <image:title>Ultratech Sistemas - Apple Touch Icon</image:title>
+      <image:caption>Ícone para dispositivos Apple</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Páginas de Serviços com Imagens -->
+  <url>
+    <loc>https://ultratechsistemas.com.br/servicos/laudos-eletricos/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/laudos.webp</image:loc>
+      <image:title>Laudos Técnicos Especializados</image:title>
+      <image:caption>Serviços de laudos e inspeções técnicas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/laudosinspecao.webp</image:loc>
+      <image:title>Inspeções de SPDA</image:title>
+      <image:caption>Inspeção de sistemas de proteção contra descargas atmosféricas</image:caption>
     </image:image>
   </url>
 
   <url>
-    <loc>https://ultratechsistemas.com.br/servicos/termografia-eletrica</loc>
+    <loc>https://ultratechsistemas.com.br/servicos/projetos-fotovoltaicos/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/projetos.webp</image:loc>
+      <image:title>Projetos Fotovoltaicos</image:title>
+      <image:caption>Projetos completos de sistemas fotovoltaicos</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/solEnergia.webp</image:loc>
+      <image:title>Energia Solar Fotovoltaica</image:title>
+      <image:caption>Sistemas de energia solar fotovoltaica</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ultratechsistemas.com.br/servicos/termografia-eletrica/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/termografia.webp</image:loc>
       <image:title>Termografia Elétrica</image:title>
@@ -69,53 +142,93 @@
     </image:image>
   </url>
 
-  <!-- Imagens de Cursos -->
   <url>
-    <loc>https://ultratechsistemas.com.br/cursos/spda-aterramento</loc>
+    <loc>https://ultratechsistemas.com.br/servicos/engenharia-eletrica-industrial/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/industrial.webp</image:loc>
+      <image:title>Engenharia Elétrica Industrial</image:title>
+      <image:caption>Projetos elétricos industriais especializados</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ultratechsistemas.com.br/servicos/consultoria-tecnica/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png</image:loc>
+      <image:title>Consultoria Técnica Especializada</image:title>
+      <image:caption>Consultoria em energia solar e elétrica</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Páginas de Cursos com Imagens -->
+  <url>
+    <loc>https://ultratechsistemas.com.br/cursos/energia-solar-fotovoltaica/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/solEnergia.webp</image:loc>
+      <image:title>Curso de Energia Solar Fotovoltaica</image:title>
+      <image:caption>Capacitação em energia solar fotovoltaica</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ultratechsistemas.com.br/cursos/engenharia-eletrica-industrial/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/industrial.webp</image:loc>
+      <image:title>Curso de Engenharia Elétrica Industrial</image:title>
+      <image:caption>Treinamento em engenharia elétrica industrial</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ultratechsistemas.com.br/cursos/projetos-fotovoltaicos/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/projetos.webp</image:loc>
+      <image:title>Curso de Projetos Fotovoltaicos</image:title>
+      <image:caption>Capacitação em projetos de sistemas fotovoltaicos</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ultratechsistemas.com.br/cursos/spda-aterramento/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://ultratechsistemas.com.br/images/aterramento.webp</image:loc>
       <image:title>Curso de SPDA e Aterramento</image:title>
-      <image:caption>Treinamento especializado em sistemas de proteção contra descargas atmosféricas</image:caption>
+      <image:caption>Capacitação em sistemas de proteção contra descargas atmosféricas</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ultratechsistemas.com.br/images/spda.webp</image:loc>
+      <image:title>Sistemas de Proteção contra Descargas Atmosféricas</image:title>
+      <image:caption>Projetos e laudos de SPDA</image:caption>
     </image:image>
   </url>
 
-  <!-- Imagens de Certificações -->
   <url>
-    <loc>https://ultratechsistemas.com.br/#sobre</loc>
+    <loc>https://ultratechsistemas.com.br/cursos/termografia-eletrica/</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
-      <image:loc>https://ultratechsistemas.com.br/images/cft-logo.png</image:loc>
-      <image:title>Certificação CFT</image:title>
-      <image:caption>Certificação de empresa de treinamento</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ultratechsistemas.com.br/images/crea-logo.png</image:loc>
-      <image:title>Registro CREA</image:title>
-      <image:caption>Registro no Conselho Regional de Engenharia e Agronomia</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ultratechsistemas.com.br/images/devisma.svg</image:loc>
-      <image:title>Certificação Devisma</image:title>
-      <image:caption>Certificação de qualidade e conformidade</image:caption>
-    </image:image>
-  </url>
-
-  <!-- Imagens de Tipos de Projetos -->
-  <url>
-    <loc>https://ultratechsistemas.com.br/#servicos</loc>
-    <image:image>
-      <image:loc>https://ultratechsistemas.com.br/images/residencial.webp</image:loc>
-      <image:title>Projetos Residenciais</image:title>
-      <image:caption>Projetos de energia solar para residências</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ultratechsistemas.com.br/images/comercial.webp</image:loc>
-      <image:title>Projetos Comerciais</image:title>
-      <image:caption>Projetos de energia solar para estabelecimentos comerciais</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ultratechsistemas.com.br/images/industrial.webp</image:loc>
-      <image:title>Projetos Industriais</image:title>
-      <image:caption>Projetos de energia solar para indústrias</image:caption>
+      <image:loc>https://ultratechsistemas.com.br/images/termografia.webp</image:loc>
+      <image:title>Curso de Termografia Elétrica</image:title>
+      <image:caption>Treinamento em termografia elétrica</image:caption>
     </image:image>
   </url>
 

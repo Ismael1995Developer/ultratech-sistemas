@@ -1,5 +1,5 @@
 # Robots.txt otimizado para SEO - Ultratech Sistemas
-# Permite indexação completa para melhor performance no Google Search
+# Configurado para máxima visibilidade no Google Search Console
 
 User-agent: *
 Allow: /
@@ -7,12 +7,17 @@ Allow: /images/
 Allow: /video/
 Allow: /_next/static/
 Allow: /_next/image
+Allow: /servicos/
+Allow: /cursos/
+Allow: /blog/
+Allow: /politica-privacidade/
+Allow: /termos-uso/
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin/
 Disallow: /private/
 Disallow: *.json
-Disallow: /configuracoes-cookies
+Disallow: /configuracoes-cookies/
 Disallow: /apple-icon.png.png
 
 # Configurações específicas para Googlebot
@@ -22,12 +27,17 @@ Allow: /images/
 Allow: /video/
 Allow: /_next/static/
 Allow: /_next/image
+Allow: /servicos/
+Allow: /cursos/
+Allow: /blog/
+Allow: /politica-privacidade/
+Allow: /termos-uso/
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin/
 Disallow: /private/
 Disallow: *.json
-Disallow: /configuracoes-cookies
+Disallow: /configuracoes-cookies/
 Disallow: /apple-icon.png.png
 
 # Configurações específicas para Bingbot
@@ -37,15 +47,33 @@ Allow: /images/
 Allow: /video/
 Allow: /_next/static/
 Allow: /_next/image
+Allow: /servicos/
+Allow: /cursos/
+Allow: /blog/
+Allow: /politica-privacidade/
+Allow: /termos-uso/
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin/
 Disallow: /private/
 Disallow: *.json
-Disallow: /configuracoes-cookies
+Disallow: /configuracoes-cookies/
 Disallow: /apple-icon.png.png
+
+# Configurações para outros bots
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
 
 # Sitemaps
 Sitemap: https://ultratechsistemas.com.br/sitemap.xml
 Sitemap: https://ultratechsistemas.com.br/sitemap-images.xml
+
+# Crawl-delay para evitar sobrecarga
+Crawl-delay: 1
 

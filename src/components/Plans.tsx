@@ -43,13 +43,21 @@ export default function Plans({ onOpenPricePopup }: PlansProps) {
   };
 
   return (
-    <section id="planos" className="py-20 bg-gray-50 dark:bg-gray-900">
+    <section
+      id="planos"
+      className="py-20 bg-gray-50 dark:bg-gray-900"
+      itemScope
+      itemType="https://schema.org/Product"
+    >
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4">
+          <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-4" itemProp="name">
             Planos de Projetos Ultratech
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+          <p
+            className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
+            itemProp="description"
+          >
             Escolha o plano ideal para sua empresa e maximize sua produtividade com nossos serviços
             de engenharia especializados.
           </p>
@@ -59,10 +67,16 @@ export default function Plans({ onOpenPricePopup }: PlansProps) {
 
         <div className="grid md:grid-cols-3 gap-8">
           {/* Plano Ultra */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 relative">
+          <div
+            className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 relative"
+            itemScope
+            itemType="https://schema.org/Product"
+          >
             <div className="text-center mb-6">
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">Ultra</h3>
-              <p className="text-gray-600 dark:text-gray-300 text-sm">
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2" itemProp="name">
+                Ultra
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300 text-sm" itemProp="description">
                 Para iniciantes / baixo volume
               </p>
             </div>
@@ -372,6 +386,77 @@ export default function Plans({ onOpenPricePopup }: PlansProps) {
           </div>
         </div>
       </div>
+
+      {/* Dados estruturados para SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: "Planos de Projetos Ultratech",
+            description:
+              "Planos de assinatura para projetos de energia solar e engenharia elétrica",
+            brand: {
+              "@type": "Brand",
+              name: "Ultratech Sistemas",
+            },
+            offers: [
+              {
+                "@type": "Offer",
+                name: "Plano Ultra",
+                description: "Para iniciantes / baixo volume",
+                price: "690.00",
+                priceCurrency: "BRL",
+                priceSpecification: {
+                  "@type": "RecurringPaymentsPriceSpecification",
+                  price: "690.00",
+                  priceCurrency: "BRL",
+                  billingIncrement: "P1M",
+                },
+                availability: "https://schema.org/InStock",
+                url: "https://ultratechsistemas.com.br/#planos",
+              },
+              {
+                "@type": "Offer",
+                name: "Plano Power",
+                description: "Para parceiros com fluxo constante",
+                price: "1990.00",
+                priceCurrency: "BRL",
+                priceSpecification: {
+                  "@type": "RecurringPaymentsPriceSpecification",
+                  price: "1990.00",
+                  priceCurrency: "BRL",
+                  billingIncrement: "P1M",
+                },
+                availability: "https://schema.org/InStock",
+                url: "https://ultratechsistemas.com.br/#planos",
+              },
+              {
+                "@type": "Offer",
+                name: "Plano UltraPower",
+                description: "Para alto volume / urgência",
+                price: "4990.00",
+                priceCurrency: "BRL",
+                priceSpecification: {
+                  "@type": "RecurringPaymentsPriceSpecification",
+                  price: "4990.00",
+                  priceCurrency: "BRL",
+                  billingIncrement: "P1M",
+                },
+                availability: "https://schema.org/InStock",
+                url: "https://ultratechsistemas.com.br/#planos",
+              },
+            ],
+            category: "Serviços de Engenharia",
+            provider: {
+              "@type": "Organization",
+              name: "Ultratech Sistemas",
+              url: "https://ultratechsistemas.com.br",
+            },
+          }),
+        }}
+      />
     </section>
   );
 }

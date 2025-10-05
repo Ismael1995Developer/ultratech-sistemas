@@ -1,10 +1,5 @@
-"use client";
-
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { useState } from "react";
-import Header from "../components/Header";
-import Hero from "../components/Hero";
 import Benefits from "../components/Benefits";
 import Services from "../components/Services";
 import ElectricalServices from "../components/ElectricalServices";
@@ -12,47 +7,30 @@ import Projects from "../components/Projects";
 import Values from "../components/Values";
 import About from "../components/About";
 import Courses from "../components/Courses";
-import Plans from "../components/Plans";
 import Testimonials from "../components/Testimonials";
-import Contact from "../components/Contact";
-import Footer from "../components/Footer";
-import DeveloperBanner from "../components/DeveloperBanner";
-import PopupAd from "../components/PopupAd";
-import PriceTablePopup from "../components/PriceTablePopup";
-import ScrollToTopButton from "../components/ScrollToTopButton";
+import ClientPageWrapper from "../components/ClientPageWrapper";
+import GoogleSearchConsoleOptimizer from "../components/GoogleSearchConsoleOptimizer";
 import StructuredDataScripts from "../components/StructuredDataScripts";
 
-export default function Home() {
-  const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
+// Configuração ISR - revalida a cada 24 horas
+export const revalidate = 86400; // 24 horas em segundos
 
+export default function Home() {
   // Verificação de ambiente para carregar Analytics e SpeedInsights apenas em produção
   const isProduction = process.env.NODE_ENV === "production";
 
   return (
     <div className="font-sans">
-      <Header onOpenPricePopup={() => setIsPricePopupOpen(true)} />
-      <Hero onOpenPricePopup={() => setIsPricePopupOpen(true)} />
-      <Benefits />
-      <Services />
-      <ElectricalServices />
-      <Projects />
-      <Values />
-      <About />
-      <Courses />
-      <Plans onOpenPricePopup={() => setIsPricePopupOpen(true)} />
-      <Testimonials />
-      <Contact onOpenPricePopup={() => setIsPricePopupOpen(true)} />
-      <Footer />
-      <DeveloperBanner />
-
-      {/* Popup de Preços */}
-      <PriceTablePopup isOpen={isPricePopupOpen} onClose={() => setIsPricePopupOpen(false)} />
-
-      {/* Popup de Anúncio */}
-      <PopupAd />
-
-      {/* Botão de Scroll to Top */}
-      <ScrollToTopButton />
+      <ClientPageWrapper showHero={true} showPlans={true} showContact={true}>
+        <Benefits />
+        <Services />
+        <ElectricalServices />
+        <Projects />
+        <Values />
+        <About />
+        <Courses />
+        <Testimonials />
+      </ClientPageWrapper>
 
       {/* Analytics e Speed Insights apenas em produção */}
       {isProduction && (
@@ -68,6 +46,83 @@ export default function Home() {
         includeCourses={true}
         includeFAQ={true}
         includePlans={true}
+      />
+
+      {/* Otimizador para Google Search Console */}
+      <GoogleSearchConsoleOptimizer
+        sections={[
+          {
+            id: "servicos",
+            title: "Nossos Serviços",
+            description:
+              "Soluções técnicas especializadas para diferentes perfis de clientes no setor energético",
+            type: "Service",
+          },
+          {
+            id: "cursos",
+            title: "Cursos Especializados",
+            description: "Capacitação técnica em energia solar e engenharia elétrica",
+            type: "Course",
+          },
+          {
+            id: "planos",
+            title: "Planos de Projetos",
+            description:
+              "Planos de assinatura para projetos de energia solar e engenharia elétrica",
+            type: "Product",
+          },
+          {
+            id: "sobre",
+            title: "Sobre Nós",
+            description:
+              "Conheça a Ultratech Sistemas e nossa equipe de engenheiros especializados",
+            type: "AboutPage",
+          },
+          {
+            id: "contato",
+            title: "Contato",
+            description: "Entre em contato conosco para solicitar orçamentos e informações",
+            type: "ContactPage",
+          },
+        ]}
+        cards={[
+          {
+            title: "Plano Ultra",
+            description: "Para iniciantes / baixo volume",
+            price: "690.00",
+            category: "Plano de Assinatura",
+          },
+          {
+            title: "Plano Power",
+            description: "Para parceiros com fluxo constante",
+            price: "1990.00",
+            category: "Plano de Assinatura",
+          },
+          {
+            title: "Plano UltraPower",
+            description: "Para alto volume / urgência",
+            price: "4990.00",
+            category: "Plano de Assinatura",
+          },
+          {
+            title: "Curso de Energia Solar Fotovoltaica",
+            description: "Capacitação em energia solar com prática em campo",
+            price: "1497.00",
+            category: "Curso",
+          },
+          {
+            title: "Curso de Engenharia Elétrica Industrial",
+            description: "Capacitação em projetos elétricos industriais",
+            price: "1297.00",
+            category: "Curso",
+          },
+          {
+            title: "Curso de SPDA e Aterramento",
+            description: "Treinamento especializado em sistemas de proteção",
+            price: "997.00",
+            category: "Curso",
+          },
+        ]}
       />
     </div>
   );

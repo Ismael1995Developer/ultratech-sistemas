@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import SmoothScrollLink from "./SmoothScrollLink";
 
 interface HeaderProps {
@@ -62,9 +63,9 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
           <SmoothScrollLink to="#beneficios" className="hover:text-orange-400 transition">
             Benefícios
           </SmoothScrollLink>
-          <SmoothScrollLink to="#servicos" className="hover:text-orange-400 transition">
+          <Link href="/servicos" className="hover:text-orange-400 transition">
             Serviços
-          </SmoothScrollLink>
+          </Link>
           <SmoothScrollLink to="#servicos-eletricos" className="hover:text-orange-400 transition">
             Engenharia Elétrica
           </SmoothScrollLink>

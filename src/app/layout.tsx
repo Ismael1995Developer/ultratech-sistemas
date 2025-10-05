@@ -7,7 +7,6 @@ import {
   generateOrganizationSchema,
   generateLocalBusinessSchema,
   generateWebSiteSchema,
-  generateBreadcrumbSchema,
 } from "../lib/structured-data";
 import "./globals.css";
 
@@ -273,6 +272,7 @@ export const metadata: Metadata = {
     "Módulo 99",
     "Módulo 100",
   ],
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   openGraph: {
     type: "website",
     title: "Ultratech Sistemas - Energia Solar e Engenharia Elétrica",
@@ -503,24 +503,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(generateWebSiteSchema()),
-          }}
-        />
-
-        {/* Breadcrumb para página principal */}
-        <Script
-          id="json-ld-breadcrumb"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              generateBreadcrumbSchema([
-                { name: "Home", url: "https://ultratechsistemas.com.br" },
-                { name: "Serviços", url: "https://ultratechsistemas.com.br/#servicos" },
-                { name: "Cursos", url: "https://ultratechsistemas.com.br/#cursos" },
-                { name: "Planos", url: "https://ultratechsistemas.com.br/#planos" },
-                { name: "Contato", url: "https://ultratechsistemas.com.br/#contato" },
-              ])
-            ),
           }}
         />
 

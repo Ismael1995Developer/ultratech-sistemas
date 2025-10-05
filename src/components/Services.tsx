@@ -1,9 +1,16 @@
 export default function Services() {
   return (
-    <section id="servicos" className="py-20 bg-gray-50">
+    <section
+      id="servicos"
+      className="py-20 bg-gray-50"
+      itemScope
+      itemType="https://schema.org/Service"
+    >
       <div className="max-w-6xl mx-auto px-6 text-center">
-        <h2 className="text-3xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
-        <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+        <h2 className="text-3xl font-bold text-gray-800 mb-4" itemProp="name">
+          Nossos Serviços
+        </h2>
+        <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto" itemProp="description">
           Soluções técnicas especializadas para diferentes perfis de clientes no setor energético.
         </p>
 
@@ -91,6 +98,41 @@ export default function Services() {
           </div>
         </div>
       </div>
+
+      {/* Dados estruturados para SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Serviços de Engenharia Elétrica e Energia Solar",
+            description:
+              "Soluções técnicas especializadas para diferentes perfis de clientes no setor energético",
+            provider: {
+              "@type": "Organization",
+              name: "Ultratech Sistemas",
+              url: "https://ultratechsistemas.com.br",
+            },
+            areaServed: {
+              "@type": "Place",
+              name: "Rio Grande do Sul e Santa Catarina",
+            },
+            serviceType: [
+              "Projetos de Energia Solar Fotovoltaica",
+              "Laudo e Inspeção de SPDA",
+              "Engenharia Elétrica Industrial",
+              "Termografia Elétrica",
+              "Consultoria Técnica",
+            ],
+            offers: {
+              "@type": "Offer",
+              description: "Serviços especializados em energia solar e engenharia elétrica",
+              areaServed: "Rio Grande do Sul e Santa Catarina",
+            },
+          }),
+        }}
+      />
     </section>
   );
 }

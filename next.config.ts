@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Configurações de otimização de imagem para exportação estática
+  // Configurações de otimização de imagem para export estático
   images: {
-    unoptimized: true, // Necessário para exportação estática
+    unoptimized: true, // Necessário para export estático
     formats: ["image/webp", "image/avif"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -15,14 +15,10 @@ const nextConfig: NextConfig = {
   // Configurações de compressão
   compress: true,
 
-  // Headers serão configurados no .htaccess para Apache
-
-  // Redirecionamentos serão configurados no .htaccess para Apache
-
   // Configurações de experimental features
   experimental: {
     optimizeCss: true,
-    optimizePackageImports: ["lucide-react"],
+    optimizePackageImports: ["lucide-react", "framer-motion"],
   },
 
   // Configurações de webpack para otimização
@@ -38,12 +34,11 @@ const nextConfig: NextConfig = {
     return config;
   },
 
-  // Configurações de output para Apache/Hostinger
-  output: "export",
-  distDir: "dist",
+  // Configurações de output para Vercel (ISR habilitado)
+  distDir: ".next",
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
-  assetPrefix: "", // Garantir que não há prefixo de assets
+  assetPrefix: "",
 
   // Configurações de poweredByHeader
   poweredByHeader: false,
@@ -54,6 +49,58 @@ const nextConfig: NextConfig = {
   // Configurações de env
   env: {
     CUSTOM_KEY: process.env.CUSTOM_KEY,
+  },
+
+  // Configurações de SEO e performance
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "DENY",
+          },
+          {
+            key: "X-XSS-Protection",
+            value: "1; mode=block",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+        ],
+      },
+      {
+        source: "/images/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
+
+  // Configurações de redirecionamento
+  async redirects() {
+    return [
+      {
+        source: "/home",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/index.html",
+        destination: "/",
+        permanent: true,
+      },
+    ];
   },
 };
 

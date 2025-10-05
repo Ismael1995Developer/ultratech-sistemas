@@ -50,6 +50,19 @@ export interface CourseData {
   url: string;
   ratingValue?: string;
   reviewCount?: string;
+  // Preços promocionais e parcelamento
+  originalPrice?: string;
+  discountPrice?: string;
+  installmentCount?: number;
+  installmentValue?: string;
+  priceValidUntil?: string;
+  enrollmentUrl?: string;
+  courseType?: string;
+  duration?: string;
+  level?: string;
+  language?: string;
+  certificate?: boolean;
+  instructor?: string;
 }
 
 export interface ArticleData {
@@ -83,10 +96,10 @@ export interface PlanData {
 export const companyData: OrganizationData = {
   name: "Ultratech Sistemas Projetos e Tecnologia Ltda.",
   url: "https://ultratechsistemas.com.br",
-  logo: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+  logo: "https://ultratechsistemas.com.br/icon.png",
   description:
     "Empresa de engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor energético.",
-  telephone: "+55-54-99214-3922",
+  telephone: "+55-54-99996-1487",
   email: "ultratechsistemas@gmail.com",
   address: {
     streetAddress: "Rua Henrique Leonardi, 645",
@@ -97,8 +110,7 @@ export const companyData: OrganizationData = {
   },
   sameAs: [
     "https://www.facebook.com/ultratechsistemas",
-    "https://www.instagram.com/ultratechsistemas",
-    "https://www.linkedin.com/company/ultratechsistemas",
+    "https://www.instagram.com/ultratech_projetos",
   ],
 };
 
@@ -163,16 +175,92 @@ export const servicesData: ServiceData[] = [
 // Cursos oferecidos
 export const coursesData: CourseData[] = [
   {
-    name: "Curso de Energia Solar Fotovoltaica",
+    name: "Treinamento de Vendas de Energia Solar na Prática",
     description:
-      "Curso completo de energia solar com prática em campo, certificado e suporte pós-curso. Aprenda desde o dimensionamento até a homologação de sistemas fotovoltaicos.",
+      "Aprenda as técnicas mais eficazes para vender energia solar com sucesso. Curso prático com estratégias comprovadas para aumentar suas vendas.",
+    image: "https://ultratechsistemas.com.br/images/solEnergia.webp",
+    price: "497.00",
+    priceCurrency: "BRL",
+    availability: "https://schema.org/InStock",
+    url: "https://ultratechsistemas.com.br/cursos/vendas-energia-solar",
+    ratingValue: "4.9",
+    reviewCount: "112",
+    installmentCount: 12,
+    installmentValue: "49.70",
+    priceValidUntil: "2025-12-31",
+    enrollmentUrl: "https://pay.hotmart.com/vendas-energia-solar",
+    courseType: "Online",
+    duration: "40 horas",
+    level: "Intermediário",
+    language: "Português",
+    certificate: true,
+    instructor: "Ultratech Sistemas",
+  },
+  {
+    name: "Descomplicando Energia Solar",
+    description:
+      "Curso completo para entender e implementar projetos de energia solar. Do básico ao avançado, com foco prático e aplicação real.",
+    image: "https://ultratechsistemas.com.br/images/solEnergia.webp",
+    price: "297.00",
+    priceCurrency: "BRL",
+    availability: "https://schema.org/InStock",
+    url: "https://ultratechsistemas.com.br/cursos/descomplicando-energia-solar",
+    ratingValue: "4.8",
+    reviewCount: "89",
+    installmentCount: 12,
+    installmentValue: "30.72",
+    priceValidUntil: "2025-12-31",
+    enrollmentUrl: "https://pay.hotmart.com/descomplicando-energia-solar",
+    courseType: "Online",
+    duration: "30 horas",
+    level: "Iniciante",
+    language: "Português",
+    certificate: true,
+    instructor: "Ultratech Sistemas",
+  },
+  {
+    name: "Como Lucrar com Laudo de Engenharia Elétrica",
+    description:
+      "Aprenda a elaborar laudos técnicos de engenharia elétrica e transforme esse conhecimento em uma fonte de renda lucrativa.",
+    image: "https://ultratechsistemas.com.br/images/aterramento.webp",
+    price: "49.90",
+    priceCurrency: "BRL",
+    availability: "https://schema.org/InStock",
+    url: "https://ultratechsistemas.com.br/cursos/laudo-engenharia-eletrica",
+    ratingValue: "4.7",
+    reviewCount: "67",
+    installmentCount: 7,
+    installmentValue: "8.16",
+    priceValidUntil: "2025-12-31",
+    enrollmentUrl: "https://pay.hotmart.com/laudo-engenharia-eletrica",
+    courseType: "Online",
+    duration: "20 horas",
+    level: "Avançado",
+    language: "Português",
+    certificate: true,
+    instructor: "Ultratech Sistemas",
+  },
+  {
+    name: "Curso de Energia Solar Fotovoltaica – Instalação e Projeto",
+    description:
+      "Formação prática com módulos de dimensionamento, ART e homologação. Curso completo para profissionais do setor.",
     image: "https://ultratechsistemas.com.br/images/solEnergia.webp",
     price: "1497.00",
     priceCurrency: "BRL",
     availability: "https://schema.org/InStock",
-    url: "https://ultratechsistemas.com.br/#cursos",
+    url: "https://ultratechsistemas.com.br/cursos/energia-solar-fotovoltaica",
     ratingValue: "4.9",
-    reviewCount: "112",
+    reviewCount: "156",
+    installmentCount: 12,
+    installmentValue: "149.70",
+    priceValidUntil: "2025-12-31",
+    enrollmentUrl: "https://pay.hotmart.com/energia-solar-fotovoltaica",
+    courseType: "Presencial + Online",
+    duration: "60 horas",
+    level: "Intermediário",
+    language: "Português",
+    certificate: true,
+    instructor: "Ultratech Sistemas",
   },
   {
     name: "Curso de Engenharia Elétrica Industrial",
@@ -182,9 +270,19 @@ export const coursesData: CourseData[] = [
     price: "1297.00",
     priceCurrency: "BRL",
     availability: "https://schema.org/InStock",
-    url: "https://ultratechsistemas.com.br/#cursos",
+    url: "https://ultratechsistemas.com.br/cursos/engenharia-eletrica-industrial",
     ratingValue: "4.8",
     reviewCount: "89",
+    installmentCount: 12,
+    installmentValue: "129.70",
+    priceValidUntil: "2025-12-31",
+    enrollmentUrl: "https://pay.hotmart.com/engenharia-eletrica-industrial",
+    courseType: "Online",
+    duration: "45 horas",
+    level: "Avançado",
+    language: "Português",
+    certificate: true,
+    instructor: "Ultratech Sistemas",
   },
   {
     name: "Curso de SPDA e Aterramento",
@@ -194,9 +292,19 @@ export const coursesData: CourseData[] = [
     price: "997.00",
     priceCurrency: "BRL",
     availability: "https://schema.org/InStock",
-    url: "https://ultratechsistemas.com.br/#cursos",
+    url: "https://ultratechsistemas.com.br/cursos/spda-aterramento",
     ratingValue: "4.7",
     reviewCount: "67",
+    installmentCount: 12,
+    installmentValue: "99.70",
+    priceValidUntil: "2025-12-31",
+    enrollmentUrl: "https://pay.hotmart.com/spda-aterramento",
+    courseType: "Online",
+    duration: "35 horas",
+    level: "Intermediário",
+    language: "Português",
+    certificate: true,
+    instructor: "Ultratech Sistemas",
   },
 ];
 
@@ -405,22 +513,56 @@ export function generateServiceSchema(service: ServiceData) {
 export function generateCourseSchema(course: CourseData) {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Course",
     name: course.name,
-    image: course.image,
     description: course.description,
-    brand: {
-      "@type": "Brand",
+    image: course.image,
+    provider: {
+      "@type": "Organization",
       name: "Ultratech Sistemas",
+      sameAs: "https://ultratechsistemas.com.br",
     },
     offers: {
       "@type": "Offer",
-      url: course.url,
-      priceCurrency: course.priceCurrency,
       price: course.price,
+      priceCurrency: course.priceCurrency,
+      priceValidUntil: course.priceValidUntil || "2025-12-31",
       availability: course.availability,
+      url: course.enrollmentUrl || course.url,
+      itemOffered: {
+        "@type": "Service",
+        name: `Acesso ao curso – ${course.name}`,
+      },
     },
   };
+
+  // Adicionar informações adicionais do curso
+  if (course.courseType) {
+    schema.courseMode = course.courseType;
+  }
+
+  if (course.duration) {
+    schema.timeRequired = course.duration;
+  }
+
+  if (course.level) {
+    schema.educationalLevel = course.level;
+  }
+
+  if (course.language) {
+    schema.inLanguage = course.language;
+  }
+
+  if (course.certificate) {
+    schema.hasCourseInstance = {
+      "@type": "CourseInstance",
+      courseMode: course.courseType || "Online",
+      instructor: {
+        "@type": "Person",
+        name: course.instructor || "Ultratech Sistemas",
+      },
+    };
+  }
 
   if (course.ratingValue && course.reviewCount) {
     schema.aggregateRating = {
@@ -520,6 +662,184 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url: strin
       item: item.url,
     })),
   };
+}
+
+/**
+ * Mapeamento de rotas para breadcrumbs
+ */
+export const breadcrumbMap: Record<string, Array<{ name: string; url: string }>> = {
+  // Página principal
+  "/": [{ name: "Home", url: "https://ultratechsistemas.com.br/" }],
+
+  // Serviços
+  "/servicos": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Serviços", url: "https://ultratechsistemas.com.br/servicos" },
+  ],
+
+  // Serviços específicos
+  "/servicos/aterramento": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Serviços", url: "https://ultratechsistemas.com.br/servicos" },
+    { name: "Aterramento", url: "https://ultratechsistemas.com.br/servicos/aterramento" },
+  ],
+
+  "/servicos/laudos-engenharia-eletrica": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Serviços", url: "https://ultratechsistemas.com.br/servicos" },
+    {
+      name: "Laudos de Engenharia Elétrica",
+      url: "https://ultratechsistemas.com.br/servicos/laudos-engenharia-eletrica",
+    },
+  ],
+
+  "/servicos/projetos-eletricos-industriais": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Serviços", url: "https://ultratechsistemas.com.br/servicos" },
+    {
+      name: "Projetos Elétricos Industriais",
+      url: "https://ultratechsistemas.com.br/servicos/projetos-eletricos-industriais",
+    },
+  ],
+
+  "/servicos/projetos-fotovoltaicos": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Serviços", url: "https://ultratechsistemas.com.br/servicos" },
+    {
+      name: "Projetos Fotovoltaicos",
+      url: "https://ultratechsistemas.com.br/servicos/projetos-fotovoltaicos",
+    },
+  ],
+
+  "/servicos/spda-aterramento": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Serviços", url: "https://ultratechsistemas.com.br/servicos" },
+    {
+      name: "SPDA e Aterramento",
+      url: "https://ultratechsistemas.com.br/servicos/spda-aterramento",
+    },
+  ],
+
+  "/servicos/termografia-eletrica": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Serviços", url: "https://ultratechsistemas.com.br/servicos" },
+    {
+      name: "Termografia Elétrica",
+      url: "https://ultratechsistemas.com.br/servicos/termografia-eletrica",
+    },
+  ],
+
+  // Cursos
+  "/cursos": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Cursos", url: "https://ultratechsistemas.com.br/cursos" },
+  ],
+
+  // Cursos específicos
+  "/cursos/vendas-energia-solar": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Cursos", url: "https://ultratechsistemas.com.br/cursos" },
+    {
+      name: "Treinamento de Vendas de Energia Solar",
+      url: "https://ultratechsistemas.com.br/cursos/vendas-energia-solar",
+    },
+  ],
+
+  "/cursos/descomplicando-energia-solar": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Cursos", url: "https://ultratechsistemas.com.br/cursos" },
+    {
+      name: "Descomplicando Energia Solar",
+      url: "https://ultratechsistemas.com.br/cursos/descomplicando-energia-solar",
+    },
+  ],
+
+  "/cursos/laudo-engenharia-eletrica": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Cursos", url: "https://ultratechsistemas.com.br/cursos" },
+    {
+      name: "Como Lucrar com Laudo de Engenharia Elétrica",
+      url: "https://ultratechsistemas.com.br/cursos/laudo-engenharia-eletrica",
+    },
+  ],
+
+  "/cursos/energia-solar-fotovoltaica": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Cursos", url: "https://ultratechsistemas.com.br/cursos" },
+    {
+      name: "Curso de Energia Solar Fotovoltaica",
+      url: "https://ultratechsistemas.com.br/cursos/energia-solar-fotovoltaica",
+    },
+  ],
+
+  "/cursos/engenharia-eletrica-industrial": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Cursos", url: "https://ultratechsistemas.com.br/cursos" },
+    {
+      name: "Curso de Engenharia Elétrica Industrial",
+      url: "https://ultratechsistemas.com.br/cursos/engenharia-eletrica-industrial",
+    },
+  ],
+
+  "/cursos/spda-aterramento": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Cursos", url: "https://ultratechsistemas.com.br/cursos" },
+    {
+      name: "Curso de SPDA e Aterramento",
+      url: "https://ultratechsistemas.com.br/cursos/spda-aterramento",
+    },
+  ],
+
+  // Planos
+  "/planos": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Planos", url: "https://ultratechsistemas.com.br/planos" },
+  ],
+
+  // Contato
+  "/contato": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Contato", url: "https://ultratechsistemas.com.br/contato" },
+  ],
+
+  // Sobre
+  "/sobre": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Sobre", url: "https://ultratechsistemas.com.br/sobre" },
+  ],
+
+  // Políticas
+  "/politica-privacidade": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    {
+      name: "Política de Privacidade",
+      url: "https://ultratechsistemas.com.br/politica-privacidade",
+    },
+  ],
+
+  "/termos-uso": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    { name: "Termos de Uso", url: "https://ultratechsistemas.com.br/termos-uso" },
+  ],
+
+  "/configuracoes-cookies": [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+    {
+      name: "Configurações de Cookies",
+      url: "https://ultratechsistemas.com.br/configuracoes-cookies",
+    },
+  ],
+};
+
+/**
+ * Gera breadcrumb dinâmico baseado na rota
+ */
+export function generateDynamicBreadcrumbSchema(pathname: string) {
+  const breadcrumbItems = breadcrumbMap[pathname] || [
+    { name: "Home", url: "https://ultratechsistemas.com.br/" },
+  ];
+
+  return generateBreadcrumbSchema(breadcrumbItems);
 }
 
 /**
