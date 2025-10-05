@@ -16,7 +16,7 @@
       "purpose": "any maskable"
     },
     {
-      "src": "/images/Logo_ULTRATECH_HorizontalRGB.png",
+      "src": "/icon.png",
       "sizes": "400x100",
       "type": "image/png",
       "purpose": "any"
