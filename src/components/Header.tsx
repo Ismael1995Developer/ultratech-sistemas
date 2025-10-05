@@ -31,7 +31,7 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled ? "bg-white dark:bg-[hsl(var(--bg))] shadow-md" : "bg-transparent"
       }`}
     >
@@ -40,9 +40,9 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
           scrolled ? "text-gray-800 dark:text-[hsl(var(--fg))]" : "text-white"
         }`}
       ></nav>
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4 relative">
         {/* Logo */}
-        <SmoothScrollLink to="#hero" className="flex items-center gap-2">
+        <SmoothScrollLink to="#hero" className="flex items-center gap-2 z-50 relative">
           <Image
             src="/images/Logo_ULTRATECH_HorizontalRGB.png"
             alt="Ultratech Sistemas"
@@ -50,7 +50,8 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
             height={40}
             priority
             quality={90}
-            sizes="160px"
+            sizes="(max-width: 768px) 120px, 160px"
+            className="w-auto h-8 sm:h-10 transition-opacity duration-300 opacity-100"
           />
         </SmoothScrollLink>
 
@@ -137,8 +138,8 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
       >
         <div className="pt-20 px-6">
           {/* Logo no Mobile */}
-          <div className="mb-8">
-            <SmoothScrollLink to="#hero" onClick={closeMobileMenu}>
+          <div className="mb-8 flex justify-center">
+            <SmoothScrollLink to="#hero" onClick={closeMobileMenu} className="block">
               <Image
                 src="/images/Logo_ULTRATECH_HorizontalRGB.png"
                 alt="Ultratech Sistemas"
@@ -146,7 +147,8 @@ export default function Header({ onOpenPricePopup }: HeaderProps) {
                 height={40}
                 priority
                 quality={90}
-                sizes="160px"
+                sizes="(max-width: 768px) 120px, 160px"
+                className="w-auto h-10 opacity-100"
               />
             </SmoothScrollLink>
           </div>

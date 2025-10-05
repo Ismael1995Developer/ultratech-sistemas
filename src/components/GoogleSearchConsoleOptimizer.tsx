@@ -87,6 +87,7 @@ export default function GoogleSearchConsoleOptimizer({
       position: index + 1,
       name: card.title,
       description: card.description,
+      image: "https://ultratechsistemas.com.br/images/logoUltratechAzul.jpeg",
       category: card.category,
       brand: {
         "@type": "Brand",
@@ -98,6 +99,30 @@ export default function GoogleSearchConsoleOptimizer({
             price: card.price,
             priceCurrency: "BRL",
             availability: "https://schema.org/InStock",
+            shippingDetails: {
+              "@type": "OfferShippingDetails",
+              shippingRate: {
+                "@type": "MonetaryAmount",
+                value: "0",
+                currency: "BRL",
+              },
+              deliveryTime: {
+                "@type": "ShippingDeliveryTime",
+                businessDays: {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                },
+                cutoffTime: "18:00",
+              },
+            },
+            hasMerchantReturnPolicy: {
+              "@type": "MerchantReturnPolicy",
+              applicableCountry: "BR",
+              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+              merchantReturnDays: 30,
+              returnMethod: "https://schema.org/ReturnByMail",
+              returnFees: "https://schema.org/FreeReturn",
+            },
           }
         : undefined,
     })),
@@ -123,58 +148,7 @@ export default function GoogleSearchConsoleOptimizer({
         />
       )}
 
-      {/* Dados estruturados para FAQ */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "Quanto tempo demora a homologação de um sistema solar?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "O prazo médio é de 30 a 45 dias, dependendo da concessionária de energia. Com nossa consultoria especializada, conseguimos acelerar este processo.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "O laudo SPDA precisa de ART?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim, todo laudo de SPDA deve ser acompanhado de ART assinada por engenheiro eletricista habilitado no CREA.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Vocês atendem outras regiões além do RS e SC?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim, atendemos todo o Brasil através de consultoria remota e deslocamento quando necessário.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Qual a garantia dos projetos elaborados?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Oferecemos garantia de 12 meses para todos os projetos, com suporte técnico especializado durante todo o período.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Os cursos emitem certificado válido?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim, todos os nossos cursos emitem certificado válido e reconhecido pelo mercado, com carga horária adequada para cada modalidade.",
-                },
-              },
-            ],
-          }),
-        }}
-      />
+      {/* FAQ removido para evitar duplicação - já está sendo gerado pelo StructuredDataScripts */}
 
       {/* Dados estruturados para LocalBusiness */}
       <script

@@ -533,6 +533,30 @@ export function generateCourseSchema(course: CourseData) {
         "@type": "Service",
         name: `Acesso ao curso – ${course.name}`,
       },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: "0",
+          currency: "BRL",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          businessDays: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          },
+          cutoffTime: "18:00",
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "BR",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 30,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+      },
     },
   };
 
@@ -851,6 +875,7 @@ export function generatePlanSchema(plan: PlanData) {
     "@type": "Product",
     name: plan.name,
     description: plan.description,
+    image: "https://ultratechsistemas.com.br/images/logoUltratechAzul.jpeg",
     category: plan.category,
     brand: {
       "@type": "Brand",
@@ -871,6 +896,30 @@ export function generatePlanSchema(plan: PlanData) {
       seller: {
         "@type": "Organization",
         name: "Ultratech Sistemas",
+      },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: "0",
+          currency: "BRL",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          businessDays: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          },
+          cutoffTime: "18:00",
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "BR",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 30,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
       },
     },
     additionalProperty: plan.features.map((feature, index) => ({
