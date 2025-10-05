@@ -2,16 +2,28 @@
   "name": "ultratech-sistemas",
   "version": "1.2.4",
   "private": true,
-  "author": "José Ismael Correia",
+  "author": {
+    "name": "José Ismael Correia",
+    "email": "ismael1995internacional@gmail.com",
+    "url": "https://ultratechsistemas.com.br"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
+    "build:optimized": "node scripts/build-optimized.js",
     "build:apache": "next build && npm run copy:htaccess",
-    "copy:htaccess": "copy public\\.htaccess dist\\",
+    "build:analyze": "ANALYZE=true npm run build",
+    "build:clean": "rmdir /s /q .next dist out 2>nul || echo Pasta limpa",
+    "analyze": "node scripts/analyze-bundle.js",
+    "clean": "node scripts/clean-and-optimize.js",
+    "clean:all": "node scripts/clean-and-optimize.js --all",
+    "clean:images": "node scripts/clean-and-optimize.js --images",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "test:zod": "tsx tests/zod-test.ts"
+    "test:zod": "tsx tests/zod-test.ts",
+    "prebuild": "npm run build:clean",
+    "postbuild": "echo Build concluído com sucesso!"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -184,10 +184,10 @@ export default function GoogleSearchConsoleOptimizer({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             name: "Ultratech Sistemas Projetos e Tecnologia Ltda.",
-            image: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+            image: "https://ultratechsistemas.com.br/icon.png",
             "@id": "https://ultratechsistemas.com.br",
             url: "https://ultratechsistemas.com.br",
-            telephone: "+55-54-99214-3922",
+            telephone: "+55-54-99996-1487",
             email: "ultratechsistemas@gmail.com",
             priceRange: "$$",
             address: {

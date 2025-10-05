@@ -81,7 +81,7 @@ export function generatePageMetadata(seoData: SEOData): Metadata {
       countryName: baseMetadata.countryName,
       images: [
         {
-          url: seoData.ogImage || `${BASE_URL}/images/Logo_ULTRATECH_HorizontalRGB.png`,
+          url: seoData.ogImage || `${BASE_URL}/icon.png`,
           width: 1200,
           height: 630,
           alt: seoData.title,
@@ -104,7 +104,7 @@ export function generatePageMetadata(seoData: SEOData): Metadata {
       description: seoData.description,
       images: [
         {
-          url: seoData.ogImage || `${BASE_URL}/images/Logo_ULTRATECH_HorizontalRGB.png`,
+          url: seoData.ogImage || `${BASE_URL}/icon.png`,
           alt: seoData.title,
           width: 1200,
           height: 630,
@@ -152,7 +152,7 @@ export const homePageMetadata: SEOData = {
     "Ultratech Sistemas",
   ],
   canonical: "/",
-  ogImage: "/images/Logo_ULTRATECH_HorizontalRGB.png",
+  ogImage: "/icon.png",
 };
 
 // ============================================================================
@@ -388,7 +388,7 @@ export const sobreMetadata: SEOData = {
     "Rio Grande do Sul",
   ],
   canonical: "/sobre",
-  ogImage: "/images/Logo_ULTRATECH_HorizontalRGB.png",
+  ogImage: "/icon.png",
 };
 
 /**
@@ -409,7 +409,7 @@ export const contatoMetadata: SEOData = {
     "Caxias do Sul",
   ],
   canonical: "/contato",
-  ogImage: "/images/Logo_ULTRATECH_HorizontalRGB.png",
+  ogImage: "/icon.png",
 };
 
 // ============================================================================
