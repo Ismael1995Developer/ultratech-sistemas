@@ -409,7 +409,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           content="Engenharia especializada em projetos de energia solar e elétrica"
         />
         <meta itemProp="url" content="https://ultratechsistemas.com.br" />
-        <meta itemProp="telephone" content="+55-54-99214-3922" />
+        <meta itemProp="telephone" content="+55-54-99996+1487" />
         <meta itemProp="email" content="ultratechsistemas@gmail.com" />
         <meta
           itemProp="address"
