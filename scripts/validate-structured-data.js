@@ -12,7 +12,7 @@ const structuredData = {
     "@type": "Organization",
     name: "Ultratech Sistemas Projetos e Tecnologia Ltda.",
     url: "https://ultratechsistemas.com.br",
-    logo: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+    logo: "https://ultratechsistemas.com.br/icon.png",
     description:
       "Empresa de engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor energético.",
     address: {
@@ -20,12 +20,12 @@ const structuredData = {
       streetAddress: "Rua Henrique Leonardi, 645",
       addressLocality: "Caxias do Sul",
       addressRegion: "RS",
-      postalCode: "95084-020",
+      postalCode: "95095-180",
       addressCountry: "BR",
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+55-54-99214-3922",
+      telephone: "+55-54-99996-1487",
       email: "ultratechsistemas@gmail.com",
       contactType: "customer service",
       areaServed: "BR",
@@ -33,8 +33,7 @@ const structuredData = {
     },
     sameAs: [
       "https://www.facebook.com/ultratechsistemas",
-      "https://www.instagram.com/ultratechsistemas",
-      "https://www.linkedin.com/company/ultratechsistemas",
+      "https://www.instagram.com/projeto_ultra",
     ],
   },
 
@@ -42,10 +41,10 @@ const structuredData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Ultratech Sistemas Projetos e Tecnologia Ltda.",
-    image: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+    image: "https://ultratechsistemas.com.br/icon.png",
     "@id": "https://ultratechsistemas.com.br",
     url: "https://ultratechsistemas.com.br",
-    telephone: "+55-54-99214-3922",
+    telephone: "+55-54-99996-1487",
     email: "ultratechsistemas@gmail.com",
     priceRange: "$$",
     address: {
@@ -53,7 +52,7 @@ const structuredData = {
       streetAddress: "Rua Henrique Leonardi, 645",
       addressLocality: "Caxias do Sul",
       addressRegion: "RS",
-      postalCode: "95084-020",
+      postalCode: "95095-180",
       addressCountry: "BR",
     },
     geo: {
@@ -67,8 +66,7 @@ const structuredData = {
     areaServed: "Rio Grande do Sul e Santa Catarina",
     sameAs: [
       "https://www.facebook.com/ultratechsistemas",
-      "https://www.instagram.com/ultratechsistemas",
-      "https://www.linkedin.com/company/ultratechsistemas",
+      "https://www.instagram.com/projeto_ultra",
     ],
   },
 
@@ -120,7 +118,7 @@ const structuredData = {
     headline: "Como Homologar um Sistema Fotovoltaico Passo a Passo",
     description:
       "Aprenda como funciona o processo de homologação de energia solar junto à concessionária.",
-    image: "https://ultratechsistemas.com.br/blog/homologacao.jpg",
+    image: "https://ultratechsistemas.com.br/images/homologacao.jpg",
     author: {
       "@type": "Person",
       name: "Eng. Harrison da Silveira Vianna",
@@ -130,7 +128,7 @@ const structuredData = {
       name: "Ultratech Sistemas",
       logo: {
         "@type": "ImageObject",
-        url: "https://ultratechsistemas.com.br/images/Logo_ULTRATECH_HorizontalRGB.png",
+        url: "https://ultratechsistemas.com.br/icon.png",
       },
     },
     datePublished: "2025-01-15",
