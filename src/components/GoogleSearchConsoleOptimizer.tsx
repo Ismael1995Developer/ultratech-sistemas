@@ -13,6 +13,9 @@ interface GoogleSearchConsoleOptimizerProps {
     title: string;
     description: string;
     price?: string;
+    installment?: string;
+    image?: string;
+    saleUrl?: string;
     category: string;
   }>;
 }
@@ -96,7 +99,7 @@ export default function GoogleSearchConsoleOptimizer({
         position: index + 1,
         name: card.title.trim(),
         description: card.description.trim(),
-        image: "https://ultratechsistemas.com.br/images/logoUltratechAzul.jpeg",
+        image: card.image || "https://ultratechsistemas.com.br/images/logoUltratechAzul.jpeg",
         category: card.category || "Produto",
         brand: {
           "@type": "Brand",
@@ -109,7 +112,22 @@ export default function GoogleSearchConsoleOptimizer({
                 price: card.price,
                 priceCurrency: "BRL",
                 availability: "https://schema.org/InStock",
-                url: "https://ultratechsistemas.com.br",
+                url: card.saleUrl || "https://ultratechsistemas.com.br",
+                priceSpecification: card.installment
+                  ? {
+                      "@type": "CompoundPriceSpecification",
+                      price: card.price,
+                      priceCurrency: "BRL",
+                      billingIncrement: 1,
+                      billingDuration: "P1M",
+                      installmentCount: card.installment.match(/\d+/)?.[0] || "1",
+                      installmentValue:
+                        card.installment
+                          .match(/R\$\s*[\d,]+/)?.[0]
+                          ?.replace("R$", "")
+                          .trim() || card.price,
+                    }
+                  : undefined,
                 shippingDetails: {
                   "@type": "OfferShippingDetails",
                   shippingRate: {

@@ -105,21 +105,74 @@ export default function Home() {
             category: "Plano de Assinatura",
           },
           {
+            title: "Treinamento de Vendas de Energia Solar na Prática",
+            description:
+              "Aprenda as técnicas mais eficazes para vender energia solar com sucesso. Curso prático com estratégias comprovadas para aumentar suas vendas.",
+            price: "497.00",
+            installment: "12x de R$ 51,40",
+            image: "https://ultratechsistemas.com.br/images/solEnergia.webp",
+            saleUrl: "https://chk.eduzz.com/2443793?a=22372178",
+            category: "Curso",
+          },
+          {
             title: "Descomplicando Energia Solar",
-            description: "Curso completo de energia solar fotovoltaica",
+            description:
+              "Curso completo para entender e implementar projetos de energia solar. Do básico ao avançado, com foco prático e aplicação real.",
             price: "297.00",
+            installment: "12x de R$ 30,72",
+            image: "https://ultratechsistemas.com.br/images/solEnergia.webp",
+            saleUrl: "https://go.hotmart.com/B102025019G",
             category: "Curso",
           },
           {
             title: "Como Lucrar com Laudo de Engenharia Elétrica",
-            description: "Capacitação em laudos técnicos de engenharia",
+            description:
+              "Aprenda a elaborar laudos técnicos de engenharia elétrica e transforme esse conhecimento em uma fonte de renda lucrativa.",
             price: "49.90",
+            installment: "7x de R$ 8,16",
+            image: "https://ultratechsistemas.com.br/images/aterramento.webp",
+            saleUrl: "https://go.hotmart.com/A102025721G",
             category: "Curso",
           },
           {
-            title: "Treinamento de Vendas de Energia Solar na Prática",
-            description: "O mais completo curso para vendedores de energia solar",
-            price: "497.00",
+            title: "Contrato Energia Solar Visual Law",
+            description:
+              "Revitalize seu negócio solar com nossa plataforma de gestão integrada - muito mais que um simples CRM.",
+            price: "120.00",
+            installment: "12x de R$ 12,41",
+            image: "https://ultratechsistemas.com.br/images/solEnergia.webp",
+            saleUrl: "https://pay.kiwify.com.br/A6yYNFy?afid=mjnkeIh8",
+            category: "Curso",
+          },
+          {
+            title:
+              "Pack 3 em 1 Instalador Solar, Eletricista Predial/Residencial e Gestor de Obras",
+            description:
+              "Aprenda a instalar sistemas fotovoltaicos, realizar projetos elétricos prediais/residenciais e gerenciar obras com nosso pack completo e personalizado.",
+            price: "47.99",
+            installment: "5x de R$ 10,65",
+            image: "https://ultratechsistemas.com.br/images/industrial.webp",
+            saleUrl: "https://pay.kiwify.com.br/RhML5Du?afid=WftV9AsX",
+            category: "Curso",
+          },
+          {
+            title: "SPDA Instalação e Inspeção",
+            description:
+              "O curso SPDA Instalação e Inspeção foi desenvolvido para engenheiros, técnicos, projetistas, instaladores, inspetores e outros profissionais que desejam se especializar em sistemas de proteção contra descargas atmosféricas (SPDA).",
+            price: "297.00",
+            installment: "12x de R$ 32,55",
+            image: "https://ultratechsistemas.com.br/images/aterramento.webp",
+            saleUrl: "https://go.hotmart.com/X102262248N",
+            category: "Curso",
+          },
+          {
+            title: "Energia Solar",
+            description:
+              "Este programa abrangente oferece uma formação completa em sistemas fotovoltaicos, desde os princípios básicos da energia solar até o dimensionamento, instalação e manutenção de painéis solares.",
+            price: "127.00",
+            installment: "6x de R$ 23,83",
+            image: "https://ultratechsistemas.com.br/images/solEnergia.webp",
+            saleUrl: "https://go.hotmart.com/F102025380M?dp=1",
             category: "Curso",
           },
         ]}
