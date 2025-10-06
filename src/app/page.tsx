@@ -43,7 +43,7 @@ export default function Home() {
       {/* Dados Estruturados para SEO */}
       <StructuredDataScripts
         includeServices={true}
-        includeCourses={false}
+        includeCourses={true}
         includeFAQ={true}
         includePlans={true}
       />
@@ -103,6 +103,24 @@ export default function Home() {
             description: "Para alto volume / urgência",
             price: "4990.00",
             category: "Plano de Assinatura",
+          },
+          {
+            title: "Descomplicando Energia Solar",
+            description: "Curso completo de energia solar fotovoltaica",
+            price: "297.00",
+            category: "Curso",
+          },
+          {
+            title: "Como Lucrar com Laudo de Engenharia Elétrica",
+            description: "Capacitação em laudos técnicos de engenharia",
+            price: "49.90",
+            category: "Curso",
+          },
+          {
+            title: "Treinamento de Vendas de Energia Solar na Prática",
+            description: "O mais completo curso para vendedores de energia solar",
+            price: "497.00",
+            category: "Curso",
           },
         ]}
       />

@@ -83,50 +83,65 @@ export default function GoogleSearchConsoleOptimizer({
     name: "Produtos e Serviços Ultratech Sistemas",
     description: "Lista de produtos e serviços oferecidos pela Ultratech Sistemas",
     itemListElement: cards
-      .filter((card) => card.title && card.title.trim() !== "") // Filtrar itens sem nome
+      .filter(
+        (card) =>
+          card &&
+          card.title &&
+          card.title.trim() !== "" &&
+          card.description &&
+          card.description.trim() !== ""
+      ) // Filtrar itens sem nome ou descrição
       .map((card, index) => ({
         "@type": "Product",
         position: index + 1,
-        name: card.title,
-        description: card.description,
+        name: card.title.trim(),
+        description: card.description.trim(),
         image: "https://ultratechsistemas.com.br/images/logoUltratechAzul.jpeg",
-        category: card.category,
+        category: card.category || "Produto",
         brand: {
           "@type": "Brand",
           name: "Ultratech Sistemas",
         },
-        offers: card.price
-          ? {
-              "@type": "Offer",
-              price: card.price,
-              priceCurrency: "BRL",
-              availability: "https://schema.org/InStock",
-              shippingDetails: {
-                "@type": "OfferShippingDetails",
-                shippingRate: {
-                  "@type": "MonetaryAmount",
-                  value: "0",
-                  currency: "BRL",
-                },
-                deliveryTime: {
-                  "@type": "ShippingDeliveryTime",
-                  businessDays: {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        offers:
+          card.price && card.price.trim() !== ""
+            ? {
+                "@type": "Offer",
+                price: card.price,
+                priceCurrency: "BRL",
+                availability: "https://schema.org/InStock",
+                url: "https://ultratechsistemas.com.br",
+                shippingDetails: {
+                  "@type": "OfferShippingDetails",
+                  shippingRate: {
+                    "@type": "MonetaryAmount",
+                    value: "0",
+                    currency: "BRL",
                   },
-                  cutoffTime: "18:00",
+                  deliveryTime: {
+                    "@type": "ShippingDeliveryTime",
+                    businessDays: {
+                      "@type": "OpeningHoursSpecification",
+                      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                    },
+                    cutoffTime: "18:00",
+                  },
                 },
+                hasMerchantReturnPolicy: {
+                  "@type": "MerchantReturnPolicy",
+                  applicableCountry: "BR",
+                  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                  merchantReturnDays: 30,
+                  returnMethod: "https://schema.org/ReturnByMail",
+                  returnFees: "https://schema.org/FreeReturn",
+                },
+              }
+            : {
+                "@type": "Offer",
+                price: "0",
+                priceCurrency: "BRL",
+                availability: "https://schema.org/InStock",
+                url: "https://ultratechsistemas.com.br",
               },
-              hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                applicableCountry: "BR",
-                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                merchantReturnDays: 30,
-                returnMethod: "https://schema.org/ReturnByMail",
-                returnFees: "https://schema.org/FreeReturn",
-              },
-            }
-          : undefined,
       })),
   };
 
