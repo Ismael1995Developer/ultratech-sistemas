@@ -43,7 +43,7 @@ export default function Home() {
       {/* Dados Estruturados para SEO */}
       <StructuredDataScripts
         includeServices={true}
-        includeCourses={true}
+        includeCourses={false}
         includeFAQ={true}
         includePlans={true}
       />
@@ -103,24 +103,6 @@ export default function Home() {
             description: "Para alto volume / urgência",
             price: "4990.00",
             category: "Plano de Assinatura",
-          },
-          {
-            title: "Curso de Energia Solar Fotovoltaica",
-            description: "Capacitação em energia solar com prática em campo",
-            price: "1497.00",
-            category: "Curso",
-          },
-          {
-            title: "Curso de Engenharia Elétrica Industrial",
-            description: "Capacitação em projetos elétricos industriais",
-            price: "1297.00",
-            category: "Curso",
-          },
-          {
-            title: "Curso de SPDA e Aterramento",
-            description: "Treinamento especializado em sistemas de proteção",
-            price: "997.00",
-            category: "Curso",
           },
         ]}
       />

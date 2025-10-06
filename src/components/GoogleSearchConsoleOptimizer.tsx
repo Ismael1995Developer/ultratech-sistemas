@@ -82,50 +82,52 @@ export default function GoogleSearchConsoleOptimizer({
     "@type": "ItemList",
     name: "Produtos e Serviços Ultratech Sistemas",
     description: "Lista de produtos e serviços oferecidos pela Ultratech Sistemas",
-    itemListElement: cards.map((card, index) => ({
-      "@type": "Product",
-      position: index + 1,
-      name: card.title,
-      description: card.description,
-      image: "https://ultratechsistemas.com.br/images/logoUltratechAzul.jpeg",
-      category: card.category,
-      brand: {
-        "@type": "Brand",
-        name: "Ultratech Sistemas",
-      },
-      offers: card.price
-        ? {
-            "@type": "Offer",
-            price: card.price,
-            priceCurrency: "BRL",
-            availability: "https://schema.org/InStock",
-            shippingDetails: {
-              "@type": "OfferShippingDetails",
-              shippingRate: {
-                "@type": "MonetaryAmount",
-                value: "0",
-                currency: "BRL",
-              },
-              deliveryTime: {
-                "@type": "ShippingDeliveryTime",
-                businessDays: {
-                  "@type": "OpeningHoursSpecification",
-                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    itemListElement: cards
+      .filter((card) => card.title && card.title.trim() !== "") // Filtrar itens sem nome
+      .map((card, index) => ({
+        "@type": "Product",
+        position: index + 1,
+        name: card.title,
+        description: card.description,
+        image: "https://ultratechsistemas.com.br/images/logoUltratechAzul.jpeg",
+        category: card.category,
+        brand: {
+          "@type": "Brand",
+          name: "Ultratech Sistemas",
+        },
+        offers: card.price
+          ? {
+              "@type": "Offer",
+              price: card.price,
+              priceCurrency: "BRL",
+              availability: "https://schema.org/InStock",
+              shippingDetails: {
+                "@type": "OfferShippingDetails",
+                shippingRate: {
+                  "@type": "MonetaryAmount",
+                  value: "0",
+                  currency: "BRL",
                 },
-                cutoffTime: "18:00",
+                deliveryTime: {
+                  "@type": "ShippingDeliveryTime",
+                  businessDays: {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                  },
+                  cutoffTime: "18:00",
+                },
               },
-            },
-            hasMerchantReturnPolicy: {
-              "@type": "MerchantReturnPolicy",
-              applicableCountry: "BR",
-              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-              merchantReturnDays: 30,
-              returnMethod: "https://schema.org/ReturnByMail",
-              returnFees: "https://schema.org/FreeReturn",
-            },
-          }
-        : undefined,
-    })),
+              hasMerchantReturnPolicy: {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "BR",
+                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: 30,
+                returnMethod: "https://schema.org/ReturnByMail",
+                returnFees: "https://schema.org/FreeReturn",
+              },
+            }
+          : undefined,
+      })),
   };
 
   return (
