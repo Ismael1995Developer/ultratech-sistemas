@@ -327,7 +327,7 @@ export const coursesData: CourseData[] = [
     language: "Português",
     certificate: true,
     instructor: "Ultratech Sistemas",
-  }
+  },
 ];
 
 // FAQs comuns

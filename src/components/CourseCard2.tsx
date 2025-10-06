@@ -114,7 +114,8 @@ export default function CourseCard2({ className = "" }: CourseCard2Props) {
           price: "R$ 297.00",
           installment: "12x de R$ 32,55",
           link: "https://go.hotmart.com/D102025757I",
-          description: "O curso SPDA Instalação e Inspeção foi desenvolvido para engenheiros, técnicos, projetistas, instaladores, inspetores e outros profissionais que desejam se especializar em sistemas de proteção contra descargas atmosféricas (SPDA).",
+          description:
+            "O curso SPDA Instalação e Inspeção foi desenvolvido para engenheiros, técnicos, projetistas, instaladores, inspetores e outros profissionais que desejam se especializar em sistemas de proteção contra descargas atmosféricas (SPDA).",
           features: [
             "SPDA Instalação",
             "SPDA Inspeção",
@@ -135,7 +136,8 @@ export default function CourseCard2({ className = "" }: CourseCard2Props) {
           price: "R$ 47,99",
           installment: "Temporariamente fora",
           link: "#",
-          description: "Aprenda a instalar sistemas fotovoltaicos, realizar projetos elétricos prediais/residenciais e gerenciar obras com nosso pack completo e personalizado.",
+          description:
+            "Aprenda a instalar sistemas fotovoltaicos, realizar projetos elétricos prediais/residenciais e gerenciar obras com nosso pack completo e personalizado.",
           features: [
             "Volte mais tarde",
             "Instalação de sistemas",
@@ -150,23 +152,23 @@ export default function CourseCard2({ className = "" }: CourseCard2Props) {
           badgeColor: "bg-gray-500 text-white",
         };
       case "expired":
-          return {
-            title: "Curso Indisponível",
-            price: "R$ --,--",
-            installment: "Temporariamente fora",
-            link: "#",
-            description: "Este curso está temporariamente indisponível",
-            features: [
-              "Volte mais tarde",
-              "Outros cursos disponíveis",
-              "Contate-nos para mais informações",
-            ],
-            bgColor: "from-gray-50 to-gray-100 dark:from-gray-900/20 dark:to-gray-800/20",
-            titleColor: "text-gray-800 dark:text-gray-400",
-            priceColor: "text-gray-600 dark:text-gray-400",
-            badge: "⏰ OFERTA ESGOTADA",
-            badgeColor: "bg-gray-500 text-white",
-          };
+        return {
+          title: "Curso Indisponível",
+          price: "R$ --,--",
+          installment: "Temporariamente fora",
+          link: "#",
+          description: "Este curso está temporariamente indisponível",
+          features: [
+            "Volte mais tarde",
+            "Outros cursos disponíveis",
+            "Contate-nos para mais informações",
+          ],
+          bgColor: "from-gray-50 to-gray-100 dark:from-gray-900/20 dark:to-gray-800/20",
+          titleColor: "text-gray-800 dark:text-gray-400",
+          priceColor: "text-gray-600 dark:text-gray-400",
+          badge: "⏰ OFERTA ESGOTADA",
+          badgeColor: "bg-gray-500 text-white",
+        };
     }
   };
 

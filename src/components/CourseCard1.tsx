@@ -113,7 +113,8 @@ export default function CourseCard1({ className = "" }: CourseCard1Props) {
           price: "R$ 127,00",
           installment: " 6x de R$ 23,83",
           link: "https://go.hotmart.com/F102025380M?dp=1",
-          description: "Este programa abrangente oferece uma formação completa em sistemas fotovoltaicos, desde os princípios básicos da energia solar até o dimensionamento, instalação e manutenção de painéis solares.",
+          description:
+            "Este programa abrangente oferece uma formação completa em sistemas fotovoltaicos, desde os princípios básicos da energia solar até o dimensionamento, instalação e manutenção de painéis solares.",
           features: [
             "Dimensionamento técnico",
             "Análise de viabilidade",
