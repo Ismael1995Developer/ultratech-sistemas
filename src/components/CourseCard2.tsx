@@ -91,7 +91,7 @@ export default function CourseCard2({ className = "" }: CourseCard2Props) {
           title: "Como Lucrar com Laudo de Engenharia Elétrica",
           price: "R$ 49,90",
           installment: "7x de R$ 8,16",
-          link: "https://hotmart.com/pt-br/marketplace/produtos/como-lucrar-com-laudo-de-engenharia-eletrica/S92866104S?ref=A102025721G",
+          link: "https://go.hotmart.com/A102025721G",
           description:
             "Descubra o potencial de lucro nos laudos técnicos em engenharia elétrica com este e-book envolvente",
           features: [
@@ -110,43 +110,63 @@ export default function CourseCard2({ className = "" }: CourseCard2Props) {
         };
       case "normal":
         return {
-          title: "Curso Completo A/C Automotivo",
-          price: "R$ 99,90",
-          installment: "12x de R$ 10,33",
+          title: "SPDA Instalação e Inspeção",
+          price: "R$ 297.00",
+          installment: "12x de R$ 32,55",
           link: "https://go.hotmart.com/D102025757I",
-          description: "Dois cursos rápidos, um aprendizado poderoso em ar-condicionado automotivo",
+          description: "O curso SPDA Instalação e Inspeção foi desenvolvido para engenheiros, técnicos, projetistas, instaladores, inspetores e outros profissionais que desejam se especializar em sistemas de proteção contra descargas atmosféricas (SPDA).",
           features: [
-            "Manutenção em A/C automotivo",
-            "Manutenção elétrica do sistema",
+            "SPDA Instalação",
+            "SPDA Inspeção",
             "Diagnóstico e reparo",
             "Instalação de sistemas",
-            "Uso correto de ferramentas",
+            "Inspeção de sistemas",
             "Certificado digital incluso",
           ],
           bgColor: "from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20",
           titleColor: "text-blue-800 dark:text-blue-400",
           priceColor: "text-blue-600 dark:text-blue-400",
-          badge: "⚡ OFERTA ESPECIAL",
+          badge: "⚡ OFERTA LIMITADA",
           badgeColor: "bg-blue-500 text-white",
         };
-      default:
+      case "normal":
         return {
-          title: "Curso Indisponível",
-          price: "R$ --,--",
+          title: "Curso 3 em 1 Instalador Solar, Eletricista Predial/Residencial e Gestor de Obras",
+          price: "R$ 47,99",
           installment: "Temporariamente fora",
           link: "#",
-          description: "Este curso está temporariamente indisponível",
+          description: "Aprenda a instalar sistemas fotovoltaicos, realizar projetos elétricos prediais/residenciais e gerenciar obras com nosso pack completo e personalizado.",
           features: [
             "Volte mais tarde",
-            "Outros cursos disponíveis",
+            "Instalação de sistemas",
+            "Projetos elétricos",
+            "Gestão de obras",
             "Contate-nos para mais informações",
           ],
           bgColor: "from-gray-50 to-gray-100 dark:from-gray-900/20 dark:to-gray-800/20",
           titleColor: "text-gray-800 dark:text-gray-400",
           priceColor: "text-gray-600 dark:text-gray-400",
-          badge: "⏰ OFERTA ESGOTADA",
+          badge: "⏰ OFERTA LIMITADA",
           badgeColor: "bg-gray-500 text-white",
         };
+      case "expired":
+          return {
+            title: "Curso Indisponível",
+            price: "R$ --,--",
+            installment: "Temporariamente fora",
+            link: "#",
+            description: "Este curso está temporariamente indisponível",
+            features: [
+              "Volte mais tarde",
+              "Outros cursos disponíveis",
+              "Contate-nos para mais informações",
+            ],
+            bgColor: "from-gray-50 to-gray-100 dark:from-gray-900/20 dark:to-gray-800/20",
+            titleColor: "text-gray-800 dark:text-gray-400",
+            priceColor: "text-gray-600 dark:text-gray-400",
+            badge: "⏰ OFERTA ESGOTADA",
+            badgeColor: "bg-gray-500 text-white",
+          };
     }
   };
 
