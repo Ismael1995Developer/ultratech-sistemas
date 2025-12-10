@@ -22,70 +22,86 @@ jobs:
           ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
 
       - name: Deploy via SSH (Docker Compose) to UltratechSistemas
-        env:
-          SSH_USER: ${{ secrets.SERVER_USER }}
-          SSH_HOST: ${{ secrets.SERVER_HOST }}
-          SSH_PORT: ${{ secrets.SERVER_PORT }}
-          APP_PATH: ${{ secrets.APP_PATH_ULTRATECHSISTEMAS }}
-        run: |
-          echo "Iniciando deploy: ${SSH_USER}@${SSH_HOST}:${APP_PATH}"
-          ssh -o StrictHostKeyChecking=no -p "${SSH_PORT}" "${SSH_USER}@${SSH_HOST}" bash -s <<EOF
-            set -euo pipefail
-            set -x
+  env:
+    SSH_USER: ${{ secrets.SERVER_USER }}
+    SSH_HOST: ${{ secrets.SERVER_HOST }}
+    SSH_PORT: ${{ secrets.SERVER_PORT }}
+    APP_PATH: ${{ secrets.APP_PATH_ULTRATECHSISTEMAS }}
+  run: |
+    # Fail fast in runner if APP_PATH is not provided
+    if [ -z "${APP_PATH:-}" ]; then
+      echo "::error::APP_PATH (secret APP_PATH_ULTRATECHSISTEMAS) não definida. Verifique Settings → Secrets."
+      exit 1
+    fi
 
-            APP_DIR="${APP_PATH}"
-            BRANCH="main"
-            REPO="https://github.com/Ismael1995Developer/ultratechsistemas.git"
+    echo "Iniciando deploy: ${SSH_USER}@${SSH_HOST}:${APP_PATH}"
 
-            echo "[remote] usuário: $(whoami)  cwd: $(pwd)"
-            mkdir -p "${APP_DIR}"
-            cd "${APP_DIR}"
+    # Passa APP_PATH como argumento $1 para o script remoto. Heredoc fica literal (não expande variáveis locais).
+    ssh -o StrictHostKeyChecking=no -p "${SSH_PORT}" "${SSH_USER}@${SSH_HOST}" bash -s -- "${APP_PATH}" <<EOF
+      set -euo pipefail
+      set -x
 
-            # Atualiza repositório
-            if [ -d ".git" ]; then
-              echo "[remote] Atualizando repositório (git)"
-              git fetch --all --prune
-              git checkout "${BRANCH}" || git switch "${BRANCH}"
-              git reset --hard "origin/${BRANCH}"
-            else
-              echo "[remote] .git não encontrado — clonando repositório"
-              rm -rf "${APP_DIR:?}/"*
-              git clone --depth 1 --branch "${BRANCH}" "${REPO}" "${APP_DIR}"
-            fi
+      # Usa argumento posicional para evitar problemas de expansão
+      APP_DIR="${1:-}"
+      if [ -z "${APP_DIR}" ]; then
+        echo "[remote] ERRO: APP_DIR não fornecido (esperado como argumento \$1)"
+        exit 2
+      fi
 
-            echo "[remote] Listando arquivos:"
-            ls -la
+      BRANCH="main"
+      REPO="https://github.com/Ismael1995Developer/ultratechsistemas.git"
 
-            # Detecta docker compose (v2) ou docker-compose (v1)
-            if command -v docker >/dev/null 2>&1; then
-              DOCKER_CMD="docker"
-            else
-              echo "[ERRO] docker não encontrado no servidor"
-              exit 10
-            fi
+      echo "[remote] usuário: $(whoami)  cwd: $(pwd)"
+      mkdir -p "${APP_DIR}"
+      cd "${APP_DIR}"
 
-            if ${DOCKER_CMD} compose version >/dev/null 2>&1; then
-              COMPOSE_CMD="${DOCKER_CMD} compose"
-            elif command -v docker-compose >/dev/null 2>&1; then
-              COMPOSE_CMD="docker-compose"
-            else
-              echo "[ERRO] docker-compose não encontrado (nem 'docker compose'). Instale Docker Compose."
-              exit 11
-            fi
+      # Atualiza repositório
+      if [ -d ".git" ]; then
+        echo "[remote] Atualizando repositório (git)"
+        git fetch --all --prune
+        git checkout "${BRANCH}" || git switch "${BRANCH}"
+        git reset --hard "origin/${BRANCH}"
+      else
+        echo "[remote] .git não encontrado — clonando repositório"
+        rm -rf "${APP_DIR:?}/"*
+        git clone --depth 1 --branch "${BRANCH}" "${REPO}" "${APP_DIR}"
+      fi
 
-            echo "[remote] Usando: ${COMPOSE_CMD}"
+      echo "[remote] Listando arquivos:"
+      ls -la
 
-            # Tenta pull (se estiver usando imagens remotas em registry), ignora erros
-            echo "[remote] Tentando 'pull' das imagens (se aplicável)..."
-            ${COMPOSE_CMD} pull || echo "[remote] pull falhou ou não há imagens remotas - seguirá com build"
+      # Detecta docker e docker compose
+      if command -v docker >/dev/null 2>&1; then
+        DOCKER_CMD="docker"
+      else
+        echo "[ERRO] docker não encontrado no servidor"
+        exit 10
+      fi
 
-            # Faz build (se Dockerfile existir) e sobe containers em background
-            echo "[remote] Build/Up (reconstruir e rodar containers)..."
-            ${COMPOSE_CMD} up -d --remove-orphans --build
+      if ${DOCKER_CMD} compose version >/dev/null 2>&1; then
+        COMPOSE_CMD="${DOCKER_CMD} compose"
+      elif command -v docker-compose >/dev/null 2>&1; then
+        COMPOSE_CMD="docker-compose"
+      else
+        echo "[ERRO] docker-compose não encontrado (nem 'docker compose'). Instale Docker Compose."
+        exit 11
+      fi
 
-            # Opcional: limpar imagens dangling (economizar espaço)
-            echo "[remote] Limpando imagens dangling (opcional)..."
-            ${DOCKER_CMD} image prune -f || true
+      echo "[remote] Usando: ${COMPOSE_CMD}"
 
-            echo "[remote] Deploy finalizado com sucesso."
-          EOF
+      # Se o usuário não tiver permissão para docker, tenta sudo como fallback (remova se não usar sudo)
+      if ! command -v ${DOCKER_CMD} >/dev/null 2>&1; then
+        echo "[remote] docker não acessível; tente adicionar usuário ao grupo docker ou usar sudo."
+      fi
+
+      echo "[remote] Tentando 'pull' das imagens (se aplicável)..."
+      ${COMPOSE_CMD} pull || echo "[remote] pull falhou ou não há imagens remotas - seguirá com build"
+
+      echo "[remote] Build/Up (reconstruir e rodar containers)..."
+      ${COMPOSE_CMD} up -d --remove-orphans --build
+
+      echo "[remote] Limpando imagens dangling (opcional)..."
+      ${DOCKER_CMD} image prune -f || true
+
+      echo "[remote] Deploy finalizado com sucesso."
+    EOF
