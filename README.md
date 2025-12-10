@@ -4,7 +4,7 @@
   <img src="./src/app/favicon.icon.ico" alt="Ultratech Sistemas" width="180" />
 </p>
 
-## 📖 Descrição
+## 📖 Descrição do projeto
 
 Site institucional da **Ultratech Sistemas** com foco em conversão (solicitar orçamento) e venda recorrente de projetos **Fast Track** (até 7,5 kW), com página de **Planos** (Ultra, Power e UltraPower), portfólio técnico e contatos.
 
