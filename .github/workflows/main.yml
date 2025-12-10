@@ -1,0 +1,60 @@
+name: Deploy UltratechSistemas
+
+on:
+  push:
+    branches:
+      - main   # altere para ${{ secrets.GIT_BRANCH }} se quiser usar a secret
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH to UltratechSistemas
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          timeout: 60s
+          script: |
+            set -e
+            echo "==== Iniciando deploy: UltratechSistemas ===="
+            # caminho do app no servidor
+            APP_PATH=${{ secrets.APP_PATH_ULTRATECHSISTEMAS }}
+            echo "Usando APP_PATH = $APP_PATH"
+            cd "$APP_PATH" || (echo "Pasta $APP_PATH não encontrada" && exit 1)
+
+            echo "Atualizando código..."
+            git fetch --all
+            # usa branch main; altere se necessário
+            git checkout main || git checkout -B main origin/main
+            git reset --hard origin/main
+
+            echo "Instalando dependências..."
+            if [ -f package-lock.json ]; then
+              npm ci --silent
+            else
+              npm install --production --silent
+            fi
+
+            echo "Build do projeto (se existir)..."
+            if npm run | grep -q "build"; then
+              npm run build --if-present
+            fi
+
+            # Ajuste abaixo: como seu projeto parece ser Next.js, você pode usar pm2 para rodar.
+            if command -v pm2 >/dev/null 2>&1; then
+              echo "Reiniciando via pm2..."
+              pm2 restart ultratechsistemas || pm2 start npm --name "ultratechsistemas" -- start
+              pm2 save
+            else
+              echo "pm2 não encontrado. Se você usa systemd, substitua a linha abaixo pelo nome do serviço."
+              # Exemplo de systemctl se existir service:
+              # sudo systemctl restart ultratechsistemas.service || echo "systemctl falhou ou serviço não existe"
+            fi
+
+            echo "=== Deploy finalizado ==="
