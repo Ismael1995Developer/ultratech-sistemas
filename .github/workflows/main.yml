@@ -1,9 +1,13 @@
-name: Deploy UltratechSistemas
+name: Deploy UltratechSistemas (Docker)
 
 on:
   push:
     branches:
-      - main   # altere para ${{ secrets.GIT_BRANCH }} se quiser usar a secret
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
@@ -12,49 +16,76 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy via SSH to UltratechSistemas
-        uses: appleboy/ssh-action@v1.0.3
+      - name: Start SSH agent and add private key
+        uses: webfactory/ssh-agent@v0.5.4
         with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          port: ${{ secrets.SERVER_PORT }}
-          timeout: 60s
-          script: |
-            set -e
-            echo "==== Iniciando deploy: UltratechSistemas ===="
-            # caminho do app no servidor
-            APP_PATH=${{ secrets.APP_PATH_ULTRATECHSISTEMAS }}
-            echo "Usando APP_PATH = $APP_PATH"
-            cd "$APP_PATH" || (echo "Pasta $APP_PATH não encontrada" && exit 1)
+          ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
 
-            echo "Atualizando código..."
-            git fetch --all
-            # usa branch main; altere se necessário
-            git checkout main || git checkout -B main origin/main
-            git reset --hard origin/main
+      - name: Deploy via SSH (Docker Compose) to UltratechSistemas
+        env:
+          SSH_USER: ${{ secrets.SERVER_USER }}
+          SSH_HOST: ${{ secrets.SERVER_HOST }}
+          SSH_PORT: ${{ secrets.SERVER_PORT }}
+          APP_PATH: ${{ secrets.APP_PATH_ULTRATECHSISTEMAS }}
+        run: |
+          echo "Iniciando deploy: ${SSH_USER}@${SSH_HOST}:${APP_PATH}"
+          ssh -o StrictHostKeyChecking=no -p "${SSH_PORT}" "${SSH_USER}@${SSH_HOST}" bash -s <<'EOF'
+            set -euo pipefail
+            set -x
 
-            echo "Instalando dependências..."
-            if [ -f package-lock.json ]; then
-              npm ci --silent
+            APP_DIR="${APP_PATH}"
+            BRANCH="main"
+            REPO="https://github.com/Ismael1995Developer/ultratechsistemas.git"
+
+            echo "[remote] usuário: $(whoami)  cwd: $(pwd)"
+            mkdir -p "${APP_DIR}"
+            cd "${APP_DIR}"
+
+            # Atualiza repositório
+            if [ -d ".git" ]; then
+              echo "[remote] Atualizando repositório (git)"
+              git fetch --all --prune
+              git checkout "${BRANCH}" || git switch "${BRANCH}"
+              git reset --hard "origin/${BRANCH}"
             else
-              npm install --production --silent
+              echo "[remote] .git não encontrado — clonando repositório"
+              rm -rf "${APP_DIR:?}/"*
+              git clone --depth 1 --branch "${BRANCH}" "${REPO}" "${APP_DIR}"
             fi
 
-            echo "Build do projeto (se existir)..."
-            if npm run | grep -q "build"; then
-              npm run build --if-present
-            fi
+            echo "[remote] Listando arquivos:"
+            ls -la
 
-            # Ajuste abaixo: como seu projeto parece ser Next.js, você pode usar pm2 para rodar.
-            if command -v pm2 >/dev/null 2>&1; then
-              echo "Reiniciando via pm2..."
-              pm2 restart ultratechsistemas || pm2 start npm --name "ultratechsistemas" -- start
-              pm2 save
+            # Detecta docker compose (v2) ou docker-compose (v1)
+            if command -v docker >/dev/null 2>&1; then
+              DOCKER_CMD="docker"
             else
-              echo "pm2 não encontrado. Se você usa systemd, substitua a linha abaixo pelo nome do serviço."
-              # Exemplo de systemctl se existir service:
-              # sudo systemctl restart ultratechsistemas.service || echo "systemctl falhou ou serviço não existe"
+              echo "[ERRO] docker não encontrado no servidor"
+              exit 10
             fi
 
-            echo "=== Deploy finalizado ==="
+            if ${DOCKER_CMD} compose version >/dev/null 2>&1; then
+              COMPOSE_CMD="${DOCKER_CMD} compose"
+            elif command -v docker-compose >/dev/null 2>&1; then
+              COMPOSE_CMD="docker-compose"
+            else
+              echo "[ERRO] docker-compose não encontrado (nem 'docker compose'). Instale Docker Compose."
+              exit 11
+            fi
+
+            echo "[remote] Usando: ${COMPOSE_CMD}"
+
+            # Tenta pull (se estiver usando imagens remotas em registry), ignora erros
+            echo "[remote] Tentando 'pull' das imagens (se aplicável)..."
+            ${COMPOSE_CMD} pull || echo "[remote] pull falhou ou não há imagens remotas - seguirá com build"
+
+            # Faz build (se Dockerfile existir) e sobe containers em background
+            echo "[remote] Build/Up (reconstruir e rodar containers)..."
+            ${COMPOSE_CMD} up -d --remove-orphans --build
+
+            # Opcional: limpar imagens dangling (economizar espaço)
+            echo "[remote] Limpando imagens dangling (opcional)..."
+            ${DOCKER_CMD} image prune -f || true
+
+            echo "[remote] Deploy finalizado com sucesso."
+          EOF
