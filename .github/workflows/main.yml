@@ -1,106 +1,83 @@
-name: Deploy UltratechSistemas (Docker)
+name: CD - Build & Push Ultratech Sistemas
+
+# Deploy pull-based: o CI valida (lint/typecheck/build) e, se passar, builda e
+# pusha a imagem :latest no Docker Hub. O Watchtower na VPS detecta a nova
+# imagem e recria o container em ~2 min. Sem SSH de entrada (a Hostinger
+# bloqueia IPs de datacenter — ver Skills/Projetos/DEPLOY-CICD.md).
 
 on:
   push:
-    branches:
-      - main
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  IMAGE_NAME: ismaelcodedev/ultratechsistemas
+
 jobs:
-  deploy:
+  # Gate de qualidade — não publica imagem se algo quebrar.
+  ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
     steps:
-      - name: Checkout repository
+      - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: Start SSH agent and add private key
-        uses: webfactory/ssh-agent@v0.5.4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
+          node-version: "20"
+          cache: "npm"
 
-      - name: Deploy via SSH (Docker Compose) to UltratechSistemas
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar tipos (TypeScript)
+        run: npx tsc --noEmit
+
+      - name: Executar ESLint
+        run: npm run lint
+
+      - name: Build da aplicação
+        run: npm run build
         env:
-          SSH_USER: ${{ secrets.SERVER_USER }}
-          SSH_HOST: ${{ secrets.SERVER_HOST }}
-          SSH_PORT: ${{ secrets.SERVER_PORT }}
-          APP_PATH: ${{ secrets.APP_PATH_ULTRATECHSISTEMAS }}
-        run: |
-          # Validação no runner: evita enviar SSH sem a secret definida
-          if [ -z "${APP_PATH:-}" ]; then
-            echo "::error::APP_PATH (secret APP_PATH_ULTRATECHSISTEMAS) não definida. Verifique Settings → Secrets."
-            exit 1
-          fi
+          NEXT_TELEMETRY_DISABLED: 1
+          NEXT_PUBLIC_FB_PIXEL_ID: ${{ secrets.NEXT_PUBLIC_FB_PIXEL_ID }}
 
-          echo "Iniciando deploy: ${SSH_USER}@${SSH_HOST}:${APP_PATH}"
+  build-and-push:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
 
-          # Passa APP_PATH como argumento $1 para o script remoto; heredoc em literal para não expandir localmente.
-          ssh -o StrictHostKeyChecking=no -p "${SSH_PORT}" "${SSH_USER}@${SSH_HOST}" bash -s -- "${APP_PATH}" <<'EOF'
-            set -euo pipefail
-            set -x
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
 
-            # Recebe APP_DIR como primeiro argumento
-            APP_DIR="${1:-}"
-            if [ -z "${APP_DIR}" ]; then
-              echo "[remote] ERRO: APP_DIR não fornecido (esperado como argumento \$1)"
-              exit 2
-            fi
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-            BRANCH="main"
-            REPO="https://github.com/Ismael1995Developer/ultratechsistemas.git"
+      - name: Login no Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-            echo "[remote] usuário: $(whoami)  cwd: $(pwd)"
-            mkdir -p "${APP_DIR}"
-            cd "${APP_DIR}"
+      - name: Build & Push da imagem
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./docker/Dockerfile
+          push: true
+          build-args: |
+            NEXT_PUBLIC_FB_PIXEL_ID=${{ secrets.NEXT_PUBLIC_FB_PIXEL_ID }}
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:latest
+          cache-to: type=inline
 
-            # Atualiza repositório
-            if [ -d ".git" ]; then
-              echo "[remote] Atualizando repositório (git)"
-              git fetch --all --prune
-              git checkout "${BRANCH}" || git switch "${BRANCH}"
-              git reset --hard "origin/${BRANCH}"
-            else
-              echo "[remote] .git não encontrado — clonando repositório"
-              rm -rf "${APP_DIR:?}/"*
-              git clone --depth 1 --branch "${BRANCH}" "${REPO}" "${APP_DIR}"
-            fi
-
-            echo "[remote] Listando arquivos:"
-            ls -la
-
-            # Detecta docker
-            if command -v docker >/dev/null 2>&1; then
-              DOCKER_CMD="docker"
-            else
-              echo "[ERRO] docker não encontrado no servidor"
-              exit 10
-            fi
-
-            # Detecta compose (v2) ou docker-compose (v1)
-            if ${DOCKER_CMD} compose version >/dev/null 2>&1; then
-              COMPOSE_CMD="${DOCKER_CMD} compose"
-            elif command -v docker-compose >/dev/null 2>&1; then
-              COMPOSE_CMD="docker-compose"
-            else
-              echo "[ERRO] docker-compose não encontrado (nem 'docker compose'). Instale Docker Compose."
-              exit 11
-            fi
-
-            echo "[remote] Usando: ${COMPOSE_CMD}"
-
-            # Pull (se aplicável) — ignora falhas
-            echo "[remote] Tentando 'pull' das imagens (se aplicável)..."
-            ${COMPOSE_CMD} pull || echo "[remote] pull falhou ou não há imagens remotas - seguirá com build"
-
-            # Build + up
-            echo "[remote] Build/Up (reconstruir e rodar containers)..."
-            ${COMPOSE_CMD} up -d --remove-orphans --build
-
-            # Limpeza opcional de imagens dangling
-            echo "[remote] Limpando imagens dangling (opcional)..."
-            ${DOCKER_CMD} image prune -f || true
-
-            echo "[remote] Deploy finalizado com sucesso."
-          EOF
+      - name: Resumo
+        run: echo "✅ Imagem publicada. Watchtower na VPS fará o redeploy em ~2 min."

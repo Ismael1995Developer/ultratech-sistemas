@@ -1,0 +1,39 @@
+# docker-compose de PRODUÇÃO (VPS). Deploy pull-based: o CI publica a imagem
+# :latest no Docker Hub e o Watchtower recria o container em ~2 min (a
+# Hostinger bloqueia SSH de entrada — nada de deploy por SSH). Ver
+# Skills/Projetos/DEPLOY-CICD.md.
+#
+# Este arquivo é a referência versionada do que deve existir em
+# /opt/projects/.../ultratech-sistemas/docker-compose.yml na VPS. Se já existir
+# um arquivo lá (versão antiga com `build: context: .`), SUBSTITUA o arquivo
+# inteiro por este (não anexe, pra não duplicar chaves YAML).
+#
+# IMPORTANTE: confira o mapeamento de porta do host (3002 aqui é um palpite —
+# outros projetos na mesma VPS já usam 3000 e 4003; escolha uma livre).
+
+services:
+  website:
+    image: ismaelcodedev/ultratechsistemas:latest
+    container_name: ultratechsistemas
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    ports:
+      - "3002:3000"
+    env_file:
+      - .env
+    mem_limit: 256m
+    cpus: "0.30"
+    healthcheck:
+      test:
+        ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000 >/dev/null || exit 1"]
+      interval: 60s
+      timeout: 3s
+      retries: 2
+      start_period: 30s
+    networks:
+      - npm_default
+
+networks:
+  npm_default:
+    external: true
