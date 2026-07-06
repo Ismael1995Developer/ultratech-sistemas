@@ -422,7 +422,7 @@ export default function TermosUso() {
                 </p>
                 <p className="text-gray-900 dark:text-white">
                   <strong className="text-gray-900 dark:text-white">Telefone:</strong> (54)
-                  99961-4879
+                  99996-1487
                 </p>
                 <p className="text-gray-900 dark:text-white">
                   <strong className="text-gray-900 dark:text-white">Endereço:</strong> Rua Henrique

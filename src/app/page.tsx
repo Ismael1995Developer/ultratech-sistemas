@@ -8,6 +8,7 @@ import Values from "../components/Values";
 import About from "../components/About";
 import Courses from "../components/Courses";
 import Testimonials from "../components/Testimonials";
+import FAQ from "../components/FAQ";
 import ClientPageWrapper from "../components/ClientPageWrapper";
 import GoogleSearchConsoleOptimizer from "../components/GoogleSearchConsoleOptimizer";
 import StructuredDataScripts from "../components/StructuredDataScripts";
@@ -30,6 +31,7 @@ export default function Home() {
         <About />
         <Courses />
         <Testimonials />
+        <FAQ />
       </ClientPageWrapper>
 
       {/* Analytics e Speed Insights apenas em produção */}

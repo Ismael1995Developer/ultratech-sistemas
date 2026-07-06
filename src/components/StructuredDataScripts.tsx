@@ -1,12 +1,11 @@
-"use client";
-
-import Script from "next/script";
+// Server component DE PROPÓSITO: JSON-LD precisa sair no HTML inicial
+// (script inline), não via next/script pós-hidratação — crawlers e IAs que
+// não executam JS (e o Rich Results do Google) leem direto do HTML.
 import {
   generateServiceSchema,
   generateCourseSchema,
   generateFAQSchema,
   generatePlanSchema,
-  generateSoftwareApplicationSchema,
   servicesData,
   coursesData,
   faqData,
@@ -45,70 +44,47 @@ export default function StructuredDataScripts({
 
   return (
     <>
-      {/* Schemas de Serviços */}
       {includeServices &&
         servicesToRender.map((service, index) => (
-          <Script
+          <script
             key={`service-${index}`}
-            id={`json-ld-service-${index}`}
             type="application/ld+json"
-            strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(generateServiceSchema(service)),
             }}
           />
         ))}
 
-      {/* Schemas de Cursos */}
       {includeCourses &&
         coursesToRender.map((course, index) => (
-          <Script
+          <script
             key={`course-${index}`}
-            id={`json-ld-course-${index}`}
             type="application/ld+json"
-            strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(generateCourseSchema(course)),
             }}
           />
         ))}
 
-      {/* Schema de FAQ */}
       {includeFAQ && (
-        <Script
-          id="json-ld-faq"
+        <script
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(generateFAQSchema(faqToRender)),
           }}
         />
       )}
 
-      {/* Schemas de Planos */}
+      {/* Planos como Product/Offer. O schema duplicado de SoftwareApplication
+          foi removido: plano de assinatura de projetos NÃO é um aplicativo —
+          dados estruturados enganosos arriscam ação manual do Google. */}
       {includePlans &&
         plansToRender.map((plan, index) => (
-          <Script
+          <script
             key={`plan-${index}`}
-            id={`json-ld-plan-${index}`}
             type="application/ld+json"
-            strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(generatePlanSchema(plan)),
-            }}
-          />
-        ))}
-
-      {/* Schemas de Planos como SoftwareApplication */}
-      {includePlans &&
-        plansToRender.map((plan, index) => (
-          <Script
-            key={`software-${index}`}
-            id={`json-ld-software-${index}`}
-            type="application/ld+json"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(generateSoftwareApplicationSchema(plan)),
             }}
           />
         ))}

@@ -7,6 +7,7 @@ import DeveloperBanner from "./DeveloperBanner";
 import PopupAd from "./PopupAd";
 import PriceTablePopup from "./PriceTablePopup";
 import ScrollToTopButton from "./ScrollToTopButton";
+import WhatsAppFloatButton from "./WhatsAppFloatButton";
 import HeroClient from "./HeroClient";
 import PlansClient from "./PlansClient";
 import ContactClient from "./ContactClient";
@@ -45,6 +46,7 @@ export default function ClientPageWrapper({
       <DeveloperBanner />
       <PopupAd />
       <ScrollToTopButton />
+      <WhatsAppFloatButton />
       <PriceTablePopup isOpen={isPricePopupOpen} onClose={handleClosePricePopup} />
     </>
   );

@@ -2,11 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, MessageCircle } from "lucide-react";
 
 interface HeroClientProps {
   onOpenPricePopup: () => void;
 }
+
+const WHATSAPP_URL =
+  "https://wa.me/5554999961487?text=" +
+  encodeURIComponent("Olá! Gostaria de falar com um engenheiro sobre um projeto.");
 
 export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
   const slides = [
@@ -16,33 +20,44 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
   ];
 
   const [current, setCurrent] = useState(0);
+  // Só o primeiro slide entra no HTML inicial — os outros dois (tela cheia,
+  // ~100KB) ficavam com opacity:0 mas carregavam junto e competiam com o LCP.
+  // Eles montam alguns segundos depois, antes da primeira troca (6s).
+  const [restLoaded, setRestLoaded] = useState(false);
 
   useEffect(() => {
+    const warmup = setTimeout(() => setRestLoaded(true), 3000);
     const timer = setInterval(() => setCurrent((prev) => (prev + 1) % slides.length), 6000);
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(warmup);
+      clearInterval(timer);
+    };
   }, [slides.length]);
 
   return (
     <section className="relative h-screen w-full overflow-hidden" id="hero">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ${
-            index === current ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <Image
-            src={slide.url}
-            alt={slide.alt}
-            fill
-            className="object-cover"
-            priority={index === 0}
-            quality={85}
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-      ))}
+      {slides.map((slide, index) => {
+        if (index > 0 && !restLoaded) return null;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              index === current ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={slide.url}
+              alt={slide.alt}
+              fill
+              className="object-cover"
+              priority={index === 0}
+              quality={75}
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-black/50" />
+          </div>
+        );
+      })}
 
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
         <h1 className="text-4xl md:text-6xl font-bold text-white max-w-4xl leading-tight">
@@ -54,26 +69,31 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
           aumentar a eficiência e a segurança dos seus projetos.
         </p>
 
-        {/* CTAs específicos para diferentes públicos */}
+        {/* Hierarquia de CTA: ação primária (planos/preços) + canal direto
+            (WhatsApp) — antes eram dois botões iguais abrindo o mesmo popup,
+            sem diferenciação de intenção. */}
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={onOpenPricePopup}
-            className="bg-orange-600 text-white px-6 py-3 rounded-lg shadow
-             hover:bg-orange-700 font-semibold
+            className="bg-orange-600 text-white px-8 py-4 rounded-lg shadow-lg
+             hover:bg-orange-700 font-bold text-lg
              focus-visible:outline-none focus-visible:ring-2
              focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition cursor-pointer"
           >
-            Para Instaladores
+            Ver planos e preços
           </button>
-          <button
-            onClick={onOpenPricePopup}
-            className="bg-green-600 text-white px-6 py-3 rounded-lg shadow
-              hover:bg-green-700 font-semibold
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 border-2 border-white/70 text-white px-8 py-4 rounded-lg
+              hover:bg-white/10 font-semibold text-lg
               focus-visible:outline-none focus-visible:ring-2
-              focus-visible:ring-green-500 focus-visible:ring-offset-2 transition cursor-pointer"
+              focus-visible:ring-white focus-visible:ring-offset-2 transition"
           >
-            Para Empresas
-          </button>
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            Falar com um engenheiro
+          </a>
         </div>
 
         {/* Indicadores de confiança */}

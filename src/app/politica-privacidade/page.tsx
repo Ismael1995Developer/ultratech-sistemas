@@ -371,7 +371,7 @@ export default function PoliticaPrivacidade() {
                 </li>
                 <li className="text-gray-900 dark:text-white">
                   <strong className="text-gray-900 dark:text-white">Telefone:</strong> (54)
-                  99961-4879
+                  99996-1487
                 </li>
                 <li className="text-gray-900 dark:text-white">
                   <strong className="text-gray-900 dark:text-white">Endereço:</strong> Rua Henrique
@@ -510,7 +510,7 @@ export default function PoliticaPrivacidade() {
                   <strong>E-mail:</strong> privacidade@ultratechsistemas.com.br
                 </p>
                 <p className="text-gray-900 dark:text-white">
-                  <strong>Telefone:</strong> (54) 99961-4879
+                  <strong>Telefone:</strong> (54) 99996-1487
                 </p>
                 <p className="text-gray-900 dark:text-white">
                   <strong>Endereço:</strong> Rua Henrique Leonardi, 645 - Caxias do Sul/RS - CEP:

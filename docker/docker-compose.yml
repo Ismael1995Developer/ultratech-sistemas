@@ -22,7 +22,9 @@ services:
       - "3002:3000"
     env_file:
       - .env
-    mem_limit: 256m
+    # 384m (não 256m): a otimização de imagem do Next (sharp) roda no container
+    # — o cache em .next/cache/images faz o custo ser só no primeiro acesso.
+    mem_limit: 384m
     cpus: "0.30"
     healthcheck:
       test:
