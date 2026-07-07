@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { X, Calculator, MessageCircle, Tag, CheckCircle, XCircle, Send } from "lucide-react";
+import { X, Calculator, Tag, CheckCircle, XCircle, Send } from "lucide-react";
 import {
   validateCoupon,
   applyDiscount,
@@ -163,45 +163,6 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
     const value = parseFloat(e.target.value) || 0;
     setPower(value);
   };
-
-  const generateWhatsAppMessage = () => {
-    const discountAmount = appliedCoupon
-      ? calculateDiscountAmount(calculatedPrice, appliedCoupon.discountPercentage)
-      : 0;
-
-    const message = `Olá! Gostaria de solicitar uma proposta para projeto de energia solar.
-
-📊 *Informações do Projeto:*
-• Potência: ${power} kWp
-• Valor base: R$ ${calculatedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
-
-${
-  appliedCoupon
-    ? `🎫 *Cupom Aplicado:*
-• Código: ${appliedCoupon.code}
-• Desconto: ${appliedCoupon.discountPercentage}% (R$ ${discountAmount.toLocaleString("pt-BR", { minimumFractionDigits: 2 })})
-• Valor final: R$ ${finalPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
-
-`
-    : ""
-}${
-      breakdown.length > 0
-        ? `📋 *Detalhamento do Cálculo:*
-${breakdown
-  .map(
-    (item) =>
-      `• ${item.range}: ${item.power} kWp × R$ ${item.price}/kWp = R$ ${item.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`
-  )
-  .join("\n")}`
-        : ""
-    }
-
-Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.`;
-
-    return encodeURIComponent(message);
-  };
-
-  const whatsappUrl = `https://wa.me/5554991492210?text=${generateWhatsAppMessage()}`;
 
   if (!isOpen) return null;
 
@@ -483,15 +444,6 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
                 <Send className="w-5 h-5" />
                 Enviar solicitação de projeto
               </button>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 border border-green-600 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 px-6 py-3 rounded-lg font-semibold transition-colors"
-              >
-                <MessageCircle className="w-5 h-5" />
-                Falar no WhatsApp
-              </a>
               <button
                 onClick={onClose}
                 className="px-8 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
