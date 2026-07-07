@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { X, Calculator, MessageCircle, Tag, CheckCircle, XCircle } from "lucide-react";
+import { X, Calculator, MessageCircle, Tag, CheckCircle, XCircle, Send } from "lucide-react";
 import {
   validateCoupon,
   applyDiscount,
   calculateDiscountAmount,
   type CouponData,
 } from "../lib/couponValidator";
+import ProjectRequestPopup from "./ProjectRequestPopup";
 
 interface PriceTablePopupProps {
   isOpen: boolean;
@@ -42,6 +43,7 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
   const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
   const [couponError, setCouponError] = useState<string>("");
   const [finalPrice, setFinalPrice] = useState<number>(0);
+  const [showRequestForm, setShowRequestForm] = useState<boolean>(false);
 
   const calculatePrice = useCallback(
     (powerValue: number) => {
@@ -474,14 +476,21 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
 
             {/* Botões de Ação */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onClick={() => setShowRequestForm(true)}
+                className="flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors cursor-pointer"
+              >
+                <Send className="w-5 h-5" />
+                Enviar solicitação de projeto
+              </button>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                className="flex items-center justify-center gap-2 border border-green-600 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 px-6 py-3 rounded-lg font-semibold transition-colors"
               >
                 <MessageCircle className="w-5 h-5" />
-                Enviar para WhatsApp
+                Falar no WhatsApp
               </a>
               <button
                 onClick={onClose}
@@ -493,6 +502,15 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
           </div>
         </div>
       </div>
+
+      {/* Popup do formulário de solicitação de projeto (microgeração) */}
+      <ProjectRequestPopup
+        isOpen={showRequestForm}
+        onClose={() => setShowRequestForm(false)}
+        power={power}
+        price={finalPrice}
+        coupon={appliedCoupon?.code}
+      />
     </>
   );
 }

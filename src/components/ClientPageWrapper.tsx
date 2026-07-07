@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import DeveloperBanner from "./DeveloperBanner";
@@ -26,6 +26,15 @@ export default function ClientPageWrapper({
   showContact = false,
 }: ClientPageWrapperProps) {
   const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
+
+  // Abre a tabela de preços automaticamente quando a URL traz ?orcamento=1 —
+  // usado por páginas server (ex.: /servicos/projetos-fotovoltaicos) que não
+  // têm acesso ao estado do popup, mas são contexto solar/microgeração.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("orcamento")) {
+      setIsPricePopupOpen(true);
+    }
+  }, []);
 
   const handleOpenPricePopup = () => {
     setIsPricePopupOpen(true);

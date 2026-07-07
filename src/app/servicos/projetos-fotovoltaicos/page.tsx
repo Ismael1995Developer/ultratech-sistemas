@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import CTAButtons from "../../../components/CTAButtons";
 import BreadcrumbWithSchema from "../../../components/BreadcrumbWithSchema";
 
@@ -289,6 +290,14 @@ export default function ProjetosFotovoltaicosPage() {
             Nossa equipe de engenheiros especializados está pronta para desenvolver projetos
             fotovoltaicos personalizados para suas necessidades.
           </p>
+          {/* CTA primário → tabela de preços + solicitação de projeto (microgeração).
+              O ?orcamento=1 abre a tabela na home (ClientPageWrapper). */}
+          <Link
+            href="/?orcamento=1"
+            className="inline-flex items-center justify-center gap-2 bg-white text-orange-700 hover:bg-orange-50 font-bold px-8 py-3 rounded-lg shadow-lg transition-colors mb-4"
+          >
+            Ver preços e solicitar projeto
+          </Link>
           <CTAButtons
             whatsappMessage="Olá! Preciso solicitar um orçamento para projeto fotovoltaico."
             serviceName="Projetos Fotovoltaicos"
