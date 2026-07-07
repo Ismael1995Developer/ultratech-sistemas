@@ -13,7 +13,7 @@ interface CTAButtonsProps {
 
 export default function CTAButtons({
   whatsappMessage,
-  whatsappNumber = "5554999961487",
+  whatsappNumber = "5554991492210",
   contactText = "📧 Entrar em Contato",
   className = "",
   serviceName,

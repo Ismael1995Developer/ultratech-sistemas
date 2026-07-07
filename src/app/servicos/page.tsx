@@ -56,7 +56,7 @@ export default function ServicosPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://wa.me/5554999961487"
+                href="https://wa.me/5554991492210"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-white text-yellow-600 font-bold py-4 px-8 rounded-lg hover:bg-gray-100 transition-colors duration-200"
@@ -64,7 +64,7 @@ export default function ServicosPage() {
                 Solicitar Orçamento
               </a>
               <a
-                href="tel:+5554999961487"
+                href="tel:+5554991492210"
                 className="bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-lg hover:bg-white hover:text-yellow-600 transition-colors duration-200"
               >
                 Ligar Agora

@@ -199,7 +199,7 @@ Gostaria de receber mais informações sobre os serviços da Ultratech Sistemas.
     return encodeURIComponent(message);
   };
 
-  const whatsappUrl = `https://wa.me/5554999961487?text=${generateWhatsAppMessage()}`;
+  const whatsappUrl = `https://wa.me/5554991492210?text=${generateWhatsAppMessage()}`;
 
   if (!isOpen) return null;
 

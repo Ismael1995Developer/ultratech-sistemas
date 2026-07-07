@@ -9,7 +9,7 @@ interface HeroClientProps {
 }
 
 const WHATSAPP_URL =
-  "https://wa.me/5554999961487?text=" +
+  "https://wa.me/5554991492210?text=" +
   encodeURIComponent("Olá! Gostaria de falar com um engenheiro sobre um projeto.");
 
 export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {

@@ -196,7 +196,7 @@ export default function GoogleSearchConsoleOptimizer({
             image: "https://ultratechsistemas.com.br/icon.png",
             "@id": "https://ultratechsistemas.com.br",
             url: "https://ultratechsistemas.com.br",
-            telephone: "+55-54-99996-1487",
+            telephone: "+55-54-99149-2210",
             email: "ultratechsistemas@gmail.com",
             priceRange: "$$",
             address: {

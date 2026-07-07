@@ -58,7 +58,7 @@ export default function ContactForm({ serviceName, className = "", onClose }: Co
     setIsSubmitting(true);
 
     const whatsappMessage = generateWhatsAppMessage();
-    const whatsappUrl = `https://wa.me/5554999961487?text=${encodeURIComponent(whatsappMessage)}`;
+    const whatsappUrl = `https://wa.me/5554991492210?text=${encodeURIComponent(whatsappMessage)}`;
 
     // Abre o WhatsApp
     window.open(whatsappUrl, "_blank");

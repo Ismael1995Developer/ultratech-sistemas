@@ -10,7 +10,7 @@ export default function Footer() {
         <div>
           <h3 className="font-semibold text-white">Contato</h3>
           <p className="flex items-center gap-2 mt-2">
-            <Phone size={16} /> (54) 99996-1487
+            <Phone size={16} /> (54) 99149-2210
           </p>
           <p className="flex items-center gap-2 mt-2">
             <Mail size={16} /> ultratechsistemas@gmail.com

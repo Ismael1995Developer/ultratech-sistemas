@@ -85,7 +85,7 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
           <div className="flex flex-col items-center p-6 bg-blue-50 rounded-lg">
             <Phone className="w-12 h-12 text-blue-600 mb-4" />
             <h3 className="text-xl font-semibold text-gray-800 mb-2">Telefone</h3>
-            <p className="text-gray-600 mb-2">(54) 9996-1487</p>
+            <p className="text-gray-600 mb-2">(54) 99149-2210</p>
             <p className="text-sm text-gray-500">Atendimento de segunda a sexta, 8h às 18h</p>
           </div>
 
@@ -118,7 +118,7 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
             Solicitar Orçamento
           </button>
           <a
-            href="https://wa.me/5554999961487"
+            href="https://wa.me/5554991492210"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors duration-200 inline-block"

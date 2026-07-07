@@ -5,7 +5,7 @@
  */
 export default function WhatsAppFloatButton() {
   const url =
-    "https://wa.me/5554999961487?text=" +
+    "https://wa.me/5554991492210?text=" +
     encodeURIComponent("Olá! Vim pelo site e gostaria de mais informações.");
 
   return (

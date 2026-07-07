@@ -20,7 +20,7 @@ export default function FAQ() {
           Tire suas dúvidas sobre homologação, laudos, planos de assinatura e cursos. Não achou a
           resposta?{" "}
           <a
-            href="https://wa.me/5554999961487?text=Olá! Tenho uma dúvida sobre os serviços da Ultratech."
+            href="https://wa.me/5554991492210?text=Olá! Tenho uma dúvida sobre os serviços da Ultratech."
             target="_blank"
             rel="noopener noreferrer"
             className="text-orange-600 font-semibold underline hover:text-orange-700"

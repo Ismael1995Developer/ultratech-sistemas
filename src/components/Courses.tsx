@@ -42,7 +42,7 @@ export default function Courses() {
               Solicitar Informações
             </SmoothScrollLink>
             <a
-              href="https://wa.me/5554999961487?text=Olá! Gostaria de saber mais sobre os cursos da Ultratech Sistemas."
+              href="https://wa.me/5554991492210?text=Olá! Gostaria de saber mais sobre os cursos da Ultratech Sistemas."
               target="_blank"
               rel="noopener noreferrer"
               className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"

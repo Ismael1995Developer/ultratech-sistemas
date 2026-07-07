@@ -497,7 +497,7 @@ export default function Contact({ onOpenPricePopup }: ContactProps) {
                   Fale diretamente com nossa equipe técnica
                 </p>
                 <a
-                  href="https://wa.me/5554999961487?text=Olá! Gostaria de solicitar uma consultoria técnica para projeto de energia solar."
+                  href="https://wa.me/5554991492210?text=Olá! Gostaria de solicitar uma consultoria técnica para projeto de energia solar."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold cursor-pointer"
@@ -511,7 +511,7 @@ export default function Contact({ onOpenPricePopup }: ContactProps) {
                 <div className="space-y-3 text-sm text-gray-600">
                   <div className="flex items-center gap-3">
                     <Phone className="w-5 h-5 text-blue-600" />
-                    <span>(54) 99996-1487</span>
+                    <span>(54) 99149-2210</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="w-5 h-5 text-blue-600" />

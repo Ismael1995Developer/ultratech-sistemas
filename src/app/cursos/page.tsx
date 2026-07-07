@@ -88,7 +88,7 @@ export default function CursosPage() {
               suas necessidades.
             </p>
             <a
-              href="https://wa.me/5554999961487"
+              href="https://wa.me/5554991492210"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white text-yellow-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors duration-200 inline-block"

@@ -99,7 +99,7 @@ export const companyData: OrganizationData = {
   logo: "https://ultratechsistemas.com.br/icon.png",
   description:
     "Empresa de engenharia especializada em projetos de energia solar e elétrica para integradores e empresas do setor energético.",
-  telephone: "+55-54-99996-1487",
+  telephone: "+55-54-99149-2210",
   email: "ultratechsistemas@gmail.com",
   address: {
     streetAddress: "Rua Henrique Leonardi, 645",
