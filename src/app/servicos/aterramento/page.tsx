@@ -138,7 +138,7 @@ export default function AterramentoPage() {
             aterramento e DPS personalizados para suas necessidades.
           </p>
           <CTAButtons
-            whatsappMessage="Olá! Preciso solicitar um orçamento para projeto de aterramento e DPS."
+            servicoId="projeto_aterramento"
             serviceName="Aterramento e DPS"
             className="justify-center"
           />

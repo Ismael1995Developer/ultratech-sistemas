@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Image from "next/image";
 import CTAButtons from "../../../components/CTAButtons";
 import BreadcrumbWithSchema from "../../../components/BreadcrumbWithSchema";
-import ContactForm from "../../../components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Laudos de Engenharia Elétrica - Documentação Técnica Especializada",
@@ -139,15 +138,10 @@ export default function LaudosEngenhariaEletricaPage() {
             engenharia elétrica com agilidade e qualidade.
           </p>
           <CTAButtons
-            whatsappMessage="Olá! Preciso solicitar um orçamento para laudo de engenharia elétrica."
+            servicoId="parecer_tecnico"
             serviceName="Laudos de Engenharia Elétrica"
             className="justify-center"
           />
-        </div>
-
-        {/* Formulário de Contato */}
-        <div id="formulario-contato">
-          <ContactForm serviceName="Laudos de Engenharia Elétrica" className="max-w-4xl mx-auto" />
         </div>
       </div>
     </div>

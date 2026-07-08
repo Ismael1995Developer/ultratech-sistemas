@@ -146,7 +146,7 @@ export default function ProjetosEletricosIndustriaisPage() {
             elétricos industriais que atendam suas necessidades específicas.
           </p>
           <CTAButtons
-            whatsappMessage="Olá! Preciso solicitar um orçamento para projeto elétrico industrial."
+            servicoId="projeto_eletrico_industrial"
             serviceName="Projetos Elétricos Industriais"
             className="justify-center"
           />

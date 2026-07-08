@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CTAButtons from "./CTAButtons";
 
 export default function ElectricalServices() {
   return (
@@ -272,24 +273,7 @@ export default function ElectricalServices() {
               Nossa equipe de engenheiros especializados está pronta para atender suas necessidades
               com agilidade, qualidade e conformidade total com as normas vigentes.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="https://wa.me/5554991492210?text=Olá! Preciso solicitar um orçamento para laudos e serviços de engenharia elétrica."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2"
-              >
-                📱 Solicitar Orçamento
-              </a>
-              <a
-                href="https://wa.me/5554991492210?text=Olá! Preciso agendar uma inspeção elétrica."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2"
-              >
-                🔍 Agendar Inspeção
-              </a>
-            </div>
+            <CTAButtons servicoId="parecer_tecnico" serviceName="Consultoria Técnica" />
           </div>
         </div>
       </div>
