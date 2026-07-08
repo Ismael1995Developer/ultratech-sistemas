@@ -2,12 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { X, Calculator, Tag, CheckCircle, XCircle, Send } from "lucide-react";
-import {
-  validateCoupon,
-  applyDiscount,
-  calculateDiscountAmount,
-  type CouponData,
-} from "../lib/couponValidator";
+import { applyDiscount, calculateDiscountAmount, type CouponData } from "../lib/couponValidator";
 import ProjectRequestPopup from "./ProjectRequestPopup";
 
 interface PriceTablePopupProps {
@@ -42,6 +37,7 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
   const [couponCode, setCouponCode] = useState<string>("");
   const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
   const [couponError, setCouponError] = useState<string>("");
+  const [checkingCoupon, setCheckingCoupon] = useState<boolean>(false);
   const [finalPrice, setFinalPrice] = useState<number>(0);
   const [showRequestForm, setShowRequestForm] = useState<boolean>(false);
 
@@ -131,24 +127,53 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
     calculatePrice(power);
   }, [power, appliedCoupon, calculatePrice]);
 
-  const handleCouponSubmit = () => {
+  const COUPON_ERROR_LABELS: Record<string, string> = {
+    not_found: "Cupom inválido",
+    inactive: "Cupom inativo",
+    expired: "Cupom expirado",
+    not_yet_valid: "Cupom ainda não está válido",
+    usage_limit_reached: "Cupom esgotado",
+    below_min_spend: "Valor do projeto abaixo do mínimo exigido pelo cupom",
+    unavailable: "Validação de cupom indisponível no momento",
+  };
+
+  const handleCouponSubmit = async () => {
     if (!couponCode.trim()) {
       setCouponError("Digite um código de cupom");
       return;
     }
 
-    const coupon = validateCoupon(couponCode);
+    setCheckingCoupon(true);
+    setCouponError("");
+    try {
+      const res = await fetch("/api/validar-cupom", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: couponCode, amount: calculatedPrice }),
+      });
+      const json = await res.json();
 
-    if (coupon) {
-      setAppliedCoupon(coupon);
-      setCouponError("");
-      // Recalcula o preço com o desconto
-      const discountedPrice = applyDiscount(calculatedPrice, coupon.discountPercentage);
-      setFinalPrice(discountedPrice);
-    } else {
-      setCouponError("Cupom inválido ou expirado");
+      if (json.ok) {
+        const coupon: CouponData = {
+          code: couponCode.trim().toUpperCase(),
+          discountPercentage: json.discountPercentage,
+          description: json.description,
+        };
+        setAppliedCoupon(coupon);
+        setCouponError("");
+        const discountedPrice = applyDiscount(calculatedPrice, coupon.discountPercentage);
+        setFinalPrice(discountedPrice);
+      } else {
+        setCouponError(COUPON_ERROR_LABELS[json.reason] || "Cupom inválido ou expirado");
+        setAppliedCoupon(null);
+        setFinalPrice(calculatedPrice);
+      }
+    } catch {
+      setCouponError("Erro ao validar cupom. Tente novamente.");
       setAppliedCoupon(null);
       setFinalPrice(calculatedPrice);
+    } finally {
+      setCheckingCoupon(false);
     }
   };
 
@@ -282,10 +307,11 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
                     <div className="flex items-end">
                       <button
                         onClick={handleCouponSubmit}
-                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors cursor-pointer flex items-center gap-2"
+                        disabled={checkingCoupon}
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         <Tag className="w-4 h-4" />
-                        Aplicar Cupom
+                        {checkingCoupon ? "Verificando..." : "Aplicar Cupom"}
                       </button>
                     </div>
                   </div>
