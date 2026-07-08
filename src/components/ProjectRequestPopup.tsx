@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { X, Loader2, Upload, Sun, Search } from "lucide-react";
 import { CheckoutBrick, type CheckoutResult } from "./pagamentos/CheckoutBrick";
 import { ThreeDsChallenge } from "./pagamentos/ThreeDsChallenge";
-import { PixPayment } from "./pagamentos/PixPayment";
+import { PendingPayment } from "./pagamentos/PendingPayment";
 import { cepDigits, fetchAddressByCep, formatCep } from "@/lib/cep";
 import { maskCpfCnpj, maskPhone } from "@/utils/masks";
 
@@ -219,10 +219,10 @@ export default function ProjectRequestPopup({
                 onResolved={(r) => goToObrigado(statusFromPayment(r))}
                 onTimeout={() => goToObrigado("pendente")}
               />
-            ) : paymentResult?.pix?.qrCodeBase64 && paymentResult.externalId ? (
-              <PixPayment
-                qrCodeBase64={paymentResult.pix.qrCodeBase64}
-                qrCode={paymentResult.pix.qrCode}
+            ) : paymentResult?.status === "pending" && paymentResult.externalId ? (
+              <PendingPayment
+                qrCodeBase64={paymentResult.pix?.qrCodeBase64}
+                qrCode={paymentResult.pix?.qrCode}
                 paymentId={paymentResult.externalId}
                 onConfirmed={(r) => goToObrigado(statusFromPayment(r))}
               />
@@ -235,7 +235,7 @@ export default function ProjectRequestPopup({
                 onResult={(r) => {
                   if (r.threeDs?.url) {
                     setPaymentResult(r);
-                  } else if (r.pix?.qrCodeBase64 && r.status === "pending") {
+                  } else if (r.status === "pending" && r.externalId) {
                     setPaymentResult(r);
                   } else {
                     goToObrigado(statusFromPayment(r));
