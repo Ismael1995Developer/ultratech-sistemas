@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { X, Loader2, CheckCircle2, Upload, Sun } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { X, Loader2, Upload, Sun } from "lucide-react";
 import { CheckoutBrick, type CheckoutResult } from "./pagamentos/CheckoutBrick";
 import { ThreeDsChallenge } from "./pagamentos/ThreeDsChallenge";
 
@@ -13,8 +14,18 @@ import { ThreeDsChallenge } from "./pagamentos/ThreeDsChallenge";
  *
  * Depois do envio, o projeto já foi criado (mesmo sem pagamento) — mostramos
  * um passo de checkout pra finalizar (ou o cliente pode pagar depois; o
- * projeto segue com pagamento pendente).
+ * projeto segue com pagamento pendente). Ao concluir (pago, recusado ou
+ * pulado), redireciona pra página /obrigado — não fica só num estado interno
+ * do popup, vira uma URL própria (bom pra fechar o funil/analytics).
  */
+
+type ObrigadoStatus = "aprovado" | "recusado" | "pendente";
+
+function statusFromPayment(r: { status?: string } | null): ObrigadoStatus {
+  if (r?.status === "approved") return "aprovado";
+  if (r?.status === "rejected") return "recusado";
+  return "pendente";
+}
 
 interface ProjectRequestPopupProps {
   isOpen: boolean;
@@ -54,8 +65,9 @@ export default function ProjectRequestPopup({
   price,
   coupon,
 }: ProjectRequestPopupProps) {
+  const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
-  const [step, setStep] = useState<"form" | "payment" | "done">("form");
+  const [step, setStep] = useState<"form" | "payment">("form");
   const [error, setError] = useState<string | null>(null);
   const [projectId, setProjectId] = useState<string | null>(null);
   const [payerEmail, setPayerEmail] = useState<string>("");
@@ -63,16 +75,16 @@ export default function ProjectRequestPopup({
 
   if (!isOpen) return null;
 
-  const reset = () => {
+  const goToObrigado = (status: ObrigadoStatus) => {
+    router.push(`/obrigado?status=${status}`);
+  };
+
+  const handleClose = () => {
     setStep("form");
     setError(null);
     setProjectId(null);
     setPayerEmail("");
     setPaymentResult(null);
-  };
-
-  const handleClose = () => {
-    reset();
     onClose();
   };
 
@@ -113,7 +125,7 @@ export default function ProjectRequestPopup({
         setProjectId(json.projectId);
         setStep("payment");
       } else {
-        setStep("done");
+        goToObrigado("pendente");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro ao enviar.");
@@ -155,27 +167,7 @@ export default function ProjectRequestPopup({
           </button>
         </div>
 
-        {step === "done" ? (
-          <div className="p-10 text-center">
-            <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h4 className="text-xl font-bold text-gray-900 mb-2">
-              {paymentResult?.ok && paymentResult.status === "approved"
-                ? "Pagamento confirmado!"
-                : "Solicitação enviada!"}
-            </h4>
-            <p className="text-gray-600 max-w-md mx-auto">
-              {paymentResult?.ok && paymentResult.status === "approved"
-                ? "Recebemos seu pagamento e sua solicitação de projeto. Nossa equipe vai entrar em contato pelo WhatsApp para dar sequência à homologação. Obrigado! ☀️"
-                : "Recebemos seus dados e enviamos uma confirmação para o seu e-mail. Nossa equipe vai entrar em contato pelo WhatsApp para dar sequência à homologação (o pagamento pode ser feito depois). Obrigado! ☀️"}
-            </p>
-            <button
-              onClick={handleClose}
-              className="mt-6 bg-orange-600 hover:bg-orange-700 text-white px-6 py-2.5 rounded-lg font-semibold"
-            >
-              Fechar
-            </button>
-          </div>
-        ) : step === "payment" && projectId ? (
+        {step === "payment" && projectId ? (
           <div className="p-6 space-y-5">
             <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
               <p className="text-sm text-gray-700">
@@ -194,13 +186,8 @@ export default function ProjectRequestPopup({
               <ThreeDsChallenge
                 url={paymentResult.threeDs.url}
                 paymentId={paymentResult.externalId}
-                onResolved={(r) => {
-                  setPaymentResult((prev) =>
-                    prev ? { ...prev, status: r.status, statusDetail: r.statusDetail } : prev
-                  );
-                  setStep("done");
-                }}
-                onTimeout={() => setStep("done")}
+                onResolved={(r) => goToObrigado(statusFromPayment(r))}
+                onTimeout={() => goToObrigado("pendente")}
               />
             ) : (
               <CheckoutBrick
@@ -209,15 +196,18 @@ export default function ProjectRequestPopup({
                 reference={projectId}
                 payerEmail={payerEmail}
                 onResult={(r) => {
-                  setPaymentResult(r);
-                  if (!r.threeDs?.url) setStep("done");
+                  if (r.threeDs?.url) {
+                    setPaymentResult(r);
+                  } else {
+                    goToObrigado(statusFromPayment(r));
+                  }
                 }}
               />
             )}
 
             <button
               type="button"
-              onClick={() => setStep("done")}
+              onClick={() => goToObrigado("pendente")}
               className="w-full text-center text-sm text-gray-500 hover:text-gray-700 underline"
             >
               Pagar depois
