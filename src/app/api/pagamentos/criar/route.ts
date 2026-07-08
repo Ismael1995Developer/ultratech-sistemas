@@ -1,8 +1,9 @@
 /**
  * POST /api/pagamentos/criar — cria um pagamento no Mercado Pago (Payment
- * Brick) pro projeto de microgeração solicitado na tabela de preços. Sem
- * banco aqui: o resultado é repassado pro LeadForge (forward-to-leadforge),
- * vinculado ao `projectId` que a intake já criou. Público, rate-limit por IP.
+ * Brick). Sem banco aqui: o resultado é repassado pro LeadForge
+ * (forward-to-leadforge), vinculado ao `projectId` (solicitação de projeto)
+ * OU ao `clientId` (assinatura de plano), conforme `kind`. Público,
+ * rate-limit por IP.
  *
  * Sem MERCADOPAGO_ACCESS_TOKEN configurado, responde 503 (gateway desligado).
  */
@@ -10,15 +11,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { gateway, paymentsConfigured, type CreatePaymentInput } from "@/lib/pagamentos";
-import { forwardPaymentToLeadforge } from "@/lib/pagamentos/forward-to-leadforge";
+import {
+  forwardPaymentToLeadforge,
+  forwardPlanPaymentToLeadforge,
+} from "@/lib/pagamentos/forward-to-leadforge";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const schema = z.object({
-  // Vem do CheckoutBrick genérico como `reference` — aqui é sempre o
-  // projectId criado pela intake de microgeração.
+  // Vem do CheckoutBrick genérico como `reference` — o projectId (projeto)
+  // ou o clientId (plano), conforme `kind`.
   reference: z.string().trim().min(1).max(60),
+  // Qual fluxo originou o pagamento — decide pra qual endpoint do LeadForge
+  // o resultado é repassado depois.
+  kind: z.enum(["projeto", "plano"]).default("projeto"),
   amount: z.number().positive("Valor inválido").max(1_000_000),
   description: z.string().trim().min(1).max(255),
   token: z.string().trim().max(200).optional(),
@@ -62,13 +69,13 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-    const { reference: projectId, ...input } = parsed.data;
+    const { reference, kind, ...input } = parsed.data;
 
     let result;
     try {
       result = await gateway.createPayment({
         ...(input as CreatePaymentInput),
-        reference: projectId,
+        reference,
       });
     } catch (gatewayErr) {
       // Erro vindo do Mercado Pago (credencial, validação, recusa). Surface a
@@ -93,12 +100,21 @@ export async function POST(req: NextRequest) {
     lastByIp.set(ip, Date.now());
 
     // Best-effort: não falha o checkout se o LeadForge estiver fora.
-    await forwardPaymentToLeadforge({
-      projectId,
-      result,
-      amount: input.amount,
-      payerEmail: input.payerEmail,
-    });
+    if (kind === "plano") {
+      await forwardPlanPaymentToLeadforge({
+        clientId: reference,
+        result,
+        amount: input.amount,
+        payerEmail: input.payerEmail,
+      });
+    } else {
+      await forwardPaymentToLeadforge({
+        projectId: reference,
+        result,
+        amount: input.amount,
+        payerEmail: input.payerEmail,
+      });
+    }
 
     return NextResponse.json({
       ok: true,

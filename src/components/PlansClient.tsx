@@ -5,10 +5,10 @@ import PlanToggle from "./PlanToggle";
 import PaymentMethods from "./PaymentMethods";
 
 interface PlansClientProps {
-  onOpenPricePopup: () => void;
+  onSubscribePlan: (plan: string, amount: number, cycle: "mensal" | "anual") => void;
 }
 
-export default function PlansClient({ onOpenPricePopup }: PlansClientProps) {
+export default function PlansClient({ onSubscribePlan }: PlansClientProps) {
   const [isAnnual, setIsAnnual] = useState(false);
 
   const plans = [
@@ -173,14 +173,33 @@ export default function PlansClient({ onOpenPricePopup }: PlansClientProps) {
                 </ul>
 
                 <button
-                  onClick={onOpenPricePopup}
-                  className={`w-full py-3 px-6 rounded-lg font-bold transition-colors duration-200 ${
+                  onClick={() =>
+                    onSubscribePlan(
+                      plan.name,
+                      calculatePrice(parseFloat(plan.monthlyPrice)),
+                      isAnnual ? "anual" : "mensal"
+                    )
+                  }
+                  className={`group w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-bold transition-all duration-200 ${
                     plan.popular
-                      ? "bg-yellow-500 hover:bg-yellow-600 text-black"
-                      : "bg-gray-800 hover:bg-gray-900 text-white"
-                  }`}
+                      ? "bg-yellow-500 hover:bg-yellow-600 text-black shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50"
+                      : "bg-gray-800 hover:bg-gray-900 text-white shadow-lg shadow-gray-800/20"
+                  } hover:scale-[1.02]`}
                 >
-                  Ver Preços Detalhados
+                  Assinar {plan.name}
+                  <svg
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2.5}
+                      d="M13 7l5 5m0 0l-5 5m5-5H6"
+                    />
+                  </svg>
                 </button>
               </div>
             );
