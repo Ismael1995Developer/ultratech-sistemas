@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
     }
 
     lastByIp.set(ip, Date.now());
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, projectId: data?.projectId });
   } catch (err) {
     console.error("[solicitar-projeto] Falha ao encaminhar:", err);
     return NextResponse.json(
