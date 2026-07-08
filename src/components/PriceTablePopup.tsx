@@ -462,20 +462,28 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
             </div>
 
             {/* Botões de Ação */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={() => setShowRequestForm(true)}
-                className="flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors cursor-pointer"
-              >
-                <Send className="w-5 h-5" />
-                Enviar solicitação de projeto
-              </button>
-              <button
-                onClick={onClose}
-                className="px-8 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-              >
-                Fechar
-              </button>
+            <div className="flex flex-col items-center gap-3">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                  onClick={() => setShowRequestForm(true)}
+                  disabled={power <= 0}
+                  className="flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-orange-600"
+                >
+                  <Send className="w-5 h-5" />
+                  Enviar solicitação de projeto
+                </button>
+                <button
+                  onClick={onClose}
+                  className="px-8 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                >
+                  Fechar
+                </button>
+              </div>
+              {power <= 0 && (
+                <p className="text-sm text-orange-600 dark:text-orange-400">
+                  Informe a potência do projeto (kWp) na calculadora acima para continuar.
+                </p>
+              )}
             </div>
           </div>
         </div>
