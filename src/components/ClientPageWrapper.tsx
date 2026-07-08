@@ -10,6 +10,7 @@ import ScrollToTopButton from "./ScrollToTopButton";
 import WhatsAppFloatButton from "./WhatsAppFloatButton";
 import HeroClient from "./HeroClient";
 import PlansClient from "./PlansClient";
+import PlanSubscriptionPopup from "./PlanSubscriptionPopup";
 import ContactClient from "./ContactClient";
 
 interface ClientPageWrapperProps {
@@ -19,6 +20,12 @@ interface ClientPageWrapperProps {
   showContact?: boolean;
 }
 
+interface PlanSelection {
+  plan: string;
+  amount: number;
+  cycle: "mensal" | "anual";
+}
+
 export default function ClientPageWrapper({
   children,
   showHero = false,
@@ -26,6 +33,7 @@ export default function ClientPageWrapper({
   showContact = false,
 }: ClientPageWrapperProps) {
   const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
+  const [planSelection, setPlanSelection] = useState<PlanSelection | null>(null);
 
   // Abre a tabela de preços automaticamente quando a URL traz ?orcamento=1 —
   // usado por páginas server (ex.: /servicos/projetos-fotovoltaicos) que não
@@ -44,12 +52,16 @@ export default function ClientPageWrapper({
     setIsPricePopupOpen(false);
   };
 
+  const handleSubscribePlan = (plan: string, amount: number, cycle: "mensal" | "anual") => {
+    setPlanSelection({ plan, amount, cycle });
+  };
+
   return (
     <>
       <Header onOpenPricePopup={handleOpenPricePopup} />
       {showHero && <HeroClient onOpenPricePopup={handleOpenPricePopup} />}
       {children}
-      {showPlans && <PlansClient onOpenPricePopup={handleOpenPricePopup} />}
+      {showPlans && <PlansClient onSubscribePlan={handleSubscribePlan} />}
       {showContact && <ContactClient onOpenPricePopup={handleOpenPricePopup} />}
       <Footer />
       <DeveloperBanner />
@@ -57,6 +69,15 @@ export default function ClientPageWrapper({
       <ScrollToTopButton />
       <WhatsAppFloatButton />
       <PriceTablePopup isOpen={isPricePopupOpen} onClose={handleClosePricePopup} />
+      {planSelection && (
+        <PlanSubscriptionPopup
+          isOpen={!!planSelection}
+          onClose={() => setPlanSelection(null)}
+          plan={planSelection.plan}
+          amount={planSelection.amount}
+          cycle={planSelection.cycle}
+        />
+      )}
     </>
   );
 }
