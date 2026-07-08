@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, Loader2, Upload, Sun } from "lucide-react";
+import { X, Loader2, Upload, Sun, Search } from "lucide-react";
 import { CheckoutBrick, type CheckoutResult } from "./pagamentos/CheckoutBrick";
 import { ThreeDsChallenge } from "./pagamentos/ThreeDsChallenge";
 import { PixPayment } from "./pagamentos/PixPayment";
+import { cepDigits, fetchAddressByCep, formatCep } from "@/lib/cep";
+import { maskCpfCnpj, maskPhone } from "@/utils/masks";
 
 /**
  * Popup de solicitação de projeto de MICROGERAÇÃO. Abre a partir da tabela de
@@ -73,8 +75,35 @@ export default function ProjectRequestPopup({
   const [projectId, setProjectId] = useState<string | null>(null);
   const [payerEmail, setPayerEmail] = useState<string>("");
   const [paymentResult, setPaymentResult] = useState<CheckoutResult | null>(null);
+  const [cepSearching, setCepSearching] = useState(false);
+  const [cepNotFound, setCepNotFound] = useState(false);
+  const cepInputRef = useRef<HTMLInputElement>(null);
+  const enderecoRef = useRef<HTMLInputElement>(null);
+  const bairroRef = useRef<HTMLInputElement>(null);
+  const cidadeRef = useRef<HTMLInputElement>(null);
+  const ufRef = useRef<HTMLSelectElement>(null);
 
   if (!isOpen) return null;
+
+  const handleCepSearch = async () => {
+    const cep = cepInputRef.current?.value ?? "";
+    if (cepDigits(cep).length !== 8) return;
+    setCepNotFound(false);
+    setCepSearching(true);
+    const addr = await fetchAddressByCep(cep);
+    setCepSearching(false);
+    if (!addr) {
+      setCepNotFound(true);
+      return;
+    }
+    if (addr.address && enderecoRef.current) enderecoRef.current.value = addr.address;
+    if (addr.neighborhood && bairroRef.current) bairroRef.current.value = addr.neighborhood;
+    if (addr.city && cidadeRef.current) cidadeRef.current.value = addr.city;
+    if (addr.state && ufRef.current) {
+      const hasOption = Array.from(ufRef.current.options).some((o) => o.value === addr.state);
+      ufRef.current.value = hasOption ? addr.state : "";
+    }
+  };
 
   const goToObrigado = (status: ObrigadoStatus) => {
     router.push(`/obrigado?status=${status}`);
@@ -258,9 +287,19 @@ export default function ProjectRequestPopup({
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="documento">
-                    CPF / CNPJ
+                    CPF / CNPJ *
                   </label>
-                  <input id="documento" name="documento" className={inputCls} />
+                  <input
+                    id="documento"
+                    name="documento"
+                    required
+                    inputMode="numeric"
+                    maxLength={18}
+                    onChange={(e) => {
+                      e.target.value = maskCpfCnpj(e.target.value);
+                    }}
+                    className={inputCls}
+                  />
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="whatsapp">
@@ -270,7 +309,12 @@ export default function ProjectRequestPopup({
                     id="whatsapp"
                     name="whatsapp"
                     required
+                    inputMode="numeric"
                     placeholder="(54) 90000-0000"
+                    maxLength={15}
+                    onChange={(e) => {
+                      e.target.value = maskPhone(e.target.value);
+                    }}
                     className={inputCls}
                   />
                 </div>
@@ -291,21 +335,58 @@ export default function ProjectRequestPopup({
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className={labelCls} htmlFor="cep">
-                    CEP
+                    CEP *
                   </label>
-                  <input id="cep" name="cep" className={inputCls} />
+                  <div className="relative">
+                    <input
+                      id="cep"
+                      name="cep"
+                      required
+                      inputMode="numeric"
+                      placeholder="00000-000"
+                      maxLength={9}
+                      ref={cepInputRef}
+                      onChange={(e) => {
+                        e.target.value = formatCep(e.target.value);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleCepSearch();
+                        }
+                      }}
+                      className={`${inputCls} pr-9`}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleCepSearch}
+                      aria-label="Buscar endereço pelo CEP"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-orange-600"
+                    >
+                      {cepSearching ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Search className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                  {cepNotFound && (
+                    <p className="mt-1 text-xs text-red-600">
+                      CEP não encontrado — preencha manualmente.
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="cidade">
                     Cidade
                   </label>
-                  <input id="cidade" name="cidade" className={inputCls} />
+                  <input id="cidade" name="cidade" ref={cidadeRef} className={inputCls} />
                 </div>
                 <div className="sm:col-span-2">
                   <label className={labelCls} htmlFor="endereco">
                     Endereço
                   </label>
-                  <input id="endereco" name="endereco" className={inputCls} />
+                  <input id="endereco" name="endereco" ref={enderecoRef} className={inputCls} />
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="numero">
@@ -317,13 +398,13 @@ export default function ProjectRequestPopup({
                   <label className={labelCls} htmlFor="bairro">
                     Bairro
                   </label>
-                  <input id="bairro" name="bairro" className={inputCls} />
+                  <input id="bairro" name="bairro" ref={bairroRef} className={inputCls} />
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="uf">
                     Estado (UF)
                   </label>
-                  <select id="uf" name="uf" defaultValue="RS" className={inputCls}>
+                  <select id="uf" name="uf" defaultValue="RS" ref={ufRef} className={inputCls}>
                     <option value="RS">RS</option>
                     <option value="SC">SC</option>
                     <option value="SP">SP</option>
