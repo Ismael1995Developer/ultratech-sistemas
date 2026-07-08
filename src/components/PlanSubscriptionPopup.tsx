@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { X, Loader2, CreditCard } from "lucide-react";
 import { CheckoutBrick, type CheckoutResult } from "./pagamentos/CheckoutBrick";
 import { ThreeDsChallenge } from "./pagamentos/ThreeDsChallenge";
+import { PixPayment } from "./pagamentos/PixPayment";
 
 /**
  * Popup de assinatura de plano (Ultra/Power/UltraPower — seção "Planos").
@@ -167,6 +168,13 @@ export default function PlanSubscriptionPopup({
                 onResolved={(r) => goToObrigado(statusFromPayment(r))}
                 onTimeout={() => goToObrigado("pendente")}
               />
+            ) : paymentResult?.pix?.qrCodeBase64 && paymentResult.externalId ? (
+              <PixPayment
+                qrCodeBase64={paymentResult.pix.qrCodeBase64}
+                qrCode={paymentResult.pix.qrCode}
+                paymentId={paymentResult.externalId}
+                onConfirmed={(r) => goToObrigado(statusFromPayment(r))}
+              />
             ) : (
               <CheckoutBrick
                 amount={amount}
@@ -176,6 +184,8 @@ export default function PlanSubscriptionPopup({
                 payerEmail={payerEmail}
                 onResult={(r) => {
                   if (r.threeDs?.url) {
+                    setPaymentResult(r);
+                  } else if (r.pix?.qrCodeBase64 && r.status === "pending") {
                     setPaymentResult(r);
                   } else {
                     goToObrigado(statusFromPayment(r));
