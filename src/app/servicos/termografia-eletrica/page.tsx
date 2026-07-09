@@ -140,7 +140,7 @@ export default function TermografiaEletricaPage() {
             termográficas com equipamentos de última geração.
           </p>
           <CTAButtons
-            whatsappMessage="Olá! Preciso solicitar um orçamento para inspeção termográfica elétrica."
+            servicoId="termografia"
             serviceName="Termografia Elétrica"
             className="justify-center"
           />

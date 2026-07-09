@@ -140,7 +140,7 @@ export default function SPDAAterramentoPage() {
             SPDA e aterramento com agilidade e qualidade.
           </p>
           <CTAButtons
-            whatsappMessage="Olá! Preciso solicitar um orçamento para laudo de SPDA e aterramento."
+            servicoId="projeto_spda"
             serviceName="SPDA e Aterramento"
             className="justify-center"
           />

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import BreadcrumbWithSchema from "../../components/BreadcrumbWithSchema";
 import ElectricalServices from "../../components/ElectricalServices";
 import ClientPageWrapper from "../../components/ClientPageWrapper";
+import CTAButtons from "../../components/CTAButtons";
 
 // Configuração ISR - revalida a cada 6 horas
 export const revalidate = 21600; // 6 horas em segundos
@@ -54,15 +55,8 @@ export default function ServicosPage() {
               Nossa equipe de engenheiros está pronta para atender suas necessidades com soluções
               personalizadas e eficientes.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="https://wa.me/5554991492210"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white text-yellow-600 font-bold py-4 px-8 rounded-lg hover:bg-gray-100 transition-colors duration-200"
-              >
-                Solicitar Orçamento
-              </a>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <CTAButtons servicoId="parecer_tecnico" serviceName="Consultoria Técnica" />
               <a
                 href="tel:+5554991492210"
                 className="bg-transparent border-2 border-white text-white font-bold py-4 px-8 rounded-lg hover:bg-white hover:text-yellow-600 transition-colors duration-200"
