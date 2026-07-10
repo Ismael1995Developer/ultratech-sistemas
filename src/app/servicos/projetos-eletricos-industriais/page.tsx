@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import CTAButtons from "../../../components/CTAButtons";
 import BreadcrumbWithSchema from "../../../components/BreadcrumbWithSchema";
+import Reveal from "../../../components/Reveal";
 
 export const metadata: Metadata = {
   title: "Projetos Elétricos Industriais - Engenharia Elétrica Especializada",
@@ -54,7 +55,7 @@ export default function ProjetosEletricosIndustriaisPage() {
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Breadcrumb */}
         <BreadcrumbWithSchema />
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <Reveal className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-gray-800 mb-6">
               Eficiência Energética e projetos elétricos industriais
@@ -105,10 +106,10 @@ export default function ProjetosEletricosIndustriaisPage() {
               className="rounded-xl shadow-lg"
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* Serviços Detalhados */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
+        <Reveal className="grid md:grid-cols-2 gap-8 mb-16">
           <div className="bg-white rounded-xl p-8 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-800 mb-4">Baixa Tensão</h3>
             <p className="text-gray-600 mb-4">
@@ -136,10 +137,10 @@ export default function ProjetosEletricosIndustriaisPage() {
               <li>• Coordenação de proteções</li>
             </ul>
           </div>
-        </div>
+        </Reveal>
 
         {/* CTA */}
-        <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-8 text-white text-center mb-8">
+        <Reveal className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-8 text-white text-center mb-8">
           <h3 className="text-2xl font-bold mb-4">Solicite seu Projeto</h3>
           <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
             Nossa equipe de engenheiros especializados está pronta para desenvolver projetos
@@ -150,7 +151,7 @@ export default function ProjetosEletricosIndustriaisPage() {
             serviceName="Projetos Elétricos Industriais"
             className="justify-center"
           />
-        </div>
+        </Reveal>
       </div>
     </div>
   );

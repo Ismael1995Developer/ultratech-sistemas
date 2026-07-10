@@ -3,6 +3,7 @@ import BreadcrumbWithSchema from "../../components/BreadcrumbWithSchema";
 import ElectricalServices from "../../components/ElectricalServices";
 import ClientPageWrapper from "../../components/ClientPageWrapper";
 import CTAButtons from "../../components/CTAButtons";
+import Reveal from "../../components/Reveal";
 
 // Configuração ISR - revalida a cada 6 horas
 export const revalidate = 21600; // 6 horas em segundos
@@ -49,7 +50,7 @@ export default function ServicosPage() {
 
         {/* CTA Final */}
         <div className="bg-gradient-to-r from-yellow-500 to-orange-600 py-16">
-          <div className="max-w-6xl mx-auto px-6 text-center">
+          <Reveal className="max-w-6xl mx-auto px-6 text-center">
             <h2 className="text-3xl font-bold text-white mb-6">Precisa de um Orçamento?</h2>
             <p className="text-xl text-yellow-100 mb-8 max-w-2xl mx-auto">
               Nossa equipe de engenheiros está pronta para atender suas necessidades com soluções
@@ -64,7 +65,7 @@ export default function ServicosPage() {
                 Ligar Agora
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </ClientPageWrapper>

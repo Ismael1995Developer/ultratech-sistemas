@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import CTAButtons from "../../../components/CTAButtons";
 import BreadcrumbWithSchema from "../../../components/BreadcrumbWithSchema";
+import Reveal from "../../../components/Reveal";
 
 export const metadata: Metadata = {
   title: "Laudos de Engenharia Elétrica - Documentação Técnica Especializada",
@@ -52,7 +53,7 @@ export default function LaudosEngenhariaEletricaPage() {
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Breadcrumb */}
         <BreadcrumbWithSchema />
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <Reveal className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-gray-800 mb-6">
               Documentação Técnica Especializada
@@ -97,10 +98,10 @@ export default function LaudosEngenhariaEletricaPage() {
               className="rounded-xl shadow-lg"
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* Serviços Detalhados */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
+        <Reveal className="grid md:grid-cols-2 gap-8 mb-16">
           <div className="bg-white rounded-xl p-8 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-800 mb-4">Tipos de Laudos</h3>
             <p className="text-gray-600 mb-4">
@@ -128,10 +129,10 @@ export default function LaudosEngenhariaEletricaPage() {
               <li>• Certificações e auditorias</li>
             </ul>
           </div>
-        </div>
+        </Reveal>
 
         {/* CTA */}
-        <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-8 text-white text-center mb-8">
+        <Reveal className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-8 text-white text-center mb-8">
           <h3 className="text-2xl font-bold mb-4">Solicite seu Laudo</h3>
           <p className="text-indigo-100 mb-6 max-w-2xl mx-auto">
             Nossa equipe de engenheiros especializados está pronta para elaborar laudos técnicos de
@@ -142,7 +143,7 @@ export default function LaudosEngenhariaEletricaPage() {
             serviceName="Laudos de Engenharia Elétrica"
             className="justify-center"
           />
-        </div>
+        </Reveal>
       </div>
     </div>
   );

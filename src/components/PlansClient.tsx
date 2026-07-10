@@ -3,7 +3,8 @@
 import { useState } from "react";
 import PlanToggle from "./PlanToggle";
 import PaymentMethods from "./PaymentMethods";
-import Scene3DCanvas from "./three/Scene3DCanvas";
+import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 
 interface PlansClientProps {
   onSubscribePlan: (plan: string, amount: number, cycle: "mensal" | "anual") => void;
@@ -91,19 +92,13 @@ export default function PlansClient({ onSubscribePlan }: PlansClientProps) {
   return (
     <section
       id="planos"
-      className="relative overflow-hidden py-20 bg-gray-50 dark:bg-gray-900"
+      className="py-20 bg-gray-50 dark:bg-gray-900"
       itemScope
       itemType="https://schema.org/Product"
     >
-      {/* Orbe 3D de fundo — reforça o destaque do plano "Mais Popular" no
-          centro do grid, sem interferir no clique dos cards (pointer-events-none). */}
-      <div className="absolute left-1/2 top-16 z-0 hidden -translate-x-1/2 md:block">
-        <Scene3DCanvas color="#FF7A1A" shape="icosahedron" className="h-80 w-80 opacity-20" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Título e Subtítulo */}
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-6">
             Planos de Projetos
           </h2>
@@ -111,7 +106,7 @@ export default function PlansClient({ onSubscribePlan }: PlansClientProps) {
             Escolha o plano ideal para suas necessidades e acelere seus resultados com projetos de
             qualidade garantida
           </p>
-        </div>
+        </Reveal>
 
         {/* Toggle Anual/Mensal */}
         <div className="flex justify-center mb-12">
@@ -120,95 +115,100 @@ export default function PlansClient({ onSubscribePlan }: PlansClientProps) {
 
         {/* Grid de Planos */}
         <div className="grid md:grid-cols-3 gap-8 mb-16">
-          {plans.map((plan) => {
+          {plans.map((plan, index) => {
             const priceDisplay = getPriceDisplay(parseFloat(plan.monthlyPrice));
             return (
-              <div
-                key={plan.name}
-                className={`bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg relative ${
-                  plan.popular ? "ring-2 ring-yellow-500 scale-105" : ""
-                }`}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <span className="bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-bold">
-                      Mais Popular
-                    </span>
-                  </div>
-                )}
+              <Reveal key={plan.name} delay={index * 100}>
+                <TiltCard className="h-full">
+                  <div
+                    className={`h-full bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg relative ${
+                      plan.popular ? "ring-2 ring-yellow-500 md:scale-105 animate-glow-pulse" : ""
+                    }`}
+                  >
+                    {plan.popular && (
+                      <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span className="bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-bold">
+                          Mais Popular
+                        </span>
+                      </div>
+                    )}
 
-                <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-                    {plan.name}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">{plan.description}</p>
-                  <div className="mb-4">
-                    <span className="text-4xl font-bold text-gray-800 dark:text-white">
-                      {priceDisplay.price}
-                    </span>
-                    <span className="text-gray-600 dark:text-gray-300 ml-2">
-                      {priceDisplay.period}
-                    </span>
-                  </div>
-                  {priceDisplay.original && (
-                    <div className="text-sm text-gray-500 dark:text-gray-400 line-through mb-1">
-                      {priceDisplay.original}/ano
+                    <div className="text-center mb-8">
+                      <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
+                        {plan.name}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-300 mb-4">{plan.description}</p>
+                      <div className="mb-4">
+                        <span className="text-4xl font-bold text-gray-800 dark:text-white">
+                          {priceDisplay.price}
+                        </span>
+                        <span className="text-gray-600 dark:text-gray-300 ml-2">
+                          {priceDisplay.period}
+                        </span>
+                      </div>
+                      {priceDisplay.original && (
+                        <div className="text-sm text-gray-500 dark:text-gray-400 line-through mb-1">
+                          {priceDisplay.original}/ano
+                        </div>
+                      )}
+                      {priceDisplay.savings && (
+                        <div className="text-sm text-green-600 font-medium">
+                          {priceDisplay.savings}
+                        </div>
+                      )}
                     </div>
-                  )}
-                  {priceDisplay.savings && (
-                    <div className="text-sm text-green-600 font-medium">{priceDisplay.savings}</div>
-                  )}
-                </div>
 
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-start">
+                    <ul className="space-y-3 mb-8">
+                      {plan.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="flex items-start">
+                          <svg
+                            className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          <span className="text-gray-700 dark:text-gray-300">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <button
+                      onClick={() =>
+                        onSubscribePlan(
+                          plan.name,
+                          calculatePrice(parseFloat(plan.monthlyPrice)),
+                          isAnnual ? "anual" : "mensal"
+                        )
+                      }
+                      className={`btn-depth group w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-bold ${
+                        plan.popular
+                          ? "bg-yellow-500 hover:bg-yellow-600 text-black"
+                          : "bg-gray-800 hover:bg-gray-900 text-white"
+                      }`}
+                    >
+                      Assinar {plan.name}
                       <svg
-                        className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
+                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
                       >
                         <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clipRule="evenodd"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2.5}
+                          d="M13 7l5 5m0 0l-5 5m5-5H6"
                         />
                       </svg>
-                      <span className="text-gray-700 dark:text-gray-300">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  onClick={() =>
-                    onSubscribePlan(
-                      plan.name,
-                      calculatePrice(parseFloat(plan.monthlyPrice)),
-                      isAnnual ? "anual" : "mensal"
-                    )
-                  }
-                  className={`group w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-bold transition-all duration-200 ${
-                    plan.popular
-                      ? "bg-yellow-500 hover:bg-yellow-600 text-black shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50"
-                      : "bg-gray-800 hover:bg-gray-900 text-white shadow-lg shadow-gray-800/20"
-                  } hover:scale-[1.02]`}
-                >
-                  Assinar {plan.name}
-                  <svg
-                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2.5}
-                      d="M13 7l5 5m0 0l-5 5m5-5H6"
-                    />
-                  </svg>
-                </button>
-              </div>
+                    </button>
+                  </div>
+                </TiltCard>
+              </Reveal>
             );
           })}
         </div>

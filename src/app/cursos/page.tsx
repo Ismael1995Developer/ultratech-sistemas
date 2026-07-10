@@ -3,6 +3,8 @@ import { coursesData } from "../../lib/structured-data";
 import BreadcrumbWithSchema from "../../components/BreadcrumbWithSchema";
 import CourseCard from "../../components/CourseCard";
 import ClientPageWrapper from "../../components/ClientPageWrapper";
+import Reveal from "../../components/Reveal";
+import TiltCard from "../../components/TiltCard";
 
 // Configuração ISR - revalida a cada 12 horas
 export const revalidate = 43200; // 12 horas em segundos
@@ -76,12 +78,16 @@ export default function CursosPage() {
           {/* Lista de Cursos */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {coursesData.map((course, index) => (
-              <CourseCard key={index} course={course} />
+              <Reveal key={index} delay={index * 100}>
+                <TiltCard className="h-full">
+                  <CourseCard course={course} />
+                </TiltCard>
+              </Reveal>
             ))}
           </div>
 
           {/* CTA */}
-          <div className="bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl p-8 text-white text-center mt-16">
+          <Reveal className="bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl p-8 text-white text-center mt-16">
             <h3 className="text-2xl font-bold mb-4">Não encontrou o que procura?</h3>
             <p className="text-yellow-100 mb-6 max-w-2xl mx-auto">
               Entre em contato conosco e descubra como podemos criar um curso personalizado para
@@ -95,7 +101,7 @@ export default function CursosPage() {
             >
               Falar com Especialista
             </a>
-          </div>
+          </Reveal>
         </div>
       </div>
     </ClientPageWrapper>

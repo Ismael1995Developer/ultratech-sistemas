@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbWithSchema from "../../../components/BreadcrumbWithSchema";
+import Reveal from "../../../components/Reveal";
 
 export const metadata: Metadata = {
   title: "Projetos Fotovoltaicos - Energia Solar Fotovoltaica",
@@ -57,7 +58,7 @@ export default function ProjetosFotovoltaicosPage() {
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Breadcrumb */}
         <BreadcrumbWithSchema />
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <Reveal className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-gray-800 mb-6">
               Energia Solar para Todos os Segmentos
@@ -106,10 +107,10 @@ export default function ProjetosFotovoltaicosPage() {
               className="rounded-xl shadow-lg"
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* Serviços Detalhados */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
+        <Reveal className="grid md:grid-cols-2 gap-8 mb-16">
           <div className="bg-white rounded-xl p-8 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-800 mb-4">Tipos de Projetos</h3>
             <p className="text-gray-600 mb-4">
@@ -138,9 +139,9 @@ export default function ProjetosFotovoltaicosPage() {
               <li>• Aprovação junto à concessionária</li>
             </ul>
           </div>
-        </div>
+        </Reveal>
         {/* Concessionárias e Cooperativas */}
-        <div className="bg-white rounded-xl p-8 shadow-lg">
+        <Reveal className="bg-white rounded-xl p-8 shadow-lg">
           <h3 className="text-2xl font-bold text-gray-800 mb-6">
             Concessionárias e Cooperativas que Trabalhamos
           </h3>
@@ -281,9 +282,9 @@ export default function ProjetosFotovoltaicosPage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
         {/* CTA */}
-        <div className="bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl p-8 text-white text-center mb-8">
+        <Reveal className="bg-gradient-to-r from-yellow-500 to-orange-600 rounded-xl p-8 text-white text-center mb-8">
           <h3 className="text-2xl font-bold mb-4">Solicite seu Projeto</h3>
           <p className="text-yellow-100 mb-6 max-w-2xl mx-auto">
             Nossa equipe de engenheiros especializados está pronta para desenvolver projetos
@@ -297,7 +298,7 @@ export default function ProjetosFotovoltaicosPage() {
           >
             Ver preços e solicitar projeto
           </Link>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

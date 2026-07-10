@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import CTAButtons from "../../../components/CTAButtons";
 import BreadcrumbWithSchema from "../../../components/BreadcrumbWithSchema";
+import Reveal from "../../../components/Reveal";
 
 export const metadata: Metadata = {
   title: "Termografia Elétrica - Diagnóstico Preventivo com Câmeras Infravermelhas",
@@ -53,7 +54,7 @@ export default function TermografiaEletricaPage() {
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Breadcrumb */}
         <BreadcrumbWithSchema />
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <Reveal className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h2 className="text-3xl font-bold text-gray-800 mb-6">
               Diagnóstico Preventivo Avançado
@@ -99,10 +100,10 @@ export default function TermografiaEletricaPage() {
               className="rounded-xl shadow-lg"
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* Serviços Detalhados */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
+        <Reveal className="grid md:grid-cols-2 gap-8 mb-16">
           <div className="bg-white rounded-xl p-8 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-800 mb-4">Equipamentos Analisados</h3>
             <p className="text-gray-600 mb-4">
@@ -130,10 +131,10 @@ export default function TermografiaEletricaPage() {
               <li>• Relatório técnico com recomendações</li>
             </ul>
           </div>
-        </div>
+        </Reveal>
 
         {/* CTA */}
-        <div className="bg-gradient-to-r from-red-500 to-orange-600 rounded-xl p-8 text-white text-center mb-8">
+        <Reveal className="bg-gradient-to-r from-red-500 to-orange-600 rounded-xl p-8 text-white text-center mb-8">
           <h3 className="text-2xl font-bold mb-4">Solicite sua Inspeção</h3>
           <p className="text-red-100 mb-6 max-w-2xl mx-auto">
             Nossa equipe de engenheiros especializados está pronta para realizar inspeções
@@ -144,7 +145,7 @@ export default function TermografiaEletricaPage() {
             serviceName="Termografia Elétrica"
             className="justify-center"
           />
-        </div>
+        </Reveal>
       </div>
     </div>
   );
