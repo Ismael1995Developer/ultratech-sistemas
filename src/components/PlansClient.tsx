@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PlanToggle from "./PlanToggle";
 import PaymentMethods from "./PaymentMethods";
+import Scene3DCanvas from "./three/Scene3DCanvas";
 
 interface PlansClientProps {
   onSubscribePlan: (plan: string, amount: number, cycle: "mensal" | "anual") => void;
@@ -90,11 +91,17 @@ export default function PlansClient({ onSubscribePlan }: PlansClientProps) {
   return (
     <section
       id="planos"
-      className="py-20 bg-gray-50 dark:bg-gray-900"
+      className="relative overflow-hidden py-20 bg-gray-50 dark:bg-gray-900"
       itemScope
       itemType="https://schema.org/Product"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      {/* Orbe 3D de fundo — reforça o destaque do plano "Mais Popular" no
+          centro do grid, sem interferir no clique dos cards (pointer-events-none). */}
+      <div className="absolute left-1/2 top-16 z-0 hidden -translate-x-1/2 md:block">
+        <Scene3DCanvas color="#FF7A1A" shape="icosahedron" className="h-80 w-80 opacity-20" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Título e Subtítulo */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-6">

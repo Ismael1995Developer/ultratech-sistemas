@@ -19,7 +19,13 @@ const nextConfig: NextConfig = {
   // Configurações de experimental features
   experimental: {
     optimizeCss: true,
-    optimizePackageImports: ["lucide-react", "framer-motion"],
+    optimizePackageImports: [
+      "lucide-react",
+      "framer-motion",
+      "three",
+      "@react-three/fiber",
+      "@react-three/drei",
+    ],
   },
 
   // Configurações de webpack para otimização

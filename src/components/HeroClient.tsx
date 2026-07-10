@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { CheckCircle, MessageCircle } from "lucide-react";
+import Scene3DCanvas from "./three/Scene3DCanvas";
 
 interface HeroClientProps {
   onOpenPricePopup: () => void;
@@ -58,6 +59,15 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
           </div>
         );
       })}
+
+      {/* Orbe 3D decorativo — só monta depois do mesmo gate de 3s que já
+          protege o LCP das fotos (restLoaded), e só em telas largas (lg+)
+          pra nunca disputar espaço com o título centralizado. */}
+      {restLoaded && (
+        <div className="absolute right-6 top-1/2 z-[5] hidden -translate-y-1/2 lg:block xl:right-16">
+          <Scene3DCanvas color="#FF7A1A" shape="icosahedron" className="h-56 w-56 opacity-80" />
+        </div>
+      )}
 
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
         <h1 className="text-4xl md:text-6xl font-bold text-white max-w-4xl leading-tight">

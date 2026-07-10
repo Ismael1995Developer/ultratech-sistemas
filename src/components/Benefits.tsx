@@ -1,7 +1,14 @@
+import Scene3DCanvas from "./three/Scene3DCanvas";
+
 export default function Benefits() {
   return (
-    <section id="beneficios" className="py-20 bg-white text-center">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="beneficios" className="relative overflow-hidden py-20 bg-white text-center">
+      {/* Orbe 3D de fundo — puramente decorativo, atrás do grid de cards. */}
+      <div className="absolute right-0 top-1/2 z-0 hidden -translate-y-1/2 md:block">
+        <Scene3DCanvas color="#2563EB" shape="sphere" className="h-72 w-72 opacity-30" />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6">
         <h2 className="text-3xl font-bold text-gray-800 mb-4">Por que Escolher a Ultratech?</h2>
         <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
           Somos especialistas em engenharia para o setor de energia solar e elétrica, oferecendo
