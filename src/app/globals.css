@@ -158,4 +158,146 @@ body {
   .btn-outline-brand:hover {
     background: hsl(var(--brand-50));
   }
+
+  /* ===== Modernização visual (movimento + profundidade, sem WebGL) ===== */
+
+  /* Texto com gradiente da marca (laranja → âmbar) que desliza suavemente —
+     dá vida aos títulos de destaque sem pesar. */
+  .text-gradient-brand {
+    background: linear-gradient(
+      92deg,
+      hsl(var(--brand-500)),
+      hsl(var(--warning)),
+      hsl(var(--brand-400)),
+      hsl(var(--brand-600))
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-slide 6s ease-in-out infinite;
+  }
+
+  /* Glassmorphism claro sobre fundos escuros/fotos (pills do hero). */
+  .glass {
+    background: rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgb(255 255 255 / 0.18);
+  }
+
+  /* Botão com profundidade e reação: sobe no hover, afunda no clique, e um
+     brilho varre a superfície ao passar o mouse. Aplicável a qualquer botão/CTA
+     (compõe com as cores de fundo existentes). */
+  .btn-depth {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+    transition:
+      transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.22s ease,
+      background-color 0.22s ease;
+    box-shadow:
+      0 2px 6px -2px rgb(0 0 0 / 0.25),
+      0 8px 20px -6px rgb(0 0 0 / 0.2);
+    will-change: transform;
+  }
+  .btn-depth:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 6px 12px -4px rgb(0 0 0 / 0.3),
+      0 18px 36px -10px rgb(0 0 0 / 0.28);
+  }
+  .btn-depth:active {
+    transform: translateY(-1px) scale(0.99);
+    transition-duration: 0.08s;
+  }
+  /* Brilho diagonal que varre o botão no hover. */
+  .btn-depth::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+  }
+  .btn-depth:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Elevação genérica de card no hover (profundidade por sombra). */
+  .lift-hover {
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.25s ease;
+  }
+  .lift-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 40px -18px rgb(0 0 0 / 0.35);
+  }
+
+  /* Anel de glow pulsante — destaque do plano "Mais Popular". */
+  .animate-glow-pulse {
+    animation: glow-pulse 2.6s ease-in-out infinite;
+  }
+
+  /* Flutuação suave — indicador de scroll do hero. */
+  .animate-float-bounce {
+    animation: float-bounce 1.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-gradient-brand,
+    .animate-glow-pulse,
+    .animate-float-bounce {
+      animation: none;
+    }
+    .btn-depth,
+    .btn-depth:hover,
+    .btn-depth:active,
+    .lift-hover,
+    .lift-hover:hover {
+      transform: none;
+      transition: none;
+    }
+    .btn-depth::after {
+      display: none;
+    }
+  }
+}
+
+@keyframes gradient-slide {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 24px -8px rgb(234 179 8 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 46px -6px rgb(234 179 8 / 0.85);
+  }
+}
+
+@keyframes float-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
 }

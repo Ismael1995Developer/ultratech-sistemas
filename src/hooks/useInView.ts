@@ -7,8 +7,11 @@ import { useEffect, useRef, useState } from "react";
  * Usado para montar/desmontar conteúdo pesado (ex.: canvas 3D) só quando
  * relevante — `rootMargin` positivo monta um pouco antes de entrar em tela
  * (evita pop-in) e desmonta ao sair, liberando GPU/bateria.
+ *
+ * Com `once: true`, trava em `true` na primeira entrada e desconecta o
+ * observer — comportamento de scroll-reveal (não "des-revela" ao sair).
  */
-export function useInView<T extends HTMLElement>(rootMargin = "200px") {
+export function useInView<T extends HTMLElement>(rootMargin = "200px", once = false) {
   const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
 
@@ -16,12 +19,20 @@ export function useInView<T extends HTMLElement>(rootMargin = "200px") {
     const node = ref.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
 
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      rootMargin,
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          if (once) observer.disconnect();
+        } else if (!once) {
+          setInView(false);
+        }
+      },
+      { rootMargin }
+    );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [rootMargin]);
+  }, [rootMargin, once]);
 
   return { ref, inView };
 }

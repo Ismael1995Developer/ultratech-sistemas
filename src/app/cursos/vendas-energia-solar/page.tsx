@@ -4,6 +4,7 @@ import { coursesData, generateCourseSchema } from "../../../lib/structured-data"
 import BreadcrumbWithSchema from "../../../components/BreadcrumbWithSchema";
 import CoursePricing from "../../../components/CoursePricing";
 import ClientPageWrapper from "../../../components/ClientPageWrapper";
+import Reveal from "../../../components/Reveal";
 
 // Configuração ISR - revalida a cada 6 horas
 export const revalidate = 21600; // 6 horas em segundos
@@ -54,7 +55,7 @@ export default function VendasEnergiaSolarPage() {
           {/* Breadcrumb */}
           <BreadcrumbWithSchema />
 
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
+          <Reveal className="grid lg:grid-cols-2 gap-12 items-start">
             {/* Informações do curso */}
             <div>
               <div className="bg-white rounded-xl p-8 shadow-lg mb-8">
@@ -177,7 +178,7 @@ export default function VendasEnergiaSolarPage() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* JSON-LD Schema */}

@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 export default function Services() {
   return (
     <section
@@ -7,20 +9,22 @@ export default function Services() {
       itemType="https://schema.org/Service"
     >
       <div className="max-w-6xl mx-auto px-6 text-center">
-        <h2 className="text-3xl font-bold text-gray-800 mb-4" itemProp="name">
-          Nossos Serviços
-        </h2>
-        <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto" itemProp="description">
-          Soluções técnicas especializadas para diferentes perfis de clientes no setor energético.
-        </p>
+        <Reveal>
+          <h2 className="text-3xl font-bold text-gray-800 mb-4" itemProp="name">
+            Nossos Serviços
+          </h2>
+          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto" itemProp="description">
+            Soluções técnicas especializadas para diferentes perfis de clientes no setor energético.
+          </p>
+        </Reveal>
 
         {/* Para Empresas */}
-        <div className="mb-16">
+        <Reveal className="mb-16">
           <div className="bg-blue-700 text-white p-6 rounded-t-lg">
             <h3 className="text-2xl font-bold mb-2">🏢 Para Empresas</h3>
             <p className="text-white">Soluções completas para empresas do setor energético</p>
           </div>
-          <div className="bg-white p-8 rounded-b-lg shadow-lg">
+          <div className="bg-white p-8 rounded-b-lg shadow-lg transition-shadow hover:shadow-xl">
             <div className="grid md:grid-cols-3 gap-8 text-left">
               <div className="p-6 border-l-4 border-blue-600">
                 <h4 className="font-semibold text-blue-800 text-lg mb-3">
@@ -55,15 +59,15 @@ export default function Services() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Para Instaladores */}
-        <div>
+        <Reveal delay={100}>
           <div className="p-6 rounded-t-lg bg-orange-600 text-white">
             <h3 className="text-2xl font-bold mb-2">🔧 Para Instaladores</h3>
             <p className="text-orange-100">Suporte técnico especializado para profissionais</p>
           </div>
-          <div className="bg-white p-8 rounded-b-lg shadow-lg">
+          <div className="bg-white p-8 rounded-b-lg shadow-lg transition-shadow hover:shadow-xl">
             <div className="grid md:grid-cols-3 gap-8 text-left">
               <div className="p-6 border-l-4 border-orange-500">
                 <h4 className="font-semibold text-[hsl(var(--brand-700))] text-lg mb-3">
@@ -96,7 +100,7 @@ export default function Services() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* Dados estruturados para SEO */}

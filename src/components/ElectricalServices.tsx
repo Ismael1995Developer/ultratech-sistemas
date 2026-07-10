@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import CTAButtons from "./CTAButtons";
+import Reveal from "./Reveal";
 
 export default function ElectricalServices() {
   return (
     <section id="servicos-eletricos" className="py-20 bg-gradient-to-br from-blue-50 to-indigo-100">
       <div className="max-w-7xl mx-auto px-6">
         {/* Título e Subtítulo */}
-        <div className="text-center mb-16">
+        <Reveal className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
             Segurança e Confiabilidade em Instalações Elétricas
           </h2>
@@ -16,10 +17,10 @@ export default function ElectricalServices() {
             conformidade com as normas vigentes (ABNT, NBR, NR-10 e NBR-5419), assegurando
             eficiência, proteção patrimonial e segurança de pessoas.
           </p>
-        </div>
+        </Reveal>
 
         {/* Bloco de Introdução */}
-        <div className="bg-white rounded-xl p-8 shadow-lg mb-12 max-w-4xl mx-auto">
+        <Reveal className="bg-white rounded-xl p-8 shadow-lg mb-12 max-w-4xl mx-auto">
           <div className="text-center">
             <div className="text-4xl mb-4">⚡</div>
             <h3 className="text-2xl font-semibold text-blue-800 mb-4">
@@ -32,216 +33,228 @@ export default function ElectricalServices() {
               eficiência energética.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         {/* Grid de Serviços */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {/* SPDA */}
-          <Link
-            href="/servicos/spda-aterramento"
-            className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-yellow-500 hover:scale-105 group"
-            itemScope
-            itemType="https://schema.org/Service"
-          >
-            <Image
-              src="/images/spda.webp"
-              alt="SPDA - Sistema de Proteção contra Descargas Atmosféricas"
-              width={400}
-              height={192}
-              className="w-full h-48 object-cover rounded-lg mb-4"
-              itemProp="image"
-            />
-            <h4
-              className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-yellow-600 transition-colors"
-              itemProp="name"
+          <Reveal>
+            <Link
+              href="/servicos/spda-aterramento"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-yellow-500 hover:scale-105 group"
+              itemScope
+              itemType="https://schema.org/Service"
             >
-              SPDA – Sistema de Proteção contra Descargas Atmosféricas
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
-              Inspeção, laudos e projetos completos conforme NBR 5419, assegurando máxima proteção
-              contra raios e descargas atmosféricas.
-            </p>
-            <div className="mt-4 flex items-center text-xs text-yellow-600 font-medium">
-              <span className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-              NBR 5419 | Proteção Total
-            </div>
-            <div className="mt-4 text-yellow-600 text-sm font-medium group-hover:text-yellow-700">
-              Saiba mais →
-            </div>
-          </Link>
+              <Image
+                src="/images/spda.webp"
+                alt="SPDA - Sistema de Proteção contra Descargas Atmosféricas"
+                width={400}
+                height={192}
+                className="w-full h-48 object-cover rounded-lg mb-4"
+                itemProp="image"
+              />
+              <h4
+                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-yellow-600 transition-colors"
+                itemProp="name"
+              >
+                SPDA – Sistema de Proteção contra Descargas Atmosféricas
+              </h4>
+              <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
+                Inspeção, laudos e projetos completos conforme NBR 5419, assegurando máxima proteção
+                contra raios e descargas atmosféricas.
+              </p>
+              <div className="mt-4 flex items-center text-xs text-yellow-600 font-medium">
+                <span className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
+                NBR 5419 | Proteção Total
+              </div>
+              <div className="mt-4 text-yellow-600 text-sm font-medium group-hover:text-yellow-700">
+                Saiba mais →
+              </div>
+            </Link>
+          </Reveal>
 
           {/* Projetos de Instalações Elétricas */}
-          <Link
-            href="/servicos/projetos-eletricos-industriais"
-            className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-blue-500 hover:scale-105 group"
-            itemScope
-            itemType="https://schema.org/Service"
-          >
-            <Image
-              src="/images/projetos.webp"
-              alt="Projetos de Instalações Elétricas"
-              width={400}
-              height={192}
-              className="w-full h-48 object-cover rounded-lg mb-4"
-              itemProp="image"
-            />
-            <h4
-              className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-blue-600 transition-colors"
-              itemProp="name"
+          <Reveal delay={80}>
+            <Link
+              href="/servicos/projetos-eletricos-industriais"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-blue-500 hover:scale-105 group"
+              itemScope
+              itemType="https://schema.org/Service"
             >
-              Projetos de Instalações Elétricas
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
-              Dimensionamento e adequação de redes elétricas em baixa e média tensão, garantindo
-              eficiência energética e segurança operacional.
-            </p>
-            <div className="mt-4 flex items-center text-xs text-blue-600 font-medium">
-              <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-              Baixa e Média Tensão
-            </div>
-            <div className="mt-4 text-blue-600 text-sm font-medium group-hover:text-blue-700">
-              Saiba mais →
-            </div>
-          </Link>
+              <Image
+                src="/images/projetos.webp"
+                alt="Projetos de Instalações Elétricas"
+                width={400}
+                height={192}
+                className="w-full h-48 object-cover rounded-lg mb-4"
+                itemProp="image"
+              />
+              <h4
+                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-blue-600 transition-colors"
+                itemProp="name"
+              >
+                Projetos de Instalações Elétricas
+              </h4>
+              <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
+                Dimensionamento e adequação de redes elétricas em baixa e média tensão, garantindo
+                eficiência energética e segurança operacional.
+              </p>
+              <div className="mt-4 flex items-center text-xs text-blue-600 font-medium">
+                <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                Baixa e Média Tensão
+              </div>
+              <div className="mt-4 text-blue-600 text-sm font-medium group-hover:text-blue-700">
+                Saiba mais →
+              </div>
+            </Link>
+          </Reveal>
 
           {/* Aterramento e DPS */}
-          <Link
-            href="/servicos/aterramento"
-            className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500 hover:scale-105 group"
-            itemScope
-            itemType="https://schema.org/Service"
-          >
-            <Image
-              src="/images/aterramento.webp"
-              alt="Aterramento e DPS"
-              width={400}
-              height={192}
-              className="w-full h-48 object-cover rounded-lg mb-4"
-              itemProp="image"
-            />
-            <h4
-              className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-green-600 transition-colors"
-              itemProp="name"
+          <Reveal delay={160}>
+            <Link
+              href="/servicos/aterramento"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500 hover:scale-105 group"
+              itemScope
+              itemType="https://schema.org/Service"
             >
-              Aterramento e DPS
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
-              Estudo e execução de sistemas de aterramento e dispositivos de proteção contra surtos
-              elétricos para máxima segurança.
-            </p>
-            <div className="mt-4 flex items-center text-xs text-green-600 font-medium">
-              <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-              Proteção contra Surtos
-            </div>
-            <div className="mt-4 text-green-600 text-sm font-medium group-hover:text-green-700">
-              Saiba mais →
-            </div>
-          </Link>
+              <Image
+                src="/images/aterramento.webp"
+                alt="Aterramento e DPS"
+                width={400}
+                height={192}
+                className="w-full h-48 object-cover rounded-lg mb-4"
+                itemProp="image"
+              />
+              <h4
+                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-green-600 transition-colors"
+                itemProp="name"
+              >
+                Aterramento e DPS
+              </h4>
+              <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
+                Estudo e execução de sistemas de aterramento e dispositivos de proteção contra
+                surtos elétricos para máxima segurança.
+              </p>
+              <div className="mt-4 flex items-center text-xs text-green-600 font-medium">
+                <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                Proteção contra Surtos
+              </div>
+              <div className="mt-4 text-green-600 text-sm font-medium group-hover:text-green-700">
+                Saiba mais →
+              </div>
+            </Link>
+          </Reveal>
 
           {/* Laudos Técnicos e Inspeções */}
-          <Link
-            href="/servicos/projetos-fotovoltaicos"
-            className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-purple-500 hover:scale-105 group"
-            itemScope
-            itemType="https://schema.org/Service"
-          >
-            <Image
-              src="/images/index-874x534.webp"
-              alt="Projetos Fotovoltaicos"
-              width={874}
-              height={534}
-              className="w-full h-48 object-cover rounded-lg mb-4"
-              itemProp="image"
-            />
-            <h4
-              className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-purple-600 transition-colors"
-              itemProp="name"
+          <Reveal>
+            <Link
+              href="/servicos/projetos-fotovoltaicos"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-purple-500 hover:scale-105 group"
+              itemScope
+              itemType="https://schema.org/Service"
             >
-              Projetos Fotovoltaicos
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
-              Projetos completos de sistemas fotovoltaicos para geração de energia solar.
-            </p>
-            <div className="mt-4 flex items-center text-xs text-purple-600 font-medium">
-              <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
-              Energia Solar Fotovoltaica
-            </div>
-            <div className="mt-4 text-purple-600 text-sm font-medium group-hover:text-purple-700">
-              Saiba mais →
-            </div>
-          </Link>
+              <Image
+                src="/images/index-874x534.webp"
+                alt="Projetos Fotovoltaicos"
+                width={874}
+                height={534}
+                className="w-full h-48 object-cover rounded-lg mb-4"
+                itemProp="image"
+              />
+              <h4
+                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-purple-600 transition-colors"
+                itemProp="name"
+              >
+                Projetos Fotovoltaicos
+              </h4>
+              <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
+                Projetos completos de sistemas fotovoltaicos para geração de energia solar.
+              </p>
+              <div className="mt-4 flex items-center text-xs text-purple-600 font-medium">
+                <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                Energia Solar Fotovoltaica
+              </div>
+              <div className="mt-4 text-purple-600 text-sm font-medium group-hover:text-purple-700">
+                Saiba mais →
+              </div>
+            </Link>
+          </Reveal>
 
           {/* Termografia Elétrica */}
-          <Link
-            href="/servicos/termografia-eletrica"
-            className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-red-500 hover:scale-105 group"
-            itemScope
-            itemType="https://schema.org/Service"
-          >
-            <Image
-              src="/images/termografia.webp"
-              alt="Termografia Elétrica"
-              width={400}
-              height={192}
-              className="w-full h-48 object-cover rounded-lg mb-4"
-              itemProp="image"
-            />
-            <h4
-              className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-red-600 transition-colors"
-              itemProp="name"
+          <Reveal delay={80}>
+            <Link
+              href="/servicos/termografia-eletrica"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-red-500 hover:scale-105 group"
+              itemScope
+              itemType="https://schema.org/Service"
             >
-              Termografia Elétrica
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
-              Diagnóstico preventivo com câmeras infravermelhas para identificar pontos de
-              aquecimento e evitar falhas elétricas.
-            </p>
-            <div className="mt-4 flex items-center text-xs text-red-600 font-medium">
-              <span className="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
-              Diagnóstico Preventivo
-            </div>
-            <div className="mt-4 text-red-600 text-sm font-medium group-hover:text-red-700">
-              Saiba mais →
-            </div>
-          </Link>
+              <Image
+                src="/images/termografia.webp"
+                alt="Termografia Elétrica"
+                width={400}
+                height={192}
+                className="w-full h-48 object-cover rounded-lg mb-4"
+                itemProp="image"
+              />
+              <h4
+                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-red-600 transition-colors"
+                itemProp="name"
+              >
+                Termografia Elétrica
+              </h4>
+              <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
+                Diagnóstico preventivo com câmeras infravermelhas para identificar pontos de
+                aquecimento e evitar falhas elétricas.
+              </p>
+              <div className="mt-4 flex items-center text-xs text-red-600 font-medium">
+                <span className="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                Diagnóstico Preventivo
+              </div>
+              <div className="mt-4 text-red-600 text-sm font-medium group-hover:text-red-700">
+                Saiba mais →
+              </div>
+            </Link>
+          </Reveal>
 
           {/* Laudos de Engenharia Elétrica */}
-          <Link
-            href="/servicos/laudos-engenharia-eletrica"
-            className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-indigo-500 hover:scale-105 group"
-            itemScope
-            itemType="https://schema.org/Service"
-          >
-            <Image
-              src="/images/laudos.webp"
-              alt="Laudos de Engenharia Elétrica em Geral"
-              width={400}
-              height={192}
-              className="w-full h-48 object-cover rounded-lg mb-4"
-              itemProp="image"
-            />
-            <h4
-              className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-indigo-600 transition-colors"
-              itemProp="name"
+          <Reveal delay={160}>
+            <Link
+              href="/servicos/laudos-engenharia-eletrica"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-indigo-500 hover:scale-105 group"
+              itemScope
+              itemType="https://schema.org/Service"
             >
-              Laudos de Engenharia Elétrica em Geral
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
-              Documentação técnica para comprovação de segurança, exigida em licitações, seguradoras
-              e órgãos fiscalizadores.
-            </p>
-            <div className="mt-4 flex items-center text-xs text-indigo-600 font-medium">
-              <span className="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
-              Documentação Técnica
-            </div>
-            <div className="mt-4 text-indigo-600 text-sm font-medium group-hover:text-indigo-700">
-              Saiba mais →
-            </div>
-          </Link>
+              <Image
+                src="/images/laudos.webp"
+                alt="Laudos de Engenharia Elétrica em Geral"
+                width={400}
+                height={192}
+                className="w-full h-48 object-cover rounded-lg mb-4"
+                itemProp="image"
+              />
+              <h4
+                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-indigo-600 transition-colors"
+                itemProp="name"
+              >
+                Laudos de Engenharia Elétrica em Geral
+              </h4>
+              <p className="text-gray-600 text-sm leading-relaxed" itemProp="description">
+                Documentação técnica para comprovação de segurança, exigida em licitações,
+                seguradoras e órgãos fiscalizadores.
+              </p>
+              <div className="mt-4 flex items-center text-xs text-indigo-600 font-medium">
+                <span className="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                Documentação Técnica
+              </div>
+              <div className="mt-4 text-indigo-600 text-sm font-medium group-hover:text-indigo-700">
+                Saiba mais →
+              </div>
+            </Link>
+          </Reveal>
         </div>
 
         {/* Estatísticas */}
-        <div className="bg-white rounded-xl p-8 shadow-lg mb-12">
+        <Reveal className="bg-white rounded-xl p-8 shadow-lg mb-12">
           <h3 className="text-2xl font-bold text-center text-gray-800 mb-8">
             Nossa Experiência em Números
           </h3>
@@ -263,10 +276,10 @@ export default function ElectricalServices() {
               <div className="text-sm text-gray-600">Anos de Experiência</div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* CTA */}
-        <div className="text-center">
+        <Reveal className="text-center">
           <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl p-8 text-white">
             <h3 className="text-2xl font-bold mb-4">Precisa de Laudos ou Projetos Elétricos?</h3>
             <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
@@ -275,7 +288,7 @@ export default function ElectricalServices() {
             </p>
             <CTAButtons servicoId="parecer_tecnico" serviceName="Consultoria Técnica" />
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* Dados estruturados para SEO */}

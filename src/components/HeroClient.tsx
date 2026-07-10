@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { CheckCircle, MessageCircle } from "lucide-react";
-import Scene3DCanvas from "./three/Scene3DCanvas";
+import { CheckCircle, ChevronDown, MessageCircle } from "lucide-react";
 
 interface HeroClientProps {
   onOpenPricePopup: () => void;
@@ -12,6 +11,8 @@ interface HeroClientProps {
 const WHATSAPP_URL =
   "https://wa.me/5554991492210?text=" +
   encodeURIComponent("Olá! Gostaria de falar com um engenheiro sobre um projeto.");
+
+const TRUST_BADGES = ["CREA Ativo", "ART Disponível", "Homologação Garantida", "Suporte Técnico"];
 
 export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
   const slides = [
@@ -55,23 +56,17 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
               quality={75}
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-black/50" />
+            {/* Gradiente vertical (em vez de véu chapado): mais contraste no
+                texto central sem escurecer demais o topo da foto. */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/45 to-black/35" />
           </div>
         );
       })}
 
-      {/* Orbe 3D decorativo — só monta depois do mesmo gate de 3s que já
-          protege o LCP das fotos (restLoaded), e só em telas largas (lg+)
-          pra nunca disputar espaço com o título centralizado. */}
-      {restLoaded && (
-        <div className="absolute right-6 top-1/2 z-[5] hidden -translate-y-1/2 lg:block xl:right-16">
-          <Scene3DCanvas color="#FF7A1A" shape="icosahedron" className="h-56 w-56 opacity-80" />
-        </div>
-      )}
-
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
         <h1 className="text-4xl md:text-6xl font-bold text-white max-w-4xl leading-tight">
-          Engenharia especializada em projetos de energia solar e elétrica para integradores e
+          Engenharia especializada em projetos de{" "}
+          <span className="text-gradient-brand">energia solar e elétrica</span> para integradores e
           empresas do setor
         </h1>
         <p className="mt-6 text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed">
@@ -85,10 +80,10 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={onOpenPricePopup}
-            className="bg-orange-600 text-white px-8 py-4 rounded-lg shadow-lg
+            className="btn-depth bg-orange-600 text-white px-8 py-4 rounded-lg
              hover:bg-orange-700 font-bold text-lg
              focus-visible:outline-none focus-visible:ring-2
-             focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition cursor-pointer"
+             focus-visible:ring-orange-500 focus-visible:ring-offset-2 cursor-pointer"
           >
             Ver planos e preços
           </button>
@@ -96,36 +91,35 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 border-2 border-white/70 text-white px-8 py-4 rounded-lg
+            className="btn-depth inline-flex items-center justify-center gap-2 border-2 border-white/70 text-white px-8 py-4 rounded-lg
               hover:bg-white/10 font-semibold text-lg
               focus-visible:outline-none focus-visible:ring-2
-              focus-visible:ring-white focus-visible:ring-offset-2 transition"
+              focus-visible:ring-white focus-visible:ring-offset-2"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
             Falar com um engenheiro
           </a>
         </div>
 
-        {/* Indicadores de confiança */}
-        <div className="mt-12 flex flex-wrap justify-center gap-8 text-sm text-gray-300">
-          <div className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-green-400" />
-            <span>CREA Ativo</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-green-400" />
-            <span>ART Disponível</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-green-400" />
-            <span>Homologação Garantida</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-green-400" />
-            <span>Suporte Técnico</span>
-          </div>
+        {/* Indicadores de confiança — pills glassmorphism */}
+        <div className="mt-12 flex flex-wrap justify-center gap-3 text-sm text-gray-100">
+          {TRUST_BADGES.map((badge) => (
+            <div key={badge} className="glass flex items-center gap-2 rounded-full px-4 py-2">
+              <CheckCircle className="w-4 h-4 text-green-400" aria-hidden="true" />
+              <span>{badge}</span>
+            </div>
+          ))}
         </div>
       </div>
+
+      {/* Indicador de scroll — convite sutil pra rolar (só desktop). */}
+      <a
+        href="#beneficios"
+        aria-label="Rolar para a próxima seção"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 text-white/70 hover:text-white md:block"
+      >
+        <ChevronDown className="animate-float-bounce h-8 w-8" aria-hidden="true" />
+      </a>
     </section>
   );
 }

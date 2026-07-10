@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { CheckCircle, Mail, Phone, MapPin, XCircle } from "lucide-react";
-import Scene3DCanvas from "./three/Scene3DCanvas";
+import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 
 interface ContactClientProps {
   onOpenPricePopup: () => void;
@@ -74,53 +75,62 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
   return (
     <>
       {/* Seção de Contato Principal */}
-      <section id="contato" className="relative overflow-hidden py-20 bg-white text-center">
-        {/* Orbe 3D de fechamento — último toque de destaque antes do rodapé. */}
-        <div className="absolute left-1/2 top-0 z-0 hidden -translate-x-1/2 md:block">
-          <Scene3DCanvas color="#2563EB" shape="icosahedron" className="h-64 w-64 opacity-20" />
-        </div>
-
-        <div className="relative z-10">
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">Entre em Contato</h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
-            Pronto para transformar sua empresa com energia solar? Fale conosco e descubra como
-            podemos ajudar
-          </p>
+      <section id="contato" className="py-20 bg-white text-center">
+        <div>
+          <Reveal>
+            <h2 className="text-3xl font-bold text-gray-800 mb-4">Entre em Contato</h2>
+            <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+              Pronto para transformar sua empresa com energia solar? Fale conosco e descubra como
+              podemos ajudar
+            </p>
+          </Reveal>
 
           <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-6">
             {/* Telefone */}
-            <div className="flex flex-col items-center p-6 bg-blue-50 rounded-lg">
-              <Phone className="w-12 h-12 text-blue-600 mb-4" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-2">Telefone</h3>
-              <p className="text-gray-600 mb-2">(54) 99149-2210</p>
-              <p className="text-sm text-gray-500">Atendimento de segunda a sexta, 8h às 18h</p>
-            </div>
+            <Reveal>
+              <TiltCard className="h-full">
+                <div className="flex h-full flex-col items-center p-6 bg-blue-50 rounded-lg">
+                  <Phone className="w-12 h-12 text-blue-600 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Telefone</h3>
+                  <p className="text-gray-600 mb-2">(54) 99149-2210</p>
+                  <p className="text-sm text-gray-500">Atendimento de segunda a sexta, 8h às 18h</p>
+                </div>
+              </TiltCard>
+            </Reveal>
 
             {/* E-mail */}
-            <div className="flex flex-col items-center p-6 bg-green-50 rounded-lg">
-              <Mail className="w-12 h-12 text-green-600 mb-4" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-2">E-mail</h3>
-              <p className="text-gray-600 mb-2">ultratechsistemas@gmail.com</p>
-              <p className="text-sm text-gray-500">Respondemos em até 24 horas</p>
-            </div>
+            <Reveal delay={100}>
+              <TiltCard className="h-full">
+                <div className="flex h-full flex-col items-center p-6 bg-green-50 rounded-lg">
+                  <Mail className="w-12 h-12 text-green-600 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">E-mail</h3>
+                  <p className="text-gray-600 mb-2">ultratechsistemas@gmail.com</p>
+                  <p className="text-sm text-gray-500">Respondemos em até 24 horas</p>
+                </div>
+              </TiltCard>
+            </Reveal>
 
             {/* Endereço */}
-            <div className="flex flex-col items-center p-6 bg-orange-50 rounded-lg">
-              <MapPin className="w-12 h-12 text-orange-600 mb-4" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-2">Endereço</h3>
-              <p className="text-gray-600 text-center">
-                Rua Henrique Leonardi, 645
-                <br />
-                Caxias do Sul - RS, 95084-020
-              </p>
-            </div>
+            <Reveal delay={200}>
+              <TiltCard className="h-full">
+                <div className="flex h-full flex-col items-center p-6 bg-orange-50 rounded-lg">
+                  <MapPin className="w-12 h-12 text-orange-600 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Endereço</h3>
+                  <p className="text-gray-600 text-center">
+                    Rua Henrique Leonardi, 645
+                    <br />
+                    Caxias do Sul - RS, 95084-020
+                  </p>
+                </div>
+              </TiltCard>
+            </Reveal>
           </div>
 
           {/* CTA Principal */}
           <div className="mt-12">
             <button
               onClick={onOpenPricePopup}
-              className="bg-orange-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-orange-700 transition-colors duration-200 mr-4"
+              className="btn-depth bg-orange-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-orange-700 mr-4"
             >
               Solicitar Orçamento
             </button>
@@ -128,7 +138,7 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
               href="https://wa.me/5554991492210"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors duration-200 inline-block"
+              className="btn-depth bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 inline-block"
             >
               Falar no WhatsApp
             </a>

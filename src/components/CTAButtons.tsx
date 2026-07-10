@@ -22,7 +22,7 @@ export default function CTAButtons({ serviceName, servicoId, className = "" }: C
   const [isOpen, setIsOpen] = useState(false);
 
   const baseClasses =
-    "px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer";
+    "btn-depth px-8 py-3 rounded-lg font-semibold inline-flex items-center justify-center gap-2 cursor-pointer";
   const primaryClasses = "bg-orange-600 hover:bg-orange-700 text-white";
 
   return (
