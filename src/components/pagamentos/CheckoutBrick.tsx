@@ -25,6 +25,8 @@ export interface CheckoutResult {
     qrCodeBase64?: string;
     ticketUrl?: string;
   } | null;
+  /** Link do boleto (PDF) quando aplicável — independente de `pix`. */
+  boleto?: { ticketUrl: string } | null;
   /** Desafio 3DS pendente (cartão) — abrir com <ThreeDsChallenge url=... />. */
   threeDs?: { url: string } | null;
   error?: string;
@@ -47,7 +49,9 @@ const PUBLIC_KEY = process.env.NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY ?? "";
 // initMercadoPago só pode rodar uma vez por sessão de página.
 let mpInitialized = false;
 
-// Formato do formData que o Payment Brick entrega no onSubmit.
+// Formato do formData que o Payment Brick entrega no onSubmit. No boleto o
+// Brick também manda nome + endereço do pagador (resolvido do CEP); `address`
+// usa `federal_unit` pra UF (mapeado pra `state` ao enviar ao backend).
 interface BrickFormData {
   token?: string;
   issuer_id?: string;
@@ -56,7 +60,17 @@ interface BrickFormData {
   installments?: number;
   payer?: {
     email?: string;
+    first_name?: string;
+    last_name?: string;
     identification?: { type?: string; number?: string };
+    address?: {
+      zip_code?: string;
+      street_name?: string;
+      street_number?: string | number;
+      neighborhood?: string;
+      city?: string;
+      federal_unit?: string;
+    };
   };
 }
 
@@ -110,6 +124,8 @@ export function CheckoutBrick({
     formData: BrickFormData;
   }) => {
     try {
+      // Boleto: o Brick manda nome + endereço (do CEP) que a API Orders exige.
+      const addr = formData.payer?.address;
       const res = await fetch("/api/pagamentos/criar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -127,6 +143,21 @@ export function CheckoutBrick({
           payerEmail: formData.payer?.email || payerEmail,
           payerDocType: formData.payer?.identification?.type,
           payerDocNumber: formData.payer?.identification?.number,
+          payerFirstName: formData.payer?.first_name,
+          payerLastName: formData.payer?.last_name,
+          payerAddress: addr
+            ? {
+                zipCode: addr.zip_code,
+                streetName: addr.street_name,
+                streetNumber:
+                  addr.street_number != null
+                    ? String(addr.street_number)
+                    : undefined,
+                neighborhood: addr.neighborhood,
+                city: addr.city,
+                state: addr.federal_unit,
+              }
+            : undefined,
         }),
       });
       const json = (await res.json()) as CheckoutResult;
