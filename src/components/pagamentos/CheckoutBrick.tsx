@@ -146,9 +146,8 @@ export function CheckoutBrick({
     return (
       <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-700 space-y-3">
         <p>
-          Não foi possível carregar o formulário de pagamento agora. Pode ser
-          algo temporário — tente de novo, ou pague depois pelo link que
-          enviaremos.
+          Não foi possível carregar o formulário de pagamento agora. Pode ser algo temporário —
+          tente de novo, ou pague depois pelo link que enviaremos.
         </p>
         <button
           type="button"
