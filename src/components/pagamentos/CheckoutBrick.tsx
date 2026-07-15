@@ -78,6 +78,8 @@ export function CheckoutBrick({
   onResult,
 }: CheckoutBrickProps) {
   const [ready, setReady] = useState(false);
+  const [brickError, setBrickError] = useState(false);
+  const [brickKey, setBrickKey] = useState(0);
   // Mantém os props atuais acessíveis dentro do onSubmit sem recriar o Brick.
   const ctx = useRef({ amount, description, reference, space, kind });
   ctx.current = { amount, description, reference, space, kind };
@@ -140,8 +142,31 @@ export function CheckoutBrick({
     }
   };
 
+  if (brickError) {
+    return (
+      <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-700 space-y-3">
+        <p>
+          Não foi possível carregar o formulário de pagamento agora. Pode ser
+          algo temporário — tente de novo, ou pague depois pelo link que
+          enviaremos.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setBrickError(false);
+            setBrickKey((k) => k + 1);
+          }}
+          className="font-medium text-red-700 underline hover:text-red-800"
+        >
+          Tentar novamente
+        </button>
+      </div>
+    );
+  }
+
   return (
     <Payment
+      key={brickKey}
       initialization={{
         amount,
         ...(payerEmail ? { payer: { email: payerEmail } } : {}),
@@ -156,8 +181,12 @@ export function CheckoutBrick({
       }}
       onSubmit={handleSubmit}
       onError={(err: unknown) => {
+        // Erro do Brick em si (carregar/inicializar) — NÃO é um resultado de
+        // pagamento. Não pode cair no onResult, senão os popups tratam como
+        // "pagamento pendente" e pulam direto pra /obrigado silenciosamente,
+        // sem o cliente nunca ver o checkout nem saber que algo falhou.
         console.error("[CheckoutBrick] erro do brick:", err);
-        onResult?.({ ok: false, error: "Erro ao carregar o formulário." });
+        setBrickError(true);
       }}
     />
   );
