@@ -6,8 +6,6 @@ name: CD - Build & Push Ultratech Sistemas
 # bloqueia IPs de datacenter — ver Skills/Projetos/DEPLOY-CICD.md).
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
