@@ -149,10 +149,7 @@ export function CheckoutBrick({
             ? {
                 zipCode: addr.zip_code,
                 streetName: addr.street_name,
-                streetNumber:
-                  addr.street_number != null
-                    ? String(addr.street_number)
-                    : undefined,
+                streetNumber: addr.street_number != null ? String(addr.street_number) : undefined,
                 neighborhood: addr.neighborhood,
                 city: addr.city,
                 state: addr.federal_unit,

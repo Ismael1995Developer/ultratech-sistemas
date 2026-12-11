@@ -95,10 +95,7 @@ function toResult(res: MpOrderResponse, paymentType?: string): PaymentResult {
       : undefined,
     // Boleto nunca tem qr_code — não pode ficar dentro do `pix` (senão o link
     // do boleto nunca chega ao front-end, já que a condição acima nunca bate).
-    boleto:
-      paymentType === "ticket" && pm?.ticket_url
-        ? { ticketUrl: pm.ticket_url }
-        : undefined,
+    boleto: paymentType === "ticket" && pm?.ticket_url ? { ticketUrl: pm.ticket_url } : undefined,
     threeDs:
       statusDetail === "pending_challenge" && pm?.transaction_security?.url
         ? { url: pm.transaction_security.url }
