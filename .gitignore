@@ -44,3 +44,6 @@ next-env.d.ts
 tests
 #dev.dependencias
 documentos
+
+# Claude Code — MCP local (caminho de máquina, não portável)
+.mcp.json
