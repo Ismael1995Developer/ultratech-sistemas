@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Servidor mínimo para o Docker (ver docker/Dockerfile): a imagem final leva
+  // só o que o runtime usa, não o node_modules completo.
+  output: "standalone",
+
   // Otimização de imagem ATIVA — o site roda como servidor Node no Docker
   // (deploy via Watchtower), não mais como export estático. O Next redimensiona
   // e converte pra WebP/AVIF sob demanda e cacheia em .next/cache/images.
@@ -47,11 +51,6 @@ const nextConfig: NextConfig = {
   // Configurações de generateEtags
   generateEtags: true,
 
-  // Configurações de env
-  env: {
-    CUSTOM_KEY: process.env.CUSTOM_KEY,
-  },
-
   // Configurações de SEO e performance
   async headers() {
     return [
@@ -67,12 +66,20 @@ const nextConfig: NextConfig = {
             value: "DENY",
           },
           {
-            key: "X-XSS-Protection",
-            value: "1; mode=block",
-          },
-          {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
           },
         ],
       },

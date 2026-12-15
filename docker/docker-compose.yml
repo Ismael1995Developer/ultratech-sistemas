@@ -10,6 +10,10 @@
 #
 # IMPORTANTE: confira o mapeamento de porta do host (3002 aqui é um palpite —
 # outros projetos na mesma VPS já usam 3000 e 4003; escolha uma livre).
+#
+# SEGURANÇA: se o Nginx Proxy Manager alcança o container pela rede
+# `npm_default` (destino `ultratechsistemas:3000`), REMOVA o bloco `ports`:
+# publicar a porta expõe o Next direto na internet, sem passar pelo proxy.
 
 services:
   website:
@@ -22,6 +26,21 @@ services:
       - "3002:3000"
     env_file:
       - .env
+    # Endurecimento pós-incidente 2026-12: sistema de arquivos somente leitura,
+    # sem capabilities do kernel e sem escalonamento de privilégio. Quem
+    # conseguir executar código no container não consegue gravar binário,
+    # instalar ferramenta nem virar root.
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      # Único diretório gravável: cache de imagens otimizadas do Next.
+      - ultratech_next_cache:/app/.next/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
     # 384m (não 256m): a otimização de imagem do Next (sharp) roda no container
     # — o cache em .next/cache/images faz o custo ser só no primeiro acesso.
     mem_limit: 384m
@@ -35,6 +54,9 @@ services:
       start_period: 30s
     networks:
       - npm_default
+
+volumes:
+  ultratech_next_cache:
 
 networks:
   npm_default:
