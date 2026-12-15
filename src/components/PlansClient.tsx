@@ -92,54 +92,54 @@ export default function PlansClient({ onSubscribePlan }: PlansClientProps) {
   return (
     <section
       id="planos"
-      className="py-20 bg-gray-50 dark:bg-gray-900"
+      className="section bg-white dark:bg-gray-900"
       itemScope
       itemType="https://schema.org/Product"
     >
       <div className="max-w-7xl mx-auto px-6">
         {/* Título e Subtítulo */}
-        <Reveal className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white mb-6">
-            Planos de Projetos
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
+        <Reveal className="section-head">
+          <h2 className="section-title dark:text-white">Planos de Projetos</h2>
+          <p className="section-lead dark:text-gray-300">
             Escolha o plano ideal para suas necessidades e acelere seus resultados com projetos de
             qualidade garantida
           </p>
         </Reveal>
 
         {/* Toggle Anual/Mensal */}
-        <div className="flex justify-center mb-12">
+        <div className="flex justify-center mb-8 xl:mb-10">
           <PlanToggle onToggle={handlePlanToggle} />
         </div>
 
         {/* Grid de Planos */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-3 gap-5 xl:gap-6 mb-10 xl:mb-12">
           {plans.map((plan, index) => {
             const priceDisplay = getPriceDisplay(parseFloat(plan.monthlyPrice));
             return (
               <Reveal key={plan.name} delay={index * 100}>
                 <TiltCard className="h-full">
                   <div
-                    className={`h-full bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg relative ${
-                      plan.popular ? "ring-2 ring-yellow-500 md:scale-105 animate-glow-pulse" : ""
+                    className={`h-full bg-white dark:bg-gray-800 rounded-xl p-6 xl:p-8 shadow-lg relative ${
+                      plan.popular
+                        ? "ring-2 ring-yellow-500 md:scale-[1.03] animate-glow-pulse"
+                        : "ring-1 ring-gray-200 dark:ring-gray-700"
                     }`}
                   >
                     {plan.popular && (
                       <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                        <span className="bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-bold">
+                        <span className="bg-yellow-500 text-gray-900 px-4 py-1.5 rounded-full text-sm font-bold">
                           Mais Popular
                         </span>
                       </div>
                     )}
 
-                    <div className="text-center mb-8">
-                      <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
+                    <div className="text-center mb-6">
+                      <h3 className="text-xl xl:text-2xl font-bold text-gray-800 dark:text-white mb-2">
                         {plan.name}
                       </h3>
                       <p className="text-gray-600 dark:text-gray-300 mb-4">{plan.description}</p>
                       <div className="mb-4">
-                        <span className="text-4xl font-bold text-gray-800 dark:text-white">
+                        <span className="text-3xl xl:text-4xl font-bold text-gray-800 dark:text-white">
                           {priceDisplay.price}
                         </span>
                         <span className="text-gray-600 dark:text-gray-300 ml-2">

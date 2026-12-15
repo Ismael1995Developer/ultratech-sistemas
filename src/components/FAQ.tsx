@@ -12,13 +12,13 @@ import Reveal from "./Reveal";
  */
 export default function FAQ() {
   return (
-    <section id="faq" className="py-20 bg-gray-50" aria-labelledby="faq-title">
+    <section id="faq" className="section bg-gray-50" aria-labelledby="faq-title">
       <div className="max-w-4xl mx-auto px-6">
-        <Reveal>
-          <h2 id="faq-title" className="text-3xl md:text-4xl font-bold text-gray-900 text-center">
+        <Reveal className="section-head">
+          <h2 id="faq-title" className="section-title">
             Perguntas Frequentes
           </h2>
-          <p className="mt-4 text-center text-gray-600 max-w-2xl mx-auto">
+          <p className="section-lead">
             Tire suas dúvidas sobre homologação, laudos, planos de assinatura e cursos. Não achou a
             resposta?{" "}
             <a
@@ -33,7 +33,7 @@ export default function FAQ() {
           </p>
         </Reveal>
 
-        <div className="mt-10 space-y-3">
+        <div className="space-y-3">
           {faqData.map((faq, index) => (
             <Reveal key={faq.question} delay={index * 60}>
               <details className="group bg-white rounded-lg border border-gray-200 shadow-sm open:shadow-md transition-shadow">

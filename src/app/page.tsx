@@ -22,7 +22,7 @@ export default function Home() {
 
   return (
     <div className="font-sans">
-      <ClientPageWrapper showHero={true} showPlans={true} showContact={true}>
+      <ClientPageWrapper showHero={true} showPlans={true} showContact={true} afterPlans={<FAQ />}>
         <Benefits />
         <Services />
         <ElectricalServices />
@@ -31,7 +31,6 @@ export default function Home() {
         <About />
         <Courses />
         <Testimonials />
-        <FAQ />
       </ClientPageWrapper>
 
       {/* Analytics e Speed Insights apenas em produção */}

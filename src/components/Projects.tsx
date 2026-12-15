@@ -4,24 +4,24 @@ import TiltCard from "./TiltCard";
 
 export default function Projects() {
   return (
-    <section id="projetos" className="py-20 bg-white text-center">
-      <Reveal>
-        <h2 className="text-3xl font-bold text-gray-800 mb-4">Casos de Sucesso</h2>
-        <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+    <section id="projetos" className="section bg-white text-center">
+      <Reveal className="section-head px-6">
+        <h2 className="section-title">Casos de Sucesso</h2>
+        <p className="section-lead">
           Projetos realizados com excelência técnica e agilidade na homologação.
         </p>
       </Reveal>
 
-      <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+      <div className="grid md:grid-cols-3 gap-5 xl:gap-6 max-w-6xl mx-auto px-6">
         <Reveal>
           <TiltCard className="h-full">
-            <div className="h-full bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div className="h-full bg-gradient-to-br from-blue-50 to-blue-100 p-5 rounded-xl shadow-sm ring-1 ring-black/5 hover:shadow-lg transition-shadow">
               <Image
                 src="/images/industrial.webp"
                 alt="Usina Industrial"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
               />
               <h3 className="font-semibold text-blue-600 text-lg mb-2">Usina Industrial</h3>
               <p className="text-sm text-gray-600 mb-3">
@@ -41,13 +41,13 @@ export default function Projects() {
 
         <Reveal delay={100}>
           <TiltCard className="h-full">
-            <div className="h-full bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div className="h-full bg-gradient-to-br from-orange-50 to-orange-100 p-5 rounded-xl shadow-sm ring-1 ring-black/5 hover:shadow-lg transition-shadow">
               <Image
                 src="/images/comercial.webp"
                 alt="Comercial"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
               />
               <h3 className="font-semibold text-orange-600 text-lg mb-2">Comercial</h3>
               <p className="text-sm text-gray-600 mb-3">
@@ -67,13 +67,13 @@ export default function Projects() {
 
         <Reveal delay={200}>
           <TiltCard className="h-full">
-            <div className="h-full bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div className="h-full bg-gradient-to-br from-green-50 to-green-100 p-5 rounded-xl shadow-sm ring-1 ring-black/5 hover:shadow-lg transition-shadow">
               <Image
                 src="/images/residencial.webp"
                 alt="Residencial"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
               />
               <h3 className="font-semibold text-green-600 text-lg mb-2">Residencial</h3>
               <p className="text-sm text-gray-600 mb-3">
@@ -92,9 +92,9 @@ export default function Projects() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-12 bg-gray-50 p-8 rounded-lg max-w-4xl mx-auto">
+      <Reveal className="mt-8 xl:mt-10 bg-gray-50 p-6 rounded-xl max-w-4xl mx-4 md:mx-auto">
         <h3 className="text-xl font-semibold text-gray-800 mb-4">Nossos Números</h3>
-        <div className="grid md:grid-cols-4 gap-6 text-center">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div>
             <div className="text-3xl font-bold text-blue-600">1500+</div>
             <div className="text-sm text-gray-600">Projetos Homologados</div>

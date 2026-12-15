@@ -4,29 +4,29 @@ export default function Services() {
   return (
     <section
       id="servicos"
-      className="py-20 bg-gray-50"
+      className="section bg-gray-50"
       itemScope
       itemType="https://schema.org/Service"
     >
       <div className="max-w-6xl mx-auto px-6 text-center">
-        <Reveal>
-          <h2 className="text-3xl font-bold text-gray-800 mb-4" itemProp="name">
+        <Reveal className="section-head">
+          <h2 className="section-title" itemProp="name">
             Nossos Serviços
           </h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto" itemProp="description">
+          <p className="section-lead" itemProp="description">
             Soluções técnicas especializadas para diferentes perfis de clientes no setor energético.
           </p>
         </Reveal>
 
         {/* Para Empresas */}
-        <Reveal className="mb-16">
-          <div className="bg-blue-700 text-white p-6 rounded-t-lg">
-            <h3 className="text-2xl font-bold mb-2">🏢 Para Empresas</h3>
+        <Reveal className="mb-8 xl:mb-10">
+          <div className="bg-blue-700 text-white px-6 py-5 rounded-t-xl">
+            <h3 className="text-xl xl:text-2xl font-bold mb-1">🏢 Para Empresas</h3>
             <p className="text-white">Soluções completas para empresas do setor energético</p>
           </div>
-          <div className="bg-white p-8 rounded-b-lg shadow-lg transition-shadow hover:shadow-xl">
-            <div className="grid md:grid-cols-3 gap-8 text-left">
-              <div className="p-6 border-l-4 border-blue-600">
+          <div className="bg-white p-6 xl:p-8 rounded-b-xl shadow-lg transition-shadow hover:shadow-xl">
+            <div className="grid md:grid-cols-3 gap-6 text-left">
+              <div className="py-2 pl-5 pr-2 border-l-4 border-blue-600">
                 <h4 className="font-semibold text-blue-800 text-lg mb-3">
                   Projetos de Usinas Fotovoltaicas
                 </h4>
@@ -37,7 +37,7 @@ export default function Services() {
                   <li>• Homologação ANEEL</li>
                 </ul>
               </div>
-              <div className="p-6 border-l-4 border-orange-500">
+              <div className="py-2 pl-5 pr-2 border-l-4 border-orange-500">
                 <h4 className="font-semibold text-orange-700 text-lg mb-3">
                   Eficiência Energética
                 </h4>
@@ -49,7 +49,7 @@ export default function Services() {
                   <li>• Termografia</li>
                 </ul>
               </div>
-              <div className="p-6 border-l-4 border-green-500">
+              <div className="py-2 pl-5 pr-2 border-l-4 border-green-500">
                 <h4 className="font-semibold text-green-700 text-lg mb-3">Engenharia Elétrica</h4>
                 <ul className="text-gray-600 text-sm space-y-2">
                   <li>• Projetos industriais</li>
@@ -63,13 +63,13 @@ export default function Services() {
 
         {/* Para Instaladores */}
         <Reveal delay={100}>
-          <div className="p-6 rounded-t-lg bg-orange-600 text-white">
-            <h3 className="text-2xl font-bold mb-2">🔧 Para Instaladores</h3>
+          <div className="px-6 py-5 rounded-t-xl bg-orange-600 text-white">
+            <h3 className="text-xl xl:text-2xl font-bold mb-1">🔧 Para Instaladores</h3>
             <p className="text-orange-100">Suporte técnico especializado para profissionais</p>
           </div>
-          <div className="bg-white p-8 rounded-b-lg shadow-lg transition-shadow hover:shadow-xl">
-            <div className="grid md:grid-cols-3 gap-8 text-left">
-              <div className="p-6 border-l-4 border-orange-500">
+          <div className="bg-white p-6 xl:p-8 rounded-b-xl shadow-lg transition-shadow hover:shadow-xl">
+            <div className="grid md:grid-cols-3 gap-6 text-left">
+              <div className="py-2 pl-5 pr-2 border-l-4 border-orange-500">
                 <h4 className="font-semibold text-[hsl(var(--brand-700))] text-lg mb-3">
                   Projetos e ART
                 </h4>
@@ -80,7 +80,7 @@ export default function Services() {
                   <li>• Aprovação CREA</li>
                 </ul>
               </div>
-              <div className="p-6 border-l-4 border-blue-600">
+              <div className="py-2 pl-5 pr-2 border-l-4 border-blue-600">
                 <h4 className="font-semibold text-blue-600 text-lg mb-3">Homologação</h4>
                 <ul className="text-gray-600 text-sm space-y-2">
                   <li>• Processo junto à concessionária</li>
@@ -89,7 +89,7 @@ export default function Services() {
                   <li>• Resolução de pendências</li>
                 </ul>
               </div>
-              <div className="p-6 border-l-4 border-green-500">
+              <div className="py-2 pl-5 pr-2 border-l-4 border-green-500">
                 <h4 className="font-semibold text-green-700 text-lg mb-3">Suporte Técnico</h4>
                 <ul className="text-gray-600 text-sm space-y-2">
                   <li>• Consultoria especializada</li>
