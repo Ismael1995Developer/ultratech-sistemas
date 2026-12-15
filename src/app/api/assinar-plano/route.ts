@@ -7,11 +7,13 @@
  * O segredo compartilhado (LEADFORGE_INTAKE_SECRET) e a URL de destino
  * (LEADFORGE_INTAKE_URL) ficam SÓ no servidor. Sem as duas envs, responde
  * 503 (integração desligada).
+ *
+ * Pagamento: a LeadForge devolve `checkoutUrl` (checkout hospedado dela),
+ * conferido aqui antes de ir ao navegador (https, mesma origem da LeadForge).
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { signCheckoutToken } from "@/lib/pagamentos/checkout-token";
-import { publicBase } from "@/lib/pagamentos/forward-to-leadforge";
+import { publicBase, safeCheckoutUrl } from "@/lib/leadforge/url";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -68,19 +70,17 @@ export async function POST(req: NextRequest) {
 
     lastByIp.set(ip, Date.now());
 
-    // O valor do plano vem do LeadForge (calculado lá), nunca do navegador.
+    // O valor do plano vem da LeadForge (calculado lá) e o pagamento acontece
+    // no checkout dela; aqui o valor só serve para exibir o resumo.
     const clientId = typeof data?.clientId === "string" ? data.clientId : null;
+    const checkoutUrl = safeCheckoutUrl(data?.checkoutUrl, target, "assinar-plano");
     const valorDevido = Number(data?.valorDevido);
-    const checkoutToken =
-      clientId && valorDevido > 0
-        ? signCheckoutToken({ kind: "plano", reference: clientId, amount: valorDevido })
-        : null;
 
     return NextResponse.json({
       ok: true,
       clientId,
-      valorDevido: checkoutToken ? valorDevido : null,
-      checkoutToken,
+      valorDevido: checkoutUrl && valorDevido > 0 ? valorDevido : null,
+      checkoutUrl,
     });
   } catch (err) {
     console.error("[assinar-plano] Falha ao encaminhar:", err);

@@ -9,11 +9,16 @@
  * o navegador fala com esta rota (mesma origem, sem CORS) e ela é quem chama
  * o LeadForge com o header de autenticação.
  *
+ * Pagamento: a LeadForge devolve `checkoutUrl` (checkout hospedado dela). Ele
+ * só vai ao navegador depois de conferido aqui (https, mesma origem da
+ * LeadForge); qualquer outra coisa vira `null` e o site segue para
+ * /obrigado?status=pendente.
+ *
  * Sem as duas envs configuradas, responde 503 (integração desligada).
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { signCheckoutToken } from "@/lib/pagamentos/checkout-token";
+import { safeCheckoutUrl } from "@/lib/leadforge/url";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -88,20 +93,17 @@ export async function POST(req: NextRequest) {
 
     lastByIp.set(ip, Date.now());
 
-    // O valor a cobrar vem do LeadForge (calculado lá), nunca do navegador.
-    // Assinado aqui, ele vira o único valor aceito por /api/pagamentos/criar.
+    // O pagamento acontece no checkout da LeadForge. O valor é calculado lá;
+    // aqui ele só serve para exibir o resumo antes de o navegador sair.
     const projectId = typeof data?.projectId === "string" ? data.projectId : null;
+    const checkoutUrl = safeCheckoutUrl(data?.checkoutUrl, target, "solicitar-projeto");
     const valorDevido = Number(data?.valorDevido);
-    const checkoutToken =
-      projectId && valorDevido > 0
-        ? signCheckoutToken({ kind: "projeto", reference: projectId, amount: valorDevido })
-        : null;
 
     return NextResponse.json({
       ok: true,
       projectId,
-      valorDevido: checkoutToken ? valorDevido : null,
-      checkoutToken,
+      valorDevido: checkoutUrl && valorDevido > 0 ? valorDevido : null,
+      checkoutUrl,
     });
   } catch (err) {
     console.error("[solicitar-projeto] Falha ao encaminhar:", err);

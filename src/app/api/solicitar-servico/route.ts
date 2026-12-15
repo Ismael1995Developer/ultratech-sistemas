@@ -12,7 +12,7 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { publicBase } from "@/lib/pagamentos/forward-to-leadforge";
+import { publicBase } from "@/lib/leadforge/url";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
