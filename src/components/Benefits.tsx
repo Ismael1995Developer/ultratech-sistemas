@@ -38,34 +38,34 @@ const BENEFITS = [
 
 export default function Benefits() {
   return (
-    <section id="beneficios" className="py-20 bg-white text-center">
+    <section id="beneficios" className="section bg-white text-center">
       <div className="max-w-6xl mx-auto px-6">
-        <Reveal>
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">
+        <Reveal className="section-head">
+          <h2 className="section-title">
             Por que Escolher a <span className="text-gradient-brand">Ultratech</span>?
           </h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+          <p className="section-lead">
             Somos especialistas em engenharia para o setor de energia solar e elétrica, oferecendo
             soluções técnicas que aceleram seus projetos e garantem conformidade.
           </p>
         </Reveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6">
           {BENEFITS.map((benefit, index) => (
             <Reveal key={benefit.title} delay={index * 100}>
               <TiltCard className="h-full">
                 <div
-                  className={`h-full ${benefit.cardCls} p-6 rounded-lg shadow hover:shadow-md transition-shadow`}
+                  className={`h-full ${benefit.cardCls} p-6 rounded-xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition-shadow`}
                 >
                   <div
-                    className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${benefit.chipCls} text-3xl shadow-sm`}
+                    className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${benefit.chipCls} text-2xl shadow-sm`}
                   >
                     {benefit.emoji}
                   </div>
                   <h3 className={`font-semibold ${benefit.titleCls} text-lg mb-2`}>
                     {benefit.title}
                   </h3>
-                  <p className="text-gray-600 text-sm">{benefit.text}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{benefit.text}</p>
                 </div>
               </TiltCard>
             </Reveal>

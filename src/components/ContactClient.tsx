@@ -75,23 +75,23 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
   return (
     <>
       {/* Seção de Contato Principal */}
-      <section id="contato" className="py-20 bg-white text-center">
+      <section id="contato" className="section bg-white text-center">
         <div>
-          <Reveal>
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">Entre em Contato</h2>
-            <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+          <Reveal className="section-head px-6">
+            <h2 className="section-title">Entre em Contato</h2>
+            <p className="section-lead">
               Pronto para transformar sua empresa com energia solar? Fale conosco e descubra como
               podemos ajudar
             </p>
           </Reveal>
 
-          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-6">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-5 xl:gap-6 px-6">
             {/* Telefone */}
             <Reveal>
               <TiltCard className="h-full">
-                <div className="flex h-full flex-col items-center p-6 bg-blue-50 rounded-lg">
-                  <Phone className="w-12 h-12 text-blue-600 mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Telefone</h3>
+                <div className="flex h-full flex-col items-center p-6 bg-white ring-1 ring-blue-100 rounded-xl">
+                  <Phone className="w-9 h-9 text-blue-600 mb-3" aria-hidden="true" />
+                  <h3 className="text-lg font-semibold text-gray-800 mb-1">Telefone</h3>
                   <p className="text-gray-600 mb-2">(54) 99149-2210</p>
                   <p className="text-sm text-gray-500">Atendimento de segunda a sexta, 8h às 18h</p>
                 </div>
@@ -101,9 +101,9 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
             {/* E-mail */}
             <Reveal delay={100}>
               <TiltCard className="h-full">
-                <div className="flex h-full flex-col items-center p-6 bg-green-50 rounded-lg">
-                  <Mail className="w-12 h-12 text-green-600 mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">E-mail</h3>
+                <div className="flex h-full flex-col items-center p-6 bg-white ring-1 ring-green-100 rounded-xl">
+                  <Mail className="w-9 h-9 text-green-600 mb-3" aria-hidden="true" />
+                  <h3 className="text-lg font-semibold text-gray-800 mb-1">E-mail</h3>
                   <p className="text-gray-600 mb-2">ultratechsistemas@gmail.com</p>
                   <p className="text-sm text-gray-500">Respondemos em até 24 horas</p>
                 </div>
@@ -113,9 +113,9 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
             {/* Endereço */}
             <Reveal delay={200}>
               <TiltCard className="h-full">
-                <div className="flex h-full flex-col items-center p-6 bg-orange-50 rounded-lg">
-                  <MapPin className="w-12 h-12 text-orange-600 mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Endereço</h3>
+                <div className="flex h-full flex-col items-center p-6 bg-white ring-1 ring-orange-100 rounded-xl">
+                  <MapPin className="w-9 h-9 text-orange-600 mb-3" aria-hidden="true" />
+                  <h3 className="text-lg font-semibold text-gray-800 mb-1">Endereço</h3>
                   <p className="text-gray-600 text-center">
                     Rua Henrique Leonardi, 645
                     <br />
@@ -127,10 +127,10 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
           </div>
 
           {/* CTA Principal */}
-          <div className="mt-12">
+          <div className="mt-8 xl:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-6">
             <button
               onClick={onOpenPricePopup}
-              className="btn-depth bg-orange-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-orange-700 mr-4"
+              className="btn-depth w-full sm:w-auto bg-orange-600 text-white px-7 py-3.5 rounded-lg text-base font-semibold hover:bg-orange-700 cursor-pointer"
             >
               Solicitar Orçamento
             </button>
@@ -138,7 +138,7 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
               href="https://wa.me/5554991492210"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-depth bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 inline-block"
+              className="btn-depth w-full sm:w-auto bg-green-600 text-white px-7 py-3.5 rounded-lg text-base font-semibold hover:bg-green-700 text-center"
             >
               Falar no WhatsApp
             </a>
@@ -147,14 +147,14 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
       </section>
 
       {/* Seção do Formulário */}
-      <section id="formulario" className="py-20 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold text-gray-800">Solicite sua Consultoria</h2>
-        <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+      <section id="formulario" className="section bg-gray-50 text-center px-6">
+        <h2 className="section-title">Solicite sua Consultoria</h2>
+        <p className="section-lead">
           Preencha o formulário e nossa equipe técnica entrará em contato para entender suas
           necessidades.
         </p>
 
-        <div className="mt-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+        <div className="mt-8 xl:mt-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-6 xl:gap-8">
           {/* Formulário B2B / Integradores */}
           <div className="bg-white p-8 rounded-lg shadow-lg">
             <h3 className="text-xl font-semibold text-gray-800 mb-6">

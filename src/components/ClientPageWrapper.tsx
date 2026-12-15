@@ -18,6 +18,9 @@ interface ClientPageWrapperProps {
   showHero?: boolean;
   showPlans?: boolean;
   showContact?: boolean;
+  /** Renderizado logo depois dos planos (ex.: FAQ — as dúvidas são sobre os
+   *  planos, então vêm depois deles, não antes). */
+  afterPlans?: React.ReactNode;
 }
 
 interface PlanSelection {
@@ -31,6 +34,7 @@ export default function ClientPageWrapper({
   showHero = false,
   showPlans = false,
   showContact = false,
+  afterPlans,
 }: ClientPageWrapperProps) {
   const [isPricePopupOpen, setIsPricePopupOpen] = useState(false);
   const [planSelection, setPlanSelection] = useState<PlanSelection | null>(null);
@@ -62,6 +66,7 @@ export default function ClientPageWrapper({
       {showHero && <HeroClient onOpenPricePopup={handleOpenPricePopup} />}
       {children}
       {showPlans && <PlansClient onSubscribePlan={handleSubscribePlan} />}
+      {afterPlans}
       {showContact && <ContactClient onOpenPricePopup={handleOpenPricePopup} />}
       <Footer />
       <DeveloperBanner />

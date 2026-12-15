@@ -5,14 +5,15 @@ import Reveal from "./Reveal";
 
 export default function ElectricalServices() {
   return (
-    <section id="servicos-eletricos" className="py-20 bg-gradient-to-br from-blue-50 to-indigo-100">
+    <section
+      id="servicos-eletricos"
+      className="section bg-gradient-to-br from-blue-50 to-indigo-100"
+    >
       <div className="max-w-7xl mx-auto px-6">
         {/* Título e Subtítulo */}
-        <Reveal className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-            Segurança e Confiabilidade em Instalações Elétricas
-          </h2>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+        <Reveal className="section-head">
+          <h2 className="section-title">Segurança e Confiabilidade em Instalações Elétricas</h2>
+          <p className="section-lead">
             Nosso engenheiro especializado elabora projetos e laudos técnicos que garantem
             conformidade com as normas vigentes (ABNT, NBR, NR-10 e NBR-5419), assegurando
             eficiência, proteção patrimonial e segurança de pessoas.
@@ -20,13 +21,13 @@ export default function ElectricalServices() {
         </Reveal>
 
         {/* Bloco de Introdução */}
-        <Reveal className="bg-white rounded-xl p-8 shadow-lg mb-12 max-w-4xl mx-auto">
+        <Reveal className="bg-white/80 rounded-xl px-6 py-5 shadow-sm ring-1 ring-blue-100 mb-8 xl:mb-10 max-w-4xl mx-auto">
           <div className="text-center">
-            <div className="text-4xl mb-4">⚡</div>
-            <h3 className="text-2xl font-semibold text-blue-800 mb-4">
+            <h3 className="text-lg xl:text-xl font-semibold text-blue-800 mb-2">
+              <span aria-hidden="true">⚡ </span>
               Soluções Completas em Engenharia Elétrica
             </h3>
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-sm xl:text-base text-gray-600 leading-relaxed">
               A Ultratech Sistemas oferece soluções completas em engenharia elétrica, desde o
               projeto até a inspeção, com foco na prevenção de riscos e conformidade normativa.
               Nossos serviços atendem empresas, indústrias e condomínios, garantindo segurança e
@@ -36,12 +37,12 @@ export default function ElectricalServices() {
         </Reveal>
 
         {/* Grid de Serviços */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 xl:gap-6 mb-8 xl:mb-10">
           {/* SPDA */}
           <Reveal>
             <Link
               href="/servicos/spda-aterramento"
-              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-yellow-500 hover:scale-105 group"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-yellow-500 group"
               itemScope
               itemType="https://schema.org/Service"
             >
@@ -50,11 +51,11 @@ export default function ElectricalServices() {
                 alt="SPDA - Sistema de Proteção contra Descargas Atmosféricas"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
                 itemProp="image"
               />
               <h4
-                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-yellow-600 transition-colors"
+                className="text-lg font-semibold leading-snug text-gray-800 mb-2 group-hover:text-yellow-600 transition-colors"
                 itemProp="name"
               >
                 SPDA – Sistema de Proteção contra Descargas Atmosféricas
@@ -77,7 +78,7 @@ export default function ElectricalServices() {
           <Reveal delay={80}>
             <Link
               href="/servicos/projetos-eletricos-industriais"
-              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-blue-500 hover:scale-105 group"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-blue-500 group"
               itemScope
               itemType="https://schema.org/Service"
             >
@@ -86,11 +87,11 @@ export default function ElectricalServices() {
                 alt="Projetos de Instalações Elétricas"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
                 itemProp="image"
               />
               <h4
-                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-blue-600 transition-colors"
+                className="text-lg font-semibold leading-snug text-gray-800 mb-2 group-hover:text-blue-600 transition-colors"
                 itemProp="name"
               >
                 Projetos de Instalações Elétricas
@@ -113,7 +114,7 @@ export default function ElectricalServices() {
           <Reveal delay={160}>
             <Link
               href="/servicos/aterramento"
-              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500 hover:scale-105 group"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-green-500 group"
               itemScope
               itemType="https://schema.org/Service"
             >
@@ -122,11 +123,11 @@ export default function ElectricalServices() {
                 alt="Aterramento e DPS"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
                 itemProp="image"
               />
               <h4
-                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-green-600 transition-colors"
+                className="text-lg font-semibold leading-snug text-gray-800 mb-2 group-hover:text-green-600 transition-colors"
                 itemProp="name"
               >
                 Aterramento e DPS
@@ -149,7 +150,7 @@ export default function ElectricalServices() {
           <Reveal>
             <Link
               href="/servicos/projetos-fotovoltaicos"
-              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-purple-500 hover:scale-105 group"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-purple-500 group"
               itemScope
               itemType="https://schema.org/Service"
             >
@@ -158,11 +159,11 @@ export default function ElectricalServices() {
                 alt="Projetos Fotovoltaicos"
                 width={874}
                 height={534}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
                 itemProp="image"
               />
               <h4
-                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-purple-600 transition-colors"
+                className="text-lg font-semibold leading-snug text-gray-800 mb-2 group-hover:text-purple-600 transition-colors"
                 itemProp="name"
               >
                 Projetos Fotovoltaicos
@@ -184,7 +185,7 @@ export default function ElectricalServices() {
           <Reveal delay={80}>
             <Link
               href="/servicos/termografia-eletrica"
-              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-red-500 hover:scale-105 group"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-red-500 group"
               itemScope
               itemType="https://schema.org/Service"
             >
@@ -193,11 +194,11 @@ export default function ElectricalServices() {
                 alt="Termografia Elétrica"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
                 itemProp="image"
               />
               <h4
-                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-red-600 transition-colors"
+                className="text-lg font-semibold leading-snug text-gray-800 mb-2 group-hover:text-red-600 transition-colors"
                 itemProp="name"
               >
                 Termografia Elétrica
@@ -220,7 +221,7 @@ export default function ElectricalServices() {
           <Reveal delay={160}>
             <Link
               href="/servicos/laudos-engenharia-eletrica"
-              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-indigo-500 hover:scale-105 group"
+              className="block h-full bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-l-4 border-indigo-500 group"
               itemScope
               itemType="https://schema.org/Service"
             >
@@ -229,11 +230,11 @@ export default function ElectricalServices() {
                 alt="Laudos de Engenharia Elétrica em Geral"
                 width={400}
                 height={192}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 xl:h-44 object-cover rounded-lg mb-4"
                 itemProp="image"
               />
               <h4
-                className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-indigo-600 transition-colors"
+                className="text-lg font-semibold leading-snug text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors"
                 itemProp="name"
               >
                 Laudos de Engenharia Elétrica em Geral
@@ -254,24 +255,24 @@ export default function ElectricalServices() {
         </div>
 
         {/* Estatísticas */}
-        <Reveal className="bg-white rounded-xl p-8 shadow-lg mb-12">
-          <h3 className="text-2xl font-bold text-center text-gray-800 mb-8">
+        <Reveal className="bg-white rounded-xl p-6 xl:p-8 shadow-lg mb-8 xl:mb-10">
+          <h3 className="text-xl font-bold text-center text-gray-800 mb-4">
             Nossa Experiência em Números
           </h3>
-          <div className="grid md:grid-cols-4 gap-6 text-center">
-            <div className="p-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div className="p-3">
               <div className="text-3xl font-bold text-blue-600 mb-2">500+</div>
               <div className="text-sm text-gray-600">Laudos Elétricos Emitidos</div>
             </div>
-            <div className="p-4">
+            <div className="p-3">
               <div className="text-3xl font-bold text-green-600 mb-2">100%</div>
               <div className="text-sm text-gray-600">Conformidade Normativa</div>
             </div>
-            <div className="p-4">
+            <div className="p-3">
               <div className="text-3xl font-bold text-orange-600 mb-2">48h</div>
               <div className="text-sm text-gray-600">Prazo de Entrega</div>
             </div>
-            <div className="p-4">
+            <div className="p-3">
               <div className="text-3xl font-bold text-purple-600 mb-2">5+</div>
               <div className="text-sm text-gray-600">Anos de Experiência</div>
             </div>
@@ -280,9 +281,11 @@ export default function ElectricalServices() {
 
         {/* CTA */}
         <Reveal className="text-center">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl p-8 text-white">
-            <h3 className="text-2xl font-bold mb-4">Precisa de Laudos ou Projetos Elétricos?</h3>
-            <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl p-6 xl:p-8 text-white">
+            <h3 className="text-xl xl:text-2xl font-bold mb-3">
+              Precisa de Laudos ou Projetos Elétricos?
+            </h3>
+            <p className="text-blue-100 mb-5 max-w-2xl mx-auto">
               Nossa equipe de engenheiros especializados está pronta para atender suas necessidades
               com agilidade, qualidade e conformidade total com as normas vigentes.
             </p>

@@ -36,8 +36,10 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
     };
   }, [slides.length]);
 
+  // min-h em svh (não h-screen fixo): em notebook baixo o conteúdo nunca fica
+  // espremido/cortado, e no celular a barra do navegador não come o rodapé.
   return (
-    <section className="relative h-screen w-full overflow-hidden" id="hero">
+    <section className="relative flex min-h-[100svh] w-full overflow-hidden" id="hero">
       {slides.map((slide, index) => {
         if (index > 0 && !restLoaded) return null;
         return (
@@ -63,13 +65,15 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
         );
       })}
 
-      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
-        <h1 className="text-4xl md:text-6xl font-bold text-white max-w-4xl leading-tight">
+      {/* pt compensa o header fixo; o título para em 52px (antes 60px em 4
+          linhas num 1366×768, empurrando CTA e selos pra fora da dobra). */}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-6 pt-24 pb-20 text-center">
+        <h1 className="max-w-5xl text-[2rem] leading-[1.15] font-bold tracking-tight text-balance text-white sm:text-4xl lg:text-[2.75rem] xl:text-5xl 2xl:text-[3.5rem]">
           Engenharia especializada em projetos de{" "}
           <span className="text-gradient-brand">energia solar e elétrica</span> para integradores e
           empresas do setor
         </h1>
-        <p className="mt-6 text-lg md:text-xl text-gray-200 max-w-3xl leading-relaxed">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-gray-200 lg:text-lg">
           Consultoria técnica, ART, homologação junto às concessionárias e soluções sob medida para
           aumentar a eficiência e a segurança dos seus projetos.
         </p>
@@ -77,11 +81,11 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
         {/* Hierarquia de CTA: ação primária (planos/preços) + canal direto
             (WhatsApp) — antes eram dois botões iguais abrindo o mesmo popup,
             sem diferenciação de intenção. */}
-        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
           <button
             onClick={onOpenPricePopup}
-            className="btn-depth bg-orange-600 text-white px-8 py-4 rounded-lg
-             hover:bg-orange-700 font-bold text-lg
+            className="btn-depth bg-orange-600 text-white px-7 py-3.5 rounded-lg
+             hover:bg-orange-700 font-bold text-base lg:text-lg
              focus-visible:outline-none focus-visible:ring-2
              focus-visible:ring-orange-500 focus-visible:ring-offset-2 cursor-pointer"
           >
@@ -91,8 +95,8 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-depth inline-flex items-center justify-center gap-2 border-2 border-white/70 text-white px-8 py-4 rounded-lg
-              hover:bg-white/10 font-semibold text-lg
+            className="btn-depth inline-flex items-center justify-center gap-2 border-2 border-white/70 text-white px-7 py-3.5 rounded-lg
+              hover:bg-white/10 font-semibold text-base lg:text-lg
               focus-visible:outline-none focus-visible:ring-2
               focus-visible:ring-white focus-visible:ring-offset-2"
           >
@@ -102,23 +106,26 @@ export default function HeroClient({ onOpenPricePopup }: HeroClientProps) {
         </div>
 
         {/* Indicadores de confiança — pills glassmorphism */}
-        <div className="mt-12 flex flex-wrap justify-center gap-3 text-sm text-gray-100">
+        <ul className="mt-8 flex flex-wrap justify-center gap-2 text-xs text-gray-100 sm:gap-3 sm:text-sm lg:mt-10">
           {TRUST_BADGES.map((badge) => (
-            <div key={badge} className="glass flex items-center gap-2 rounded-full px-4 py-2">
+            <li
+              key={badge}
+              className="glass flex items-center gap-2 rounded-full px-3 py-1.5 sm:px-4 sm:py-2"
+            >
               <CheckCircle className="w-4 h-4 text-green-400" aria-hidden="true" />
               <span>{badge}</span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       {/* Indicador de scroll — convite sutil pra rolar (só desktop). */}
       <a
         href="#beneficios"
         aria-label="Rolar para a próxima seção"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 text-white/70 hover:text-white md:block"
+        className="absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 text-white/70 hover:text-white md:block"
       >
-        <ChevronDown className="animate-float-bounce h-8 w-8" aria-hidden="true" />
+        <ChevronDown className="animate-float-bounce h-7 w-7" aria-hidden="true" />
       </a>
     </section>
   );
