@@ -1,0 +1,17 @@
+# Nunca enviar ao contexto de build do Docker: segredos, histórico e artefatos locais.
+.env
+.env.*
+!env.example
+.git
+.github
+node_modules
+.next
+dist
+out
+coverage
+*.pem
+*.key
+npm-debug.log*
+.mcp.json
+.vscode
+.idea

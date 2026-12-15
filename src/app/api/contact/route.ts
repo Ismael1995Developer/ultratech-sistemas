@@ -1,27 +1,57 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// Rate limit simples por IP (mesmo padrão de /api/solicitar-servico).
+const lastByIp = new Map<string, number>();
+const RATE_MS = 20_000;
+
+function clientIp(req: NextRequest): string {
+  const fwd = req.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0].trim();
+  return req.headers.get("x-real-ip") ?? "unknown";
+}
+
+// Todo campo vindo do formulário vai para o HTML do e-mail: escapa para que
+// ninguém injete link, imagem ou HTML de phishing na caixa da Ultratech.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Aceita só texto, com tamanho máximo; qualquer outro tipo vira vazio.
+function field(value: unknown, max = 200): string {
+  return typeof value === "string" ? escapeHtml(value.trim().slice(0, max)) : "";
+}
+
 export async function POST(request: NextRequest) {
   try {
-    console.log("📧 API de contato chamada");
-    const body = await request.json();
-    console.log("📧 Dados recebidos:", { empresa: body.empresa, email: body.email });
-    const {
-      empresa,
-      telefone,
-      responsavel,
-      cargo,
-      email,
-      cpfCnpj,
-      cidade,
-      estado,
-      tipoCliente,
-      tipoServico,
-      potencia,
-      concessionaria,
-      descricaoProjeto,
-      lgpd,
-    } = body;
+    const ip = clientIp(request);
+    if (Date.now() - (lastByIp.get(ip) ?? 0) < RATE_MS) {
+      return NextResponse.json(
+        { error: "Aguarde alguns segundos antes de enviar de novo." },
+        { status: 429 }
+      );
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const empresa = field(body.empresa);
+    const telefone = field(body.telefone, 30);
+    const responsavel = field(body.responsavel);
+    const cargo = field(body.cargo);
+    const email = typeof body.email === "string" ? body.email.trim().slice(0, 160) : "";
+    const cpfCnpj = field(body.cpfCnpj, 30);
+    const cidade = field(body.cidade);
+    const estado = field(body.estado, 40);
+    const tipoCliente = field(body.tipoCliente);
+    const tipoServico = field(body.tipoServico);
+    const potencia = field(body.potencia, 30);
+    const concessionaria = field(body.concessionaria);
+    const descricaoProjeto = field(body.descricaoProjeto, 5000);
+    const lgpd = body.lgpd === true || body.lgpd === "true";
 
     // Validação básica dos campos obrigatórios
     if (
@@ -98,7 +128,7 @@ export async function POST(request: NextRequest) {
             </tr>
             <tr>
               <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Email:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${email}</td>
+              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${escapeHtml(email)}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">CPF/CNPJ:</td>
@@ -165,7 +195,10 @@ export async function POST(request: NextRequest) {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: "ultratechsistemas@gmail.com",
-      subject: `Nova Solicitação de Consultoria - ${empresa}`,
+      // Assunto é texto puro (não HTML): usa o valor original, sem quebra de linha.
+      subject: `Nova Solicitação de Consultoria - ${String(body.empresa)
+        .replace(/[\r\n]+/g, " ")
+        .slice(0, 200)}`,
       html: emailTemplate,
       replyTo: email, // Permite responder diretamente para o cliente
     };
@@ -173,6 +206,7 @@ export async function POST(request: NextRequest) {
     // Envio do email
     console.log("📧 Enviando email...");
     await transporter.sendMail(mailOptions);
+    lastByIp.set(ip, Date.now());
     console.log("✅ Email enviado com sucesso!");
 
     return NextResponse.json(
