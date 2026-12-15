@@ -54,6 +54,10 @@ export default function PlanSubscriptionPopup({
   const [step, setStep] = useState<"form" | "payment">("form");
   const [error, setError] = useState<string | null>(null);
   const [clientId, setClientId] = useState<string | null>(null);
+  // Valor e token vêm do servidor (calculados no LeadForge); `amount` é só a
+  // estimativa exibida antes do envio.
+  const [valorDevido, setValorDevido] = useState<number | null>(null);
+  const [checkoutToken, setCheckoutToken] = useState<string | null>(null);
   const [payerEmail, setPayerEmail] = useState<string>("");
   const [paymentResult, setPaymentResult] = useState<CheckoutResult | null>(null);
   const [cepSearching, setCepSearching] = useState(false);
@@ -91,6 +95,8 @@ export default function PlanSubscriptionPopup({
     setStep("form");
     setError(null);
     setClientId(null);
+    setValorDevido(null);
+    setCheckoutToken(null);
     setPayerEmail("");
     setPaymentResult(null);
     onClose();
@@ -127,8 +133,10 @@ export default function PlanSubscriptionPopup({
         throw new Error(json?.error || "Não foi possível enviar a assinatura.");
       }
       setPayerEmail(String(fd.get("email") || ""));
-      if (json?.clientId) {
+      if (json?.clientId && json?.checkoutToken && Number(json?.valorDevido) > 0) {
         setClientId(json.clientId);
+        setValorDevido(Number(json.valorDevido));
+        setCheckoutToken(json.checkoutToken);
         setStep("payment");
       } else {
         goToObrigado("pendente");
@@ -173,7 +181,7 @@ export default function PlanSubscriptionPopup({
           </button>
         </div>
 
-        {step === "payment" && clientId ? (
+        {step === "payment" && clientId && checkoutToken ? (
           <div className="p-6 space-y-5">
             <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
               <p className="text-sm text-gray-700">
@@ -183,7 +191,9 @@ export default function PlanSubscriptionPopup({
                 <span className="text-sm text-gray-600">
                   Plano {plan} ({cycle === "anual" ? "anual" : "mensal"})
                 </span>
-                <span className="text-xl font-bold text-orange-700">{brl.format(amount)}</span>
+                <span className="text-xl font-bold text-orange-700">
+                  {brl.format(valorDevido ?? 0)}
+                </span>
               </div>
             </div>
 
@@ -203,10 +213,9 @@ export default function PlanSubscriptionPopup({
               />
             ) : (
               <CheckoutBrick
-                amount={amount}
+                amount={valorDevido ?? 0}
                 description={`Assinatura Plano ${plan} (${cycle})`}
-                reference={clientId}
-                kind="plano"
+                checkoutToken={checkoutToken}
                 payerEmail={payerEmail}
                 onResult={(r) => {
                   if (r.threeDs?.url) {

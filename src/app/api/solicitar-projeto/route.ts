@@ -13,6 +13,7 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
+import { signCheckoutToken } from "@/lib/pagamentos/checkout-token";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -86,7 +87,22 @@ export async function POST(req: NextRequest) {
     }
 
     lastByIp.set(ip, Date.now());
-    return NextResponse.json({ ok: true, projectId: data?.projectId });
+
+    // O valor a cobrar vem do LeadForge (calculado lá), nunca do navegador.
+    // Assinado aqui, ele vira o único valor aceito por /api/pagamentos/criar.
+    const projectId = typeof data?.projectId === "string" ? data.projectId : null;
+    const valorDevido = Number(data?.valorDevido);
+    const checkoutToken =
+      projectId && valorDevido > 0
+        ? signCheckoutToken({ kind: "projeto", reference: projectId, amount: valorDevido })
+        : null;
+
+    return NextResponse.json({
+      ok: true,
+      projectId,
+      valorDevido: checkoutToken ? valorDevido : null,
+      checkoutToken,
+    });
   } catch (err) {
     console.error("[solicitar-projeto] Falha ao encaminhar:", err);
     return NextResponse.json(

@@ -6,7 +6,7 @@
  * navegador com a public key e envia pro backend (/api/pagamentos/criar), que
  * cria o pagamento de fato. Chama onResult com o status normalizado.
  *
- * Props: amount (R$), description, reference?, payerEmail?, space?, onResult.
+ * Props: amount (R$, só exibição), description, checkoutToken (valor assinado pelo servidor), payerEmail?, onResult.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -33,14 +33,14 @@ export interface CheckoutResult {
 }
 
 interface CheckoutBrickProps {
+  /** Só para exibir/inicializar o Brick: quem decide o valor cobrado é o
+   *  servidor, pelo `checkoutToken`. */
   amount: number;
   description: string;
-  reference?: string;
+  /** Token assinado pelo servidor com valor, referência e tipo do pagamento
+   *  (Feature-069.3). Devolvido por /api/solicitar-projeto e /api/assinar-plano. */
+  checkoutToken: string;
   payerEmail?: string;
-  space?: string;
-  /** Qual fluxo originou o pagamento — decide pra qual endpoint do LeadForge
-   *  o backend repassa o resultado depois. Default "projeto". */
-  kind?: "projeto" | "plano";
   onResult?: (result: CheckoutResult) => void;
 }
 
@@ -85,18 +85,16 @@ const PAYMENT_TYPE_MAP: Record<string, string> = {
 export function CheckoutBrick({
   amount,
   description,
-  reference,
+  checkoutToken,
   payerEmail,
-  space,
-  kind,
   onResult,
 }: CheckoutBrickProps) {
   const [ready, setReady] = useState(false);
   const [brickError, setBrickError] = useState(false);
   const [brickKey, setBrickKey] = useState(0);
   // Mantém os props atuais acessíveis dentro do onSubmit sem recriar o Brick.
-  const ctx = useRef({ amount, description, reference, space, kind });
-  ctx.current = { amount, description, reference, space, kind };
+  const ctx = useRef({ amount, description, checkoutToken });
+  ctx.current = { amount, description, checkoutToken };
 
   useEffect(() => {
     if (!mpInitialized && PUBLIC_KEY) {
@@ -130,11 +128,8 @@ export function CheckoutBrick({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          amount: ctx.current.amount,
+          checkoutToken: ctx.current.checkoutToken,
           description: ctx.current.description,
-          reference: ctx.current.reference,
-          space: ctx.current.space,
-          kind: ctx.current.kind,
           token: formData.token,
           paymentMethodId: formData.payment_method_id,
           paymentType: PAYMENT_TYPE_MAP[paymentType] ?? paymentType,
