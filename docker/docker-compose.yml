@@ -8,12 +8,12 @@
 # um arquivo lá (versão antiga com `build: context: .`), SUBSTITUA o arquivo
 # inteiro por este (não anexe, pra não duplicar chaves YAML).
 #
-# IMPORTANTE: confira o mapeamento de porta do host (3002 aqui é um palpite —
-# outros projetos na mesma VPS já usam 3000 e 4003; escolha uma livre).
-#
-# SEGURANÇA: se o Nginx Proxy Manager alcança o container pela rede
-# `npm_default` (destino `ultratechsistemas:3000`), REMOVA o bloco `ports`:
-# publicar a porta expõe o Next direto na internet, sem passar pelo proxy.
+# SEM PORTA PUBLICADA NO HOST (endurecimento pós-incidente 2026-12): o Nginx
+# Proxy Manager alcança o container pela rede Docker `npm_default`. No proxy
+# host do NPM, o destino é `http://ultratechsistemas:3000` (nome do container),
+# não `IP-da-VPS:3002`. Publicar a porta deixava o Next acessível direto pela
+# internet, sem passar pelo proxy (e sem o IP real nos logs/rate limit).
+# Para depurar na própria VPS: `docker exec ultratechsistemas wget -qO- http://127.0.0.1:3000`.
 
 services:
   website:
@@ -22,8 +22,6 @@ services:
     restart: unless-stopped
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
-    ports:
-      - "3002:3000"
     env_file:
       - .env
     # Endurecimento pós-incidente 2026-12: sistema de arquivos somente leitura,
