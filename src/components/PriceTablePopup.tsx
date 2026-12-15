@@ -195,7 +195,7 @@ export default function PriceTablePopup({ isOpen, onClose }: PriceTablePopupProp
     <>
       {/* Overlay escuro */}
       <div
-        className="fixed inset-0 bg-black bg-opacity-50 z-50 transition-opacity duration-300"
+        className="fixed inset-0 bg-black/50 z-50 transition-opacity duration-300"
         onClick={onClose}
         onKeyDown={(e) => e.key === "Escape" && onClose()}
         role="button"
