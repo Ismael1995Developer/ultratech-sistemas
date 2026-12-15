@@ -1,9 +1,33 @@
+/**
+ * POST /api/contact — formulário de contato da home (seção #contato).
+ *
+ * Repassa servidor a servidor para a LeadForge (`/api/public/contato-ultratech`),
+ * que grava o contato no espaço Ultratech e avisa a equipe e o cliente por
+ * e-mail. Mesmo padrão das outras integrações do site: o segredo compartilhado
+ * (LEADFORGE_INTAKE_SECRET) e a URL (LEADFORGE_INTAKE_URL) ficam SÓ no
+ * servidor; nunca vão para o navegador, para os logs nem para a resposta.
+ *
+ * Sem as duas envs configuradas, responde 503 (integração desligada).
+ */
+
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { publicBase } from "@/lib/leadforge/url";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 // Rate limit simples por IP (mesmo padrão de /api/solicitar-servico).
 const lastByIp = new Map<string, number>();
 const RATE_MS = 20_000;
+const TIMEOUT_MS = 10_000;
+
+const MSG_SUCESSO = "Solicitação enviada com sucesso! Nossa equipe entrará em contato em breve.";
+const MSG_INDISPONIVEL = "Formulário indisponível no momento. Fale conosco pelo WhatsApp.";
+const MSG_FALHA =
+  "Não foi possível enviar agora. Tente novamente em instantes ou fale conosco pelo WhatsApp.";
+const MSG_AGUARDE = "Aguarde alguns segundos antes de enviar de novo.";
+const MSG_OBRIGATORIOS = "Todos os campos obrigatórios devem ser preenchidos";
 
 function clientIp(req: NextRequest): string {
   const fwd = req.headers.get("x-forwarded-for");
@@ -11,216 +35,105 @@ function clientIp(req: NextRequest): string {
   return req.headers.get("x-real-ip") ?? "unknown";
 }
 
-// Todo campo vindo do formulário vai para o HTML do e-mail: escapa para que
-// ninguém injete link, imagem ou HTML de phishing na caixa da Ultratech.
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-// Aceita só texto, com tamanho máximo; qualquer outro tipo vira vazio.
-function field(value: unknown, max = 200): string {
-  return typeof value === "string" ? escapeHtml(value.trim().slice(0, max)) : "";
+/**
+ * Texto puro, aparado e com teto de tamanho (o escape de HTML agora é
+ * responsabilidade de quem monta o e-mail, na LeadForge). Campos de uma linha
+ * têm as quebras trocadas por espaço. Qualquer outro tipo vira vazio.
+ */
+function field(value: unknown, max = 200, multiline = false): string {
+  if (typeof value !== "string") return "";
+  const text = multiline ? value : value.replace(/[\r\n]+/g, " ");
+  return text.trim().slice(0, max);
 }
 
 export async function POST(request: NextRequest) {
+  const target = process.env.LEADFORGE_INTAKE_URL;
+  const secret = process.env.LEADFORGE_INTAKE_SECRET;
+  if (!target || !secret) {
+    return NextResponse.json({ error: MSG_INDISPONIVEL }, { status: 503 });
+  }
+
+  const ip = clientIp(request);
+  if (Date.now() - (lastByIp.get(ip) ?? 0) < RATE_MS) {
+    return NextResponse.json({ error: MSG_AGUARDE }, { status: 429 });
+  }
+
+  const body = await request.json().catch(() => ({}));
+  const payload = {
+    empresa: field(body.empresa),
+    responsavel: field(body.responsavel),
+    cargo: field(body.cargo),
+    telefone: field(body.telefone, 30),
+    email: field(body.email, 160),
+    cpfCnpj: field(body.cpfCnpj, 30),
+    cidade: field(body.cidade),
+    estado: field(body.estado, 40),
+    tipoCliente: field(body.tipoCliente),
+    tipoServico: field(body.tipoServico),
+    potencia: field(body.potencia, 30),
+    concessionaria: field(body.concessionaria),
+    descricaoProjeto: field(body.descricaoProjeto, 5000, true),
+    lgpd: body.lgpd === true,
+    // Honeypot anti-bot (campo escondido): a LeadForge descarta se vier preenchido.
+    website: field(body.website),
+  };
+
+  const obrigatorios = [
+    payload.empresa,
+    payload.responsavel,
+    payload.cargo,
+    payload.telefone,
+    payload.email,
+    payload.cpfCnpj,
+    payload.cidade,
+    payload.estado,
+    payload.tipoCliente,
+    payload.tipoServico,
+    payload.descricaoProjeto,
+  ];
+  if (obrigatorios.some((v) => !v) || payload.lgpd !== true) {
+    return NextResponse.json({ error: MSG_OBRIGATORIOS }, { status: 400 });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+    return NextResponse.json({ error: "Email inválido" }, { status: 400 });
+  }
+
+  // Identificador técnico para cruzar o log com a LeadForge (sem dado pessoal).
+  const requestId = randomUUID();
   try {
-    const ip = clientIp(request);
-    if (Date.now() - (lastByIp.get(ip) ?? 0) < RATE_MS) {
-      return NextResponse.json(
-        { error: "Aguarde alguns segundos antes de enviar de novo." },
-        { status: 429 }
-      );
-    }
-
-    const body = await request.json().catch(() => ({}));
-    const empresa = field(body.empresa);
-    const telefone = field(body.telefone, 30);
-    const responsavel = field(body.responsavel);
-    const cargo = field(body.cargo);
-    const email = typeof body.email === "string" ? body.email.trim().slice(0, 160) : "";
-    const cpfCnpj = field(body.cpfCnpj, 30);
-    const cidade = field(body.cidade);
-    const estado = field(body.estado, 40);
-    const tipoCliente = field(body.tipoCliente);
-    const tipoServico = field(body.tipoServico);
-    const potencia = field(body.potencia, 30);
-    const concessionaria = field(body.concessionaria);
-    const descricaoProjeto = field(body.descricaoProjeto, 5000);
-    const lgpd = body.lgpd === true || body.lgpd === "true";
-
-    // Validação básica dos campos obrigatórios
-    if (
-      !empresa ||
-      !telefone ||
-      !responsavel ||
-      !cargo ||
-      !email ||
-      !cpfCnpj ||
-      !cidade ||
-      !estado ||
-      !tipoCliente ||
-      !tipoServico ||
-      !descricaoProjeto ||
-      !lgpd
-    ) {
-      return NextResponse.json(
-        { error: "Todos os campos obrigatórios devem ser preenchidos" },
-        { status: 400 }
-      );
-    }
-
-    // Validação de email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json({ error: "Email inválido" }, { status: 400 });
-    }
-
-    // Verificar se as variáveis de ambiente estão configuradas
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-      console.error("❌ Variáveis de ambiente não configuradas");
-      return NextResponse.json(
-        { error: "Configuração de email não encontrada. Entre em contato com o administrador." },
-        { status: 500 }
-      );
-    }
-
-    console.log("📧 Configurando transporter do Nodemailer");
-    // Configuração do transporter do Nodemailer
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER, // ultratechsistemas@gmail.com
-        pass: process.env.EMAIL_PASS, // Senha de app do Gmail
+    const res = await fetch(`${publicBase(target)}/contato-ultratech`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-intake-secret": secret,
+        "x-request-id": requestId,
       },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
 
-    // Template do email
-    const emailTemplate = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: linear-gradient(135deg, #1e40af, #f97316); color: white; padding: 20px; text-align: center;">
-          <h1 style="margin: 0; font-size: 24px;">Nova Solicitação de Consultoria</h1>
-          <p style="margin: 10px 0 0 0; opacity: 0.9;">Ultratech Sistemas</p>
-        </div>
-        
-        <div style="padding: 30px; background: #f8fafc;">
-          <h2 style="color: #1e40af; margin-top: 0;">Informações da Empresa</h2>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold; width: 30%;">Empresa/Integrador:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${empresa}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Responsável:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${responsavel}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Cargo:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${cargo}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Telefone:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${telefone}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Email:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${escapeHtml(email)}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">CPF/CNPJ:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${cpfCnpj}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Localização:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${cidade} - ${estado}</td>
-            </tr>
-          </table>
+    if (res.ok) {
+      lastByIp.set(ip, Date.now());
+      return NextResponse.json({ success: true, message: MSG_SUCESSO }, { status: 200 });
+    }
 
-          <h2 style="color: #1e40af;">Informações do Projeto</h2>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold; width: 30%;">Tipo de Cliente:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${tipoCliente}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Serviço Necessário:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${tipoServico}</td>
-            </tr>
-            ${
-              potencia
-                ? `
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Potência Estimada:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${potencia} kWp</td>
-            </tr>
-            `
-                : ""
-            }
-            ${
-              concessionaria
-                ? `
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Concessionária:</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${concessionaria}</td>
-            </tr>
-            `
-                : ""
-            }
-          </table>
-
-          <h2 style="color: #1e40af;">Descrição do Projeto</h2>
-          <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #f97316;">
-            <p style="margin: 0; line-height: 1.6;">${descricaoProjeto}</p>
-          </div>
-
-          <div style="margin-top: 30px; padding: 15px; background: #dcfce7; border-radius: 8px; border-left: 4px solid #22c55e;">
-            <p style="margin: 0; color: #166534; font-weight: bold;">
-              ✅ Cliente autorizou o uso dos dados conforme LGPD
-            </p>
-          </div>
-
-          <div style="margin-top: 20px; text-align: center; color: #64748b; font-size: 14px;">
-            <p>Este email foi enviado automaticamente através do formulário de contato do site Ultratech Sistemas.</p>
-            <p>Data: ${new Date().toLocaleString("pt-BR")}</p>
-          </div>
-        </div>
-      </div>
-    `;
-
-    // Configuração do email
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: "ultratechsistemas@gmail.com",
-      // Assunto é texto puro (não HTML): usa o valor original, sem quebra de linha.
-      subject: `Nova Solicitação de Consultoria - ${String(body.empresa)
-        .replace(/[\r\n]+/g, " ")
-        .slice(0, 200)}`,
-      html: emailTemplate,
-      replyTo: email, // Permite responder diretamente para o cliente
-    };
-
-    // Envio do email
-    console.log("📧 Enviando email...");
-    await transporter.sendMail(mailOptions);
-    lastByIp.set(ip, Date.now());
-    console.log("✅ Email enviado com sucesso!");
-
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Solicitação enviada com sucesso! Nossa equipe entrará em contato em breve.",
-      },
-      { status: 200 }
-    );
-  } catch (error) {
-    console.error("Erro ao enviar email:", error);
-    return NextResponse.json(
-      { error: "Erro interno do servidor. Tente novamente mais tarde." },
-      { status: 500 }
-    );
+    console.error(`[contact] LeadForge respondeu ${res.status} (req ${requestId})`);
+    if (res.status === 429) {
+      return NextResponse.json({ error: MSG_AGUARDE }, { status: 429 });
+    }
+    if (res.status === 400) {
+      const data = await res.json().catch(() => ({}));
+      const message =
+        typeof data?.error === "string" && data.error
+          ? `${data.error} Confira os campos e tente de novo.`
+          : "Dados inválidos. Confira os campos e tente de novo.";
+      return NextResponse.json({ error: message }, { status: 400 });
+    }
+    return NextResponse.json({ error: MSG_FALHA }, { status: 502 });
+  } catch (err) {
+    // Timeout ou falha de rede. Só o tipo do erro vai para o log.
+    const kind = err instanceof Error ? err.name : "erro";
+    console.error(`[contact] Falha ao falar com a LeadForge: ${kind} (req ${requestId})`);
+    return NextResponse.json({ error: MSG_FALHA }, { status: 502 });
   }
 }
