@@ -1,4 +1,4 @@
-# Dockerfile (Next.js `output: "standalone"`) — deploy pull-based via Watchtower.
+# Dockerfile (Next.js `output: "standalone"`) — deploy manual e por digest (docker/docker-compose.yml).
 #
 # Endurecido após o incidente de 2026-12 (RCE no Next/React Server Components):
 # - Node 24 LTS (o Node 20 saiu de suporte em 2026-04 e não recebe mais patches);

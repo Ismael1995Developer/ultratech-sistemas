@@ -1,27 +1,31 @@
-# docker-compose de PRODUÇÃO (VPS). Deploy pull-based: o CI publica a imagem
-# :latest no Docker Hub e o Watchtower recria o container em ~2 min (a
-# Hostinger bloqueia SSH de entrada — nada de deploy por SSH). Ver
-# Skills/Projetos/DEPLOY-CICD.md.
+# docker-compose de PRODUÇÃO (VPS). Deploy MANUAL e POR DIGEST: o CD publica a
+# imagem com a tag do commit e mostra o digest no resumo do job; quem faz o
+# deploy define ULTRATECH_IMAGE e recria o container. Sem tag móvel e sem
+# atualização automática (rótulo do Watchtower removido): nada troca o
+# container sozinho.
 #
-# Este arquivo é a referência versionada do que deve existir em
-# /opt/projects/.../ultratech-sistemas/docker-compose.yml na VPS. Se já existir
-# um arquivo lá (versão antiga com `build: context: .`), SUBSTITUA o arquivo
-# inteiro por este (não anexe, pra não duplicar chaves YAML).
+#   ULTRATECH_IMAGE=ismaelcodedev/ultratechsistemas:<sha>@sha256:<digest>
+#
+# A variável é obrigatória (o compose recusa subir sem ela). Ela vem do .env
+# ao lado deste arquivo ou do ambiente do shell; ver env.example.
+#
+# Este arquivo é a referência versionada do compose da VPS. Ao atualizar,
+# SUBSTITUA o arquivo inteiro (não anexe, pra não duplicar chaves YAML).
 #
 # SEM PORTA PUBLICADA NO HOST (endurecimento pós-incidente 2026-12): o Nginx
 # Proxy Manager alcança o container pela rede Docker `npm_default`. No proxy
-# host do NPM, o destino é `http://ultratechsistemas:3000` (nome do container),
-# não `IP-da-VPS:3002`. Publicar a porta deixava o Next acessível direto pela
-# internet, sem passar pelo proxy (e sem o IP real nos logs/rate limit).
-# Para depurar na própria VPS: `docker exec ultratechsistemas wget -qO- http://127.0.0.1:3000`.
+# host do NPM, o destino é `http://ultratechsistemas:3000` (nome do container).
+# Publicar a porta deixava o Next acessível direto pela internet, sem passar
+# pelo proxy (e sem o IP real nos logs/rate limit).
+# O runtime só garante o `node` (sem curl; o wget é só o applet do busybox).
+# Para depurar na própria VPS:
+#   docker exec ultratechsistemas node -e "fetch('http://127.0.0.1:3000/').then(r=>console.log(r.status))"
 
 services:
   website:
-    image: ismaelcodedev/ultratechsistemas:latest
+    image: ${ULTRATECH_IMAGE:?defina ULTRATECH_IMAGE=ismaelcodedev/ultratechsistemas:<sha>@sha256:<digest>}
     container_name: ultratechsistemas
     restart: unless-stopped
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
     env_file:
       - .env
     # Endurecimento pós-incidente 2026-12: sistema de arquivos somente leitura,
@@ -43,9 +47,16 @@ services:
     # — o cache em .next/cache/images faz o custo ser só no primeiro acesso.
     mem_limit: 384m
     cpus: "0.30"
+    # Mesmo teste do HEALTHCHECK do Dockerfile, só com `node` (sem depender
+    # do wget do busybox).
     healthcheck:
       test:
-        ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000 >/dev/null || exit 1"]
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
       interval: 60s
       timeout: 3s
       retries: 2
