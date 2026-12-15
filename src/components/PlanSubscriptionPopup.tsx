@@ -2,10 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, Loader2, CreditCard, Search } from "lucide-react";
-import { CheckoutBrick, type CheckoutResult } from "./pagamentos/CheckoutBrick";
-import { ThreeDsChallenge } from "./pagamentos/ThreeDsChallenge";
-import { PendingPayment } from "./pagamentos/PendingPayment";
+import { X, Loader2, CreditCard, Search, ArrowRight } from "lucide-react";
+import { nextStepAfterSubmit, OBRIGADO_PENDENTE } from "@/lib/checkout-redirect";
 import { cepDigits, fetchAddressByCep, formatCep } from "@/lib/cep";
 import { maskCpfCnpj, maskPhone } from "@/utils/masks";
 
@@ -13,20 +11,12 @@ import { maskCpfCnpj, maskPhone } from "@/utils/masks";
  * Popup de assinatura de plano (Ultra/Power/UltraPower — seção "Planos").
  * Abre a partir do botão do plano, já recebendo nome/preço/ciclo calculados.
  * Coleta dados do cliente e envia para /api/assinar-plano, que repassa ao
- * sistema LeadForge (espaço Ultratech) e cria o Cliente. Diferente do
- * formulário de projeto: sem upload de documento e sem "pagar depois" — uma
- * assinatura sem pagamento não faz sentido comercialmente, o pagamento é
- * parte do fluxo. Ao concluir, redireciona pra /obrigado (mesma página do
- * fluxo de projeto).
+ * sistema LeadForge (espaço Ultratech) e cria o Cliente. Sem upload de
+ * documento. O pagamento acontece no checkout da LeadForge: o popup mostra o
+ * resumo e o botão "Ir para o pagamento" leva o navegador para lá (o botão
+ * "Voltar" da LeadForge traz o cliente para /obrigado). "Pagar depois" ou
+ * resposta sem link → /obrigado?status=pendente.
  */
-
-type ObrigadoStatus = "aprovado" | "recusado" | "pendente";
-
-function statusFromPayment(r: { status?: string } | null): ObrigadoStatus {
-  if (r?.status === "approved") return "aprovado";
-  if (r?.status === "rejected") return "recusado";
-  return "pendente";
-}
 
 interface PlanSubscriptionPopupProps {
   isOpen: boolean;
@@ -53,13 +43,11 @@ export default function PlanSubscriptionPopup({
   const [submitting, setSubmitting] = useState(false);
   const [step, setStep] = useState<"form" | "payment">("form");
   const [error, setError] = useState<string | null>(null);
-  const [clientId, setClientId] = useState<string | null>(null);
-  // Valor e token vêm do servidor (calculados no LeadForge); `amount` é só a
-  // estimativa exibida antes do envio.
+  // Link do checkout e valor vêm do servidor (calculados na LeadForge);
+  // `amount` é só a estimativa exibida antes do envio.
+  const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
   const [valorDevido, setValorDevido] = useState<number | null>(null);
-  const [checkoutToken, setCheckoutToken] = useState<string | null>(null);
-  const [payerEmail, setPayerEmail] = useState<string>("");
-  const [paymentResult, setPaymentResult] = useState<CheckoutResult | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const [cepSearching, setCepSearching] = useState(false);
   const [cepNotFound, setCepNotFound] = useState(false);
   const cepInputRef = useRef<HTMLInputElement>(null);
@@ -87,18 +75,22 @@ export default function PlanSubscriptionPopup({
     if (addr.state && ufRef.current) ufRef.current.value = addr.state;
   };
 
-  const goToObrigado = (status: ObrigadoStatus) => {
-    router.push(`/obrigado?status=${status}`);
+  const goToObrigadoPendente = () => {
+    router.push(OBRIGADO_PENDENTE);
+  };
+
+  const goToCheckout = () => {
+    if (!checkoutUrl) return;
+    setLeaving(true);
+    window.location.assign(checkoutUrl);
   };
 
   const handleClose = () => {
     setStep("form");
     setError(null);
-    setClientId(null);
+    setCheckoutUrl(null);
     setValorDevido(null);
-    setCheckoutToken(null);
-    setPayerEmail("");
-    setPaymentResult(null);
+    setLeaving(false);
     onClose();
   };
 
@@ -132,14 +124,13 @@ export default function PlanSubscriptionPopup({
       if (!res.ok) {
         throw new Error(json?.error || "Não foi possível enviar a assinatura.");
       }
-      setPayerEmail(String(fd.get("email") || ""));
-      if (json?.clientId && json?.checkoutToken && Number(json?.valorDevido) > 0) {
-        setClientId(json.clientId);
-        setValorDevido(Number(json.valorDevido));
-        setCheckoutToken(json.checkoutToken);
+      const next = nextStepAfterSubmit(json);
+      if (next.kind === "checkout") {
+        setCheckoutUrl(next.url);
+        setValorDevido(next.valor);
         setStep("payment");
       } else {
-        goToObrigado("pendente");
+        router.push(next.href);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro ao enviar.");
@@ -181,53 +172,53 @@ export default function PlanSubscriptionPopup({
           </button>
         </div>
 
-        {step === "payment" && clientId && checkoutToken ? (
+        {step === "payment" && checkoutUrl ? (
           <div className="p-6 space-y-5">
             <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
               <p className="text-sm text-gray-700">
-                Seus dados foram recebidos! Pra ativar o plano {plan}, finalize o pagamento abaixo.
+                Seus dados foram recebidos! Pra ativar o plano {plan}, finalize o pagamento.
               </p>
-              <div className="mt-2 flex items-center justify-between">
-                <span className="text-sm text-gray-600">
-                  Plano {plan} ({cycle === "anual" ? "anual" : "mensal"})
-                </span>
-                <span className="text-xl font-bold text-orange-700">
-                  {brl.format(valorDevido ?? 0)}
-                </span>
-              </div>
+              {valorDevido !== null && (
+                <div className="mt-2 flex items-center justify-between">
+                  <span className="text-sm text-gray-600">
+                    Plano {plan} ({cycle === "anual" ? "anual" : "mensal"})
+                  </span>
+                  <span className="text-xl font-bold text-orange-700">
+                    {brl.format(valorDevido)}
+                  </span>
+                </div>
+              )}
             </div>
 
-            {paymentResult?.threeDs?.url && paymentResult.externalId ? (
-              <ThreeDsChallenge
-                url={paymentResult.threeDs.url}
-                paymentId={paymentResult.externalId}
-                onResolved={(r) => goToObrigado(statusFromPayment(r))}
-                onTimeout={() => goToObrigado("pendente")}
-              />
-            ) : paymentResult?.status === "pending" && paymentResult.externalId ? (
-              <PendingPayment
-                qrCodeBase64={paymentResult.pix?.qrCodeBase64}
-                qrCode={paymentResult.pix?.qrCode}
-                paymentId={paymentResult.externalId}
-                onConfirmed={(r) => goToObrigado(statusFromPayment(r))}
-              />
-            ) : (
-              <CheckoutBrick
-                amount={valorDevido ?? 0}
-                description={`Assinatura Plano ${plan} (${cycle})`}
-                checkoutToken={checkoutToken}
-                payerEmail={payerEmail}
-                onResult={(r) => {
-                  if (r.threeDs?.url) {
-                    setPaymentResult(r);
-                  } else if (r.status === "pending" && r.externalId) {
-                    setPaymentResult(r);
-                  } else {
-                    goToObrigado(statusFromPayment(r));
-                  }
-                }}
-              />
-            )}
+            <p className="text-xs text-gray-500">
+              O pagamento (cartão, Pix ou boleto) é feito no ambiente seguro da LeadForge Digital,
+              parceira da Ultratech Sistemas.
+            </p>
+
+            <button
+              type="button"
+              onClick={goToCheckout}
+              disabled={leaving}
+              className="w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 disabled:opacity-60 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+            >
+              {leaving ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" /> Abrindo o pagamento...
+                </>
+              ) : (
+                <>
+                  Ir para o pagamento <ArrowRight className="w-5 h-5" />
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={goToObrigadoPendente}
+              className="w-full text-center text-sm text-gray-500 hover:text-gray-700 underline"
+            >
+              Pagar depois
+            </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-6">

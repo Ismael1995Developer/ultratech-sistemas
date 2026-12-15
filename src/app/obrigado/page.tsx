@@ -18,26 +18,29 @@ const CONTENT: Record<
   Status,
   { icon: typeof CheckCircle2; iconCls: string; title: string; message: string }
 > = {
+  // O status vem da URL (botão "Voltar" do checkout da LeadForge): é só texto
+  // de exibição, nunca prova de pagamento. A confirmação de verdade chega por
+  // e-mail, depois que a LeadForge recebe a confirmação do banco.
   aprovado: {
     icon: CheckCircle2,
     iconCls: "text-green-500",
-    title: "Pagamento confirmado!",
+    title: "Pagamento recebido!",
     message:
-      "Recebemos seu pagamento e sua solicitação de projeto. Nossa equipe vai entrar em contato pelo WhatsApp para dar sequência à homologação. Obrigado! ☀️",
+      "Recebemos sua solicitação e o seu pagamento está sendo processado. A confirmação chega no seu e-mail, e nossa equipe vai entrar em contato pelo WhatsApp para dar sequência. Obrigado! ☀️",
   },
   recusado: {
     icon: XCircle,
     iconCls: "text-red-500",
     title: "Solicitação recebida",
     message:
-      "Seu projeto já está registrado, mas não conseguimos confirmar o pagamento agora. Sem problema — nossa equipe vai entrar em contato pelo WhatsApp para alinhar a forma de pagamento e dar sequência à homologação.",
+      "Sua solicitação já está registrada, mas não conseguimos confirmar o pagamento agora. Sem problema — nossa equipe vai entrar em contato pelo WhatsApp para alinhar a forma de pagamento e dar sequência.",
   },
   pendente: {
     icon: Clock,
     iconCls: "text-amber-500",
     title: "Solicitação enviada!",
     message:
-      "Recebemos seus dados e enviamos uma confirmação para o seu e-mail. Nossa equipe vai entrar em contato pelo WhatsApp para dar sequência à homologação (o pagamento pode ser feito depois). Obrigado! ☀️",
+      "Recebemos seus dados. Nossa equipe vai entrar em contato pelo WhatsApp para dar sequência (o pagamento pode ser feito depois). Obrigado! ☀️",
   },
 };
 

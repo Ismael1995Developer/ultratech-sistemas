@@ -38,12 +38,14 @@ jobs:
       - name: Executar ESLint
         run: npm run lint
 
+      - name: Testes
+        run: npm test
+
       - name: Build da aplicação
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
           NEXT_PUBLIC_FB_PIXEL_ID: ${{ secrets.NEXT_PUBLIC_FB_PIXEL_ID }}
-          NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY }}
 
   build-and-push:
     needs: ci
@@ -72,7 +74,6 @@ jobs:
           push: true
           build-args: |
             NEXT_PUBLIC_FB_PIXEL_ID=${{ secrets.NEXT_PUBLIC_FB_PIXEL_ID }}
-            NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY=${{ secrets.NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY }}
           tags: |
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
           # Cache do Buildx no próprio GitHub Actions (antes vinha da tag móvel).
