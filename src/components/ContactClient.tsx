@@ -38,6 +38,7 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
         concessionaria: formData.get("concessionaria"),
         descricaoProjeto: formData.get("descricaoProjeto"),
         lgpd: formData.get("lgpd") === "on",
+        website: formData.get("website"),
       };
 
       const response = await fetch("/api/contact", {
@@ -48,7 +49,7 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (response.ok) {
         setSubmitMessage({
@@ -59,7 +60,7 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
       } else {
         setSubmitMessage({
           type: "error",
-          text: result.message || "Erro ao enviar mensagem. Tente novamente.",
+          text: result.error || result.message || "Erro ao enviar mensagem. Tente novamente.",
         });
       }
     } catch {
@@ -162,6 +163,15 @@ export default function ContactClient({ onOpenPricePopup }: ContactClientProps) 
             </h3>
 
             <form onSubmit={handleFormSubmit} className="grid gap-6 text-left">
+              {/* Honeypot anti-bot (escondido) */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
               {/* Linha 1 */}
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
