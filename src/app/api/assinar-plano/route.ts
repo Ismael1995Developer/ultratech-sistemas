@@ -10,6 +10,7 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
+import { signCheckoutToken } from "@/lib/pagamentos/checkout-token";
 import { publicBase } from "@/lib/pagamentos/forward-to-leadforge";
 
 export const runtime = "nodejs";
@@ -66,7 +67,21 @@ export async function POST(req: NextRequest) {
     }
 
     lastByIp.set(ip, Date.now());
-    return NextResponse.json({ ok: true, clientId: data?.clientId });
+
+    // O valor do plano vem do LeadForge (calculado lá), nunca do navegador.
+    const clientId = typeof data?.clientId === "string" ? data.clientId : null;
+    const valorDevido = Number(data?.valorDevido);
+    const checkoutToken =
+      clientId && valorDevido > 0
+        ? signCheckoutToken({ kind: "plano", reference: clientId, amount: valorDevido })
+        : null;
+
+    return NextResponse.json({
+      ok: true,
+      clientId,
+      valorDevido: checkoutToken ? valorDevido : null,
+      checkoutToken,
+    });
   } catch (err) {
     console.error("[assinar-plano] Falha ao encaminhar:", err);
     return NextResponse.json(

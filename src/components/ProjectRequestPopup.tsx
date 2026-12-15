@@ -73,6 +73,10 @@ export default function ProjectRequestPopup({
   const [step, setStep] = useState<"form" | "payment">("form");
   const [error, setError] = useState<string | null>(null);
   const [projectId, setProjectId] = useState<string | null>(null);
+  // Valor e token vêm do servidor (calculados no LeadForge); `price` da
+  // calculadora é só a estimativa exibida antes do envio.
+  const [valorDevido, setValorDevido] = useState<number | null>(null);
+  const [checkoutToken, setCheckoutToken] = useState<string | null>(null);
   const [payerEmail, setPayerEmail] = useState<string>("");
   const [paymentResult, setPaymentResult] = useState<CheckoutResult | null>(null);
   const [cepSearching, setCepSearching] = useState(false);
@@ -113,6 +117,8 @@ export default function ProjectRequestPopup({
     setStep("form");
     setError(null);
     setProjectId(null);
+    setValorDevido(null);
+    setCheckoutToken(null);
     setPayerEmail("");
     setPaymentResult(null);
     onClose();
@@ -151,8 +157,10 @@ export default function ProjectRequestPopup({
       // desfecho do checkout a seguir. Sem projectId (ex.: integração de
       // pagamento desligada), pula direto pra confirmação.
       setPayerEmail(String(fd.get("email") || ""));
-      if (json?.projectId && price && price > 0) {
+      if (json?.projectId && json?.checkoutToken && Number(json?.valorDevido) > 0) {
         setProjectId(json.projectId);
+        setValorDevido(Number(json.valorDevido));
+        setCheckoutToken(json.checkoutToken);
         setStep("payment");
       } else {
         goToObrigado("pendente");
@@ -197,7 +205,7 @@ export default function ProjectRequestPopup({
           </button>
         </div>
 
-        {step === "payment" && projectId ? (
+        {step === "payment" && projectId && checkoutToken ? (
           <div className="p-6 space-y-5">
             <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
               <p className="text-sm text-gray-700">
@@ -207,7 +215,7 @@ export default function ProjectRequestPopup({
               <div className="mt-2 flex items-center justify-between">
                 <span className="text-sm text-gray-600">Valor do projeto</span>
                 <span className="text-xl font-bold text-orange-700">
-                  R$ {(price ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                  R$ {(valorDevido ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
@@ -228,9 +236,9 @@ export default function ProjectRequestPopup({
               />
             ) : (
               <CheckoutBrick
-                amount={price ?? 0}
+                amount={valorDevido ?? 0}
                 description={`Projeto de microgeração${power ? ` — ${power} kWp` : ""}`}
-                reference={projectId}
+                checkoutToken={checkoutToken}
                 payerEmail={payerEmail}
                 onResult={(r) => {
                   if (r.threeDs?.url) {
